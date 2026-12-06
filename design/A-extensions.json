@@ -1,0 +1,67 @@
+[
+  {
+    "technique": "Boundary and persistence",
+    "title": "Preserve multiple leading zeros in a valid phone",
+    "operation": "put",
+    "data": {
+      "phone": "0001234567"
+    },
+    "kind": "OK",
+    "expectation": "OK Preserve all digits as entered; FR-04 states no restriction on the second digit.",
+    "basis": "FR-04 phone form",
+    "reason": "Leading-zero count beyond one was absent from INT-0002's representatives."
+  },
+  {
+    "technique": "Domain combination",
+    "title": "Change the name, shipping address and upper-bound phone together",
+    "operation": "put",
+    "data": {
+      "name": "Dương Minh",
+      "phone": "09700000001",
+      "shipping_address": "Unit 2 / 13 Test Road"
+    },
+    "kind": "OK",
+    "expectation": "OK All three independent valid values are present in the same stored profile.",
+    "basis": "FR-04 three writable fields",
+    "reason": "INT-0002 examined the 11-digit boundary and full overwrite in separate cases."
+  },
+  {
+    "technique": "Domain",
+    "title": "Reject an internal newline in the phone",
+    "operation": "put",
+    "data": {
+      "phone": "09123\n45678"
+    },
+    "kind": "REJECT",
+    "expectation": "REJECT Do not persist a phone containing an internal line break.",
+    "basis": "FR-04 digits-only phone form",
+    "reason": "INT-0002 covered padding, letters and separators. It omitted an internal control character."
+  },
+  {
+    "technique": "State and integrity",
+    "title": "Preserve the independent fixture profile during a valid update",
+    "operation": "put",
+    "data": {
+      "name": "Independent Row Check"
+    },
+    "verifyPeer": true,
+    "kind": "OK",
+    "expectation": "OK Apply the update to the signed-in fixture; the independent profile snapshot remains equal.",
+    "basis": "FR-04 own-profile invariant",
+    "reason": "INT-0002 proposed a static predicate check and did not verify a nearby row during a legitimate update."
+  },
+  {
+    "technique": "Domain and state",
+    "title": "Reject an invalid phone alongside two otherwise valid new fields",
+    "operation": "put",
+    "data": {
+      "name": "Rejected Composite",
+      "phone": "098765432",
+      "shipping_address": "345 Test Avenue"
+    },
+    "kind": "REJECT",
+    "expectation": "REJECT Preserve the existing profile during rejection; verify all three fields.",
+    "basis": "FR-04 phone constraint; atomicity is a test design interpretation",
+    "reason": "INT-0002 changed the phone against a standard payload. Explicit composite input exercises rejection with two distinct intended writes."
+  }
+]
