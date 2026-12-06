@@ -33,13 +33,17 @@ SCREENSHOTS = [
 PNG = bytes.fromhex("89 50 4e 47 0d 0a 1a 0a")
 
 
-def read_json(path):
+def read_json_value(path, expected_type):
     try:
         value = (ROOT / path).read_text(encoding="utf-8-sig")
         data = json.loads(value)
-        return data if isinstance(data, dict) else {}
+        return data if isinstance(data, expected_type) else expected_type()
     except (OSError, UnicodeError, ValueError):
-        return {}
+        return expected_type()
+
+
+def read_json(path):
+    return read_json_value(path, dict)
 
 
 def artifact(path):
@@ -88,11 +92,15 @@ def screenshot(path):
 def ci_evidence(folder, conclusion):
     run = read_json(f"evidence/ci/{folder}/run.json")
     report = read_json(f"evidence/ci/{folder}/Newman_Report.json")
+    steps = [step for job in run.get("jobs", []) for step in job.get("steps", [])]
+    suite_result = any(step.get("name", "").startswith("Execute ") and step.get("conclusion") == conclusion for step in steps)
+    artifact_uploaded = any(step.get("name", "").startswith("Upload ") and step.get("conclusion") == "success" for step in steps)
     usable = (
         run.get("conclusion") == conclusion
         and re.fullmatch(r"[a-f0-9]{40}", run.get("headSha", ""))
         and str(run.get("url", "")).startswith("https://github.com/duongtronghoa/hw06-api-testing/actions/runs/")
-        and run.get("jobs")
+        and suite_result
+        and artifact_uploaded
         and report
         and report.get("infrastructure") == []
     )
@@ -106,8 +114,16 @@ def evaluate():
 
     local = read_json("evidence/local/full/Newman_Report.json")
     cases = local.get("cases", {})
+    planned = {
+        case["id"]: case.get("kind")
+        for pool in ("A", "B", "C")
+        for case in read_json_value(f"cases/{pool}.json", list)
+        if isinstance(case, dict) and isinstance(case.get("id"), str)
+    }
     executed = {key for key, case in cases.items() if case.get("kind") != "STATIC"}
-    local_ok = bool(executed) and local.get("infrastructure") == [] and all(
+    local_ok = bool(executed) and local.get("suite") == "full" and local.get("infrastructure") == [] and (
+        {key: case.get("kind") for key, case in cases.items()} == planned
+    ) and all(
         cases[key].get("requests") and cases[key].get("status") in {"PASS", "FAIL", "OBSERVED"}
         for key in executed
     )
@@ -134,8 +150,9 @@ def evaluate():
 
     repository = read_json("evidence/github-repo.json")
     issues = read_json("evidence/github-issues.json")
+    business_bugs = {row["id"] for row in read_json_value("design/bugs.json", list) if isinstance(row, dict) and "id" in row}
     published = (repository.get("visibility") == "PUBLIC" and repository.get("url") ==
-                 "https://github.com/duongtronghoa/hw06-api-testing" and len(issues) == 5 and
+                 "https://github.com/duongtronghoa/hw06-api-testing" and bool(business_bugs) and set(issues) == business_bugs and
                  all(str(url).startswith(repository["url"] + "/issues/") for url in issues.values()))
     gates.append(("Public repository and genuine business issue links", published, "GitHub CLI repository metadata and preserved issue links"))
 
