@@ -1,5 +1,6 @@
-EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T03:35:00.444Z
+EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T04:02:12.628Z
 GET http://127.0.0.1:3000/api/categories HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
 POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
 POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
 B-001 PUT http://127.0.0.1:3000/api/orders/1/cancel HTTP 200 X-Student-Id: 23120127
@@ -39,15 +40,15 @@ B-016 PASS
 B-017 PUT http://127.0.0.1:3000/api/orders/018/cancel HTTP 200 X-Student-Id: 23120127
 B-017 OBSERVED
 B-018 PUT http://127.0.0.1:3000/api/orders/order/cancel HTTP 404 X-Student-Id: 23120127
-B-018 OBSERVED
+B-018 PASS
 B-019 PUT http://127.0.0.1:3000/api/orders/1order/cancel HTTP 404 X-Student-Id: 23120127
-B-019 OBSERVED
+B-019 PASS
 B-020 PUT http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel HTTP 404 X-Student-Id: 23120127
-B-020 OBSERVED
+B-020 PASS
 B-021 PUT http://127.0.0.1:3000/api/orders/2e3/cancel HTTP 404 X-Student-Id: 23120127
-B-021 OBSERVED
+B-021 PASS
 B-022 PUT http://127.0.0.1:3000/api/orders/9007199254740991/cancel HTTP 404 X-Student-Id: 23120127
-B-022 OBSERVED
+B-022 PASS
 B-023 PUT http://127.0.0.1:3000/api/orders/24/cancel HTTP 200 X-Student-Id: 23120127
 B-023 OBSERVED
 B-024 PUT http://127.0.0.1:3000/api/orders/25/cancel HTTP 200 X-Student-Id: 23120127
@@ -63,13 +64,13 @@ B-028 PASS
 B-029 PUT http://127.0.0.1:3000/api/orders/30/cancel HTTP 400 X-Student-Id: 23120127
 B-029 PASS
 B-030 PUT http://127.0.0.1:3000/api/orders/31/cancel HTTP 200 X-Student-Id: 23120127
-B-030 OBSERVED
+B-030 PASS
 B-031 PUT http://127.0.0.1:3000/api/orders/32/cancel HTTP 400 X-Student-Id: 23120127
-B-031 OBSERVED
+B-031 PASS
 B-032 PUT http://127.0.0.1:3000/api/orders/33/cancel HTTP 401 X-Student-Id: 23120127
-B-032 OBSERVED
+B-032 PASS
 B-033 PUT http://127.0.0.1:3000/api/orders/999999999/cancel HTTP 404 X-Student-Id: 23120127
-B-033 OBSERVED
+B-033 PASS
 B-034 STATIC
 B-035 STATIC
 B-036 STATIC
@@ -86,4 +87,9 @@ B-104 PUT http://127.0.0.1:3000/api/orders/999999999/cancel HTTP 404 X-Student-I
 B-104 PASS
 B-105 PUT http://127.0.0.1:3000/api/orders/43/cancel HTTP 400 X-Student-Id: 23120127
 B-105 OBSERVED
-{"PASS":21,"FAIL":1,"OBSERVED":16,"STATIC":5,"BLOCKED":0}
+B-106 PUT http://127.0.0.1:3000/api/orders/44/cancel HTTP 403 X-Student-Id: 23120127
+B-106 PASS
+B-107 PUT http://127.0.0.1:3000/api/orders/45/cancel HTTP 200 X-Student-Id: 23120127
+B-107 PASS
+B-108 STATIC
+{"PASS":32,"FAIL":1,"OBSERVED":7,"STATIC":6,"BLOCKED":0}

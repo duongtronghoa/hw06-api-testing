@@ -1,4 +1,4 @@
-EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T03:35:05.002Z
+EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T04:02:17.474Z
 GET http://127.0.0.1:3000/api/categories HTTP 200 X-Student-Id: 23120127
 POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
 POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
@@ -75,7 +75,7 @@ C-035 PASS
 C-036 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-036 OBSERVED
 C-037 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
-C-037 OBSERVED
+C-037 PASS
 C-038 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-038 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
 C-039 STATIC
@@ -91,4 +91,5 @@ C-104 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-104 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
 C-105 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-105 OBSERVED
-{"PASS":13,"FAIL":19,"OBSERVED":11,"STATIC":3,"BLOCKED":0}
+C-106 STATIC
+{"PASS":14,"FAIL":19,"OBSERVED":10,"STATIC":4,"BLOCKED":0}

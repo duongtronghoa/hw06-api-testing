@@ -1,6 +1,6 @@
 {
   "suite": "C",
-  "started": "2026-12-06T03:35:05.002Z",
+  "started": "2026-12-06T04:02:17.474Z",
   "baseUrl": "http://127.0.0.1:3000",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
   "node": "v25.9.0",
@@ -39,7 +39,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "ASCII makes the 254-character three-point boundary unambiguous.",
+      "reason": "254 ASCII characters are below the specified ceiling; verify creation and the exact name.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-001",
@@ -62,7 +62,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 20,
+          "durationMs": 22,
           "before": 5,
           "after": [
             {
@@ -79,10 +79,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-002": {
@@ -99,7 +103,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "255 is the inclusive maximum explicitly stated in FR-15.",
+      "reason": "255 ASCII characters are the inclusive FR-15 upper limit.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-002",
@@ -139,10 +143,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-003": {
@@ -159,7 +167,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "256 is one beyond the stated maximum; any inserted row proves a breach.",
+      "reason": "256 ASCII characters exceed the limit; persisted insertion demonstrates failure.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-003",
@@ -182,7 +190,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": 7,
           "after": [
             {
@@ -199,13 +207,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-004": {
@@ -222,7 +234,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "A nonempty one-character name meets the explicit constraints.",
+      "reason": "A one-character nonempty name satisfies the specified contract.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-004",
@@ -262,10 +274,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-005": {
@@ -282,7 +298,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "An empty string does not satisfy the required product name.",
+      "reason": "The empty string fails the required product-name condition, independent of trimming.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-005",
@@ -322,13 +338,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-006": {
@@ -340,12 +360,20 @@
       "data": {
         "name": "   "
       },
-      "expectation": "OBSERVE Record rejection, trimming or exact storage and retain evidence of the prior and resulting records.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "FR-15 gives no whitespace normalization rule",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "price",
+          "description",
+          "imageUrl",
+          "category_id"
+        ]
+      },
       "audit": "VALID",
-      "reason": "Whitespace normalization and treatment of blank-looking text are unspecified.",
+      "reason": "Whitespace-only naming policy is ambiguous. If accepted, still verify nonempty scalar name, price and category.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-006",
@@ -368,7 +396,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 6,
           "before": 10,
           "after": [
             {
@@ -385,10 +413,19 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted price",
+            "Persisted description",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-007": {
@@ -406,7 +443,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "The request deliberately omits one explicitly required field.",
+      "reason": "The missing required name must not create a product.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-007",
@@ -447,13 +484,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-008": {
@@ -470,7 +511,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Null does not provide a required product name.",
+      "reason": "Null provides no required name; preserve product count on rejection.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-008",
@@ -510,13 +551,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-009": {
@@ -528,12 +573,20 @@
       "data": {
         "name": 417
       },
-      "expectation": "OBSERVE Record rejection or coercion and verify actual representation if a row exists.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "API §3.3 gives a JSON string example without an explicit coercion policy",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "price",
+          "description",
+          "imageUrl",
+          "category_id"
+        ]
+      },
       "audit": "VALID",
-      "reason": "Name is illustrated as a string but coercion rules are undocumented.",
+      "reason": "String coercion is unspecified for numeric names; if accepted ensure a valid persisted name and other required values.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-009",
@@ -573,10 +626,19 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted price",
+            "Persisted description",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-010": {
@@ -593,7 +655,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Ordinary Unicode letters form a legitimate in-domain name with no stated ASCII restriction.",
+      "reason": "Unicode text is allowed subject to the documented length limit; compare exact ordinary name.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-010",
@@ -616,7 +678,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": 14,
           "after": [
             {
@@ -633,10 +695,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-011": {
@@ -654,7 +720,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Zero is excluded by the strictly positive-price rule.",
+      "reason": "Zero is excluded by the expressly positive price requirement.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-011",
@@ -678,7 +744,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": 15,
           "after": [
             {
@@ -695,13 +761,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-012": {
@@ -719,7 +789,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "One is a minimal positive integer sample; FR-15 does not require integer-only pricing.",
+      "reason": "One is a valid positive integer representative and serves as a contrast with zero.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-012",
@@ -743,7 +813,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 7,
           "before": 16,
           "after": [
             {
@@ -760,10 +830,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-013": {
@@ -781,7 +855,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Negative one directly tests the negative partition next to zero.",
+      "reason": "Negative one fails the explicit >0 rule.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-013",
@@ -805,7 +879,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 8,
           "before": 17,
           "after": [
             {
@@ -822,13 +896,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-014": {
@@ -841,12 +919,20 @@
         "name": "Fractional Price Fixture",
         "price": 0.01
       },
-      "expectation": "OBSERVE Record whether the service accepts and preserves fractional precision, rounds, or rejects.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "FR-15 states positive number without currency precision",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "name",
+          "description",
+          "imageUrl",
+          "category_id"
+        ]
+      },
       "audit": "VALID",
-      "reason": "FR-15 specifies a positive number. Exact handling near zero is exploratory where currency precision is absent.",
+      "reason": "Currency precision and fractional acceptance are unspecified; an accepted price must stay numeric and positive.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-014",
@@ -870,7 +956,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 6,
           "before": 18,
           "after": [
             {
@@ -887,10 +973,19 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted name",
+            "Persisted description",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-015": {
@@ -908,7 +1003,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "A substantial positive price works within ordinary representable values; no upper limit is assumed.",
+      "reason": "The specified contract has no price maximum; this positive fixture should persist without precision loss.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-015",
@@ -932,7 +1027,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 7,
           "before": 19,
           "after": [
             {
@@ -949,10 +1044,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-016": {
@@ -970,7 +1069,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "A JSON string is not a JSON number under the documented requirement.",
+      "reason": "FR-15 lists positive number under input constraints. RFC 8259 makes the serialized string distinct; SQLite numeric persistence does not validate the wire type.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-016",
@@ -994,7 +1093,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": 20,
           "after": [
             {
@@ -1011,13 +1110,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-017": {
@@ -1035,7 +1138,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "A Boolean does not satisfy the required price type.",
+      "reason": "Boolean is a separate wire type under RFC 8259. SQLite converting true to 1 does not satisfy the positive-number input contract.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-017",
@@ -1076,13 +1179,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-018": {
@@ -1102,7 +1209,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "An object does not satisfy the required price type.",
+      "reason": "Object input is nonnumeric and stored object text also violates numeric data integrity.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-018",
@@ -1145,13 +1252,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-019": {
@@ -1169,7 +1280,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Price is explicitly required; missing price provides no numeric value.",
+      "reason": "Omission fails the expressly required price condition even with the other valid fields.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-019",
@@ -1193,7 +1304,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": 23,
           "after": [
             {
@@ -1210,13 +1321,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-020": {
@@ -1234,7 +1349,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Null cannot satisfy the positive-number predicate.",
+      "reason": "Null price is not a positive numeric input and must not add a row.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-020",
@@ -1275,13 +1390,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-021": {
@@ -1299,7 +1418,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "INCOMPLETE",
-      "reason": "The name checks category 2 but the expected result adds an otherwise unimplemented category preservation comparison.",
+      "reason": "The original requested category preservation without a before/after fixture. The first audit limits this case to category 2 readback.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-021",
@@ -1323,7 +1442,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": 25,
           "after": [
             {
@@ -1340,10 +1459,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-022": {
@@ -1361,7 +1484,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "An existing-category requirement excludes a reference verified absent in the fixture.",
+      "reason": "A numeric category identifier is still invalid if absent from the seeded category list.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-022",
@@ -1402,13 +1525,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-023": {
@@ -1426,7 +1553,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Category is expressly required.",
+      "reason": "Omission violates the required category relation independently of referential existence.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-023",
@@ -1450,7 +1577,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 4,
           "before": 27,
           "after": [
             {
@@ -1467,13 +1594,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-024": {
@@ -1491,7 +1622,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "A null category reference cannot map to an existing category.",
+      "reason": "Null has no category association. Reject and check no product row was added.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-024",
@@ -1515,7 +1646,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": 28,
           "after": [
             {
@@ -1532,13 +1663,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-025": {
@@ -1551,12 +1686,22 @@
         "name": "String Category Fixture",
         "category_id": "2"
       },
-      "expectation": "OBSERVE Record whether the reference is normalized to category 2 or rejected.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "API §3.3 depicts a numeric category ID without a formal binding type",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "name",
+          "price",
+          "description",
+          "imageUrl",
+          "category_id"
+        ],
+        "category": 2
+      },
       "audit": "VALID",
-      "reason": "Request examples do not determine string-to-ID coercion semantics.",
+      "reason": "Wire representation of category ID is unspecified. If normalized successfully, the reference must resolve to the intended category 2.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-025",
@@ -1580,7 +1725,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 9,
           "before": 29,
           "after": [
             {
@@ -1597,10 +1742,20 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted name",
+            "Persisted price",
+            "Persisted description",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-026": {
@@ -1618,7 +1773,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "A fractional value verified absent does not address a listed category.",
+      "reason": "This non-integral value is absent from the category list. Rejection follows referential absence.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-026",
@@ -1642,7 +1797,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": 30,
           "after": [
             {
@@ -1659,13 +1814,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-027": {
@@ -1685,7 +1844,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "The description is outside the explicit required-field set; verify supplied URL.",
+      "reason": "Description is not among the required fields. Verify the supplied fields without assuming an omitted default.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-027",
@@ -1711,7 +1870,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 31,
           "after": [
             {
@@ -1728,10 +1887,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-028": {
@@ -1751,7 +1914,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "The image URL is outside the required-field set; verify supplied description.",
+      "reason": "Image URL is not a listed mandatory field. Required fields and supplied description must persist.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-028",
@@ -1794,10 +1957,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-029": {
@@ -1816,7 +1983,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Tests the minimum documented valid field set without claiming optional defaults.",
+      "reason": "Minimum valid body checks the three explicit prerequisites. Avoid requiring null defaults for omitted optional properties.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-029",
@@ -1858,10 +2025,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-030": {
@@ -1874,12 +2045,20 @@
         "name": "Null Description Product",
         "description": null
       },
-      "expectation": "OBSERVE Record whether description can be null, is defaulted, or is rejected.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "API §3.3 gives no description nullability",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "name",
+          "price",
+          "imageUrl",
+          "category_id"
+        ]
+      },
       "audit": "VALID",
-      "reason": "Null handling for description is not described.",
+      "reason": "Description nullability remains exploratory; still enforce valid required fields and other supplied values.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-030",
@@ -1903,7 +2082,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": 34,
           "after": [
             {
@@ -1920,10 +2099,19 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted name",
+            "Persisted price",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-031": {
@@ -1936,12 +2124,20 @@
         "name": "Null Image Product",
         "imageUrl": null
       },
-      "expectation": "OBSERVE Record whether imageUrl can be null, is defaulted, or is rejected.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "API §3.3 gives no image URL nullability",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "name",
+          "price",
+          "description",
+          "category_id"
+        ]
+      },
       "audit": "VALID",
-      "reason": "Null handling for imageUrl is not described.",
+      "reason": "Image nullability remains exploratory; still enforce valid required fields and other supplied values.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-031",
@@ -1965,7 +2161,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 12,
+          "durationMs": 6,
           "before": 35,
           "after": [
             {
@@ -1982,10 +2178,19 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted name",
+            "Persisted price",
+            "Persisted description",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-032": {
@@ -1998,12 +2203,20 @@
         "name": "Empty Description Product",
         "description": ""
       },
-      "expectation": "OBSERVE Record accepted empty storage, defaulting or rejection.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "API §3.3 gives no description minimum length",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "name",
+          "price",
+          "imageUrl",
+          "category_id"
+        ]
+      },
       "audit": "VALID",
-      "reason": "FR-15 has no minimum description length.",
+      "reason": "Empty description policy is unstated. Any accepted create must satisfy the required-field invariants.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-032",
@@ -2027,7 +2240,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 8,
           "before": 36,
           "after": [
             {
@@ -2044,10 +2257,19 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted name",
+            "Persisted price",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-033": {
@@ -2060,12 +2282,20 @@
         "name": "Relative Image Product",
         "imageUrl": "/assets/fixture.png"
       },
-      "expectation": "OBSERVE Record acceptance and stored value or rejection without requiring network access.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "API §3.3 illustrates an absolute URL but specifies no syntax or retrieval requirement",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "name",
+          "price",
+          "description",
+          "category_id"
+        ]
+      },
       "audit": "VALID",
-      "reason": "The example illustrates a URL but does not impose a scheme or require fetching.",
+      "reason": "Absolute URL enforcement is undocumented. Verify supplied product fields when this representation is accepted.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-033",
@@ -2089,7 +2319,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 8,
+          "durationMs": 7,
           "before": 37,
           "after": [
             {
@@ -2106,10 +2336,19 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted name",
+            "Persisted price",
+            "Persisted description",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-034": {
@@ -2130,7 +2369,7 @@
       "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "An independent SQLite row verifies the fields rather than trusting a success message.",
+      "reason": "Persistence of all five supplied fields is valid evidence for a correct admin create.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-034",
@@ -2157,7 +2396,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 9,
+          "durationMs": 31,
           "before": 38,
           "after": [
             {
@@ -2174,10 +2413,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-035": {
@@ -2197,7 +2440,7 @@
       "source": "INT-0004",
       "verifyCategories": true,
       "audit": "INCOMPLETE",
-      "reason": "Independent category snapshot was requested but the original operation does not enable it.",
+      "reason": "First audit added the actual category before/after check promised by this case.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-035",
@@ -2222,7 +2465,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": 39,
           "after": [
             {
@@ -2240,10 +2483,14 @@
             "id": "number"
           },
           "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ],
           "categoriesChanged": false
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-036": {
@@ -2257,12 +2504,21 @@
         "price": 150000,
         "category_id": 2
       },
-      "expectation": "OBSERVE Seed the same name at a distinct price and capture prior row before/after plus any new row.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "FR-15 does not define name uniqueness or collision semantics",
       "kind": "OBSERVE",
       "source": "INT-0004",
+      "invariant": {
+        "fields": [
+          "name",
+          "price",
+          "description",
+          "imageUrl",
+          "category_id"
+        ]
+      },
       "audit": "INCOMPLETE",
-      "reason": "The duplicate setup requires a distinguishable pre-existing record and observation of prior-row modifications.",
+      "reason": "First audit separated duplicate fixtures by price. A POST must not mutate the pre-existing product irrespective of duplicate-name policy.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-036",
@@ -2287,7 +2543,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 25,
+          "durationMs": 5,
           "before": 41,
           "after": [
             {
@@ -2305,6 +2561,15 @@
             "id": "number"
           },
           "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted name",
+            "Persisted price",
+            "Persisted description",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ],
           "priorProductBefore": {
             "id": 41,
             "name": "Duplicate Name Fixture",
@@ -2320,6 +2585,7 @@
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
     },
     "C-037": {
@@ -2329,12 +2595,12 @@
       "title": "Characterize response to a normal successful create",
       "operation": "post",
       "data": {},
-      "expectation": "OBSERVE Record exact status, media type and object keys/types; independently confirm creation.",
+      "expectation": "A valid admin create succeeds and persists exactly one product with the submitted values. Record and check the compatibility envelope separately.",
       "basis": "API §3.3 gives no success status or response schema",
-      "kind": "OBSERVE",
+      "kind": "OK",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Status and field shape are observable metadata, lacking an exact response contract.",
+      "reason": "The original explicitly intended a create check. Assert row creation and required fields; the ID envelope and correlation are compatibility evidence.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-037",
@@ -2372,11 +2638,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ],
+          "responseProductId": 43,
+          "responseMatchesCreatedId": true
         }
       ],
       "faults": [],
-      "status": "OBSERVED"
+      "compatibilityFaults": [],
+      "status": "PASS"
     },
     "C-038": {
       "id": "C-038",
@@ -2393,7 +2665,7 @@
       "kind": "REJECT",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Negative price provides a valid rejection oracle while the error shape remains informational.",
+      "reason": "Retain the negative-price business oracle even though the precise response envelope is unspecified.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-038",
@@ -2417,7 +2689,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 9,
+          "durationMs": 8,
           "before": 43,
           "after": [
             {
@@ -2434,13 +2706,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-039": {
@@ -2455,7 +2731,7 @@
       "kind": "STATIC",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Authentication is explicitly required and can be reviewed through route middleware.",
+      "reason": "JWT must gate create under SEC-02/FR-12. Source discrepancy is recorded without exercising the missing gate.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-039",
@@ -2471,6 +2747,7 @@
       },
       "requests": [],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "STATIC"
     },
     "C-040": {
@@ -2485,7 +2762,7 @@
       "kind": "STATIC",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Authorization is an explicit admin guard and is best assessed here from source.",
+      "reason": "Admin role must gate create under SEC-03/FR-12. The valid administrator run only proves the permitted path.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-040",
@@ -2501,6 +2778,7 @@
       },
       "requests": [],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "STATIC"
     },
     "C-041": {
@@ -2515,7 +2793,7 @@
       "kind": "STATIC",
       "source": "INT-0004",
       "audit": "VALID",
-      "reason": "Bound parameter handling is verifiable without sending attack inputs.",
+      "reason": "Source binding checks the selected insert independently from authentication, validation and other queries.",
       "reviewer": "Student Proxy AI (Codex)",
       "original": {
         "id": "C-041",
@@ -2531,6 +2809,7 @@
       },
       "requests": [],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "STATIC"
     },
     "C-101": {
@@ -2557,7 +2836,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 8,
+          "durationMs": 5,
           "before": 44,
           "after": [
             {
@@ -2574,10 +2853,14 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "PASS"
     },
     "C-102": {
@@ -2603,7 +2886,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 8,
+          "durationMs": 5,
           "before": 45,
           "after": [
             {
@@ -2620,13 +2903,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-103": {
@@ -2652,7 +2939,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 10,
+          "durationMs": 7,
           "before": 46,
           "after": [
             {
@@ -2669,13 +2956,17 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
         }
       ],
       "faults": [
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-104": {
@@ -2702,7 +2993,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 6,
           "before": 47,
           "after": [
             {
@@ -2720,6 +3011,9 @@
             "id": "number"
           },
           "responseMessage": "Product created",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
           "categoriesChanged": false
         }
       ],
@@ -2727,6 +3021,7 @@
         "Rejected product created a database row",
         "HTTP outcome REJECT: expected 200 to be within 400..499"
       ],
+      "compatibilityFaults": [],
       "status": "FAIL"
     },
     "C-105": {
@@ -2739,9 +3034,17 @@
         "name": "ááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá"
       },
       "kind": "OBSERVE",
-      "expectation": "OBSERVE Record whether character counting treats 255 Unicode letters as 255 characters and whether the value is stored without truncation.",
+      "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
       "basis": "FR-15 name bound with no documented encoding-length semantics",
       "reason": "INT-0004 covered ASCII at the boundary and Unicode only at a short length.",
+      "invariant": {
+        "fields": [
+          "price",
+          "description",
+          "imageUrl",
+          "category_id"
+        ]
+      },
       "source": "Student Proxy AI extension",
       "audit": "EXTENDED",
       "requests": [
@@ -2751,7 +3054,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": 48,
           "after": [
             {
@@ -2768,11 +3071,37 @@
             "message": "string",
             "id": "number"
           },
-          "responseMessage": "Product created"
+          "responseMessage": "Product created",
+          "businessChecks": [
+            "One new product",
+            "Required product fields remain valid",
+            "Persisted price",
+            "Persisted description",
+            "Persisted imageUrl",
+            "Persisted category_id"
+          ]
         }
       ],
       "faults": [],
+      "compatibilityFaults": [],
       "status": "OBSERVED"
+    },
+    "C-106": {
+      "id": "C-106",
+      "api": "C",
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Review product detail text rendering",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "The reviewed product detail component renders name and description as text.",
+      "basis": "SEC-04; frontend product-detail surface",
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
     }
   },
   "infrastructure": [],
@@ -2823,12 +3152,13 @@
       "failed": 0
     }
   },
-  "finished": "2026-12-06T03:35:09.356Z",
+  "finished": "2026-12-06T04:02:21.881Z",
   "totals": {
-    "PASS": 13,
+    "PASS": 14,
     "FAIL": 19,
-    "OBSERVED": 11,
-    "STATIC": 3,
+    "OBSERVED": 10,
+    "STATIC": 4,
     "BLOCKED": 0
-  }
+  },
+  "compatibilityFailures": 0
 }

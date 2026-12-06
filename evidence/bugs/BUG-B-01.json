@@ -3,7 +3,7 @@
   "caseId": "B-003",
   "suite": "full",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
-  "started": "2026-12-06T03:35:09.769Z",
+  "started": "2026-12-06T04:02:22.347Z",
   "requirement": "FR-10 owner state guard; API §4.6",
   "expectation": "REJECT Report an appropriate error and leave the order shipping.",
   "observations": [
@@ -13,14 +13,14 @@
       "url": "http://127.0.0.1:3000/api/orders/3/cancel",
       "studentId": "23120127",
       "code": 200,
-      "durationMs": 6,
+      "durationMs": 7,
       "before": {
         "id": 3,
         "user_id": 2,
         "status": "shipping",
         "total_amount": 200000,
         "shipping_address": "201 Fixture Street",
-        "created_at": "2026-12-06 03:35:10"
+        "created_at": "2026-12-06 04:02:22"
       },
       "after": {
         "id": 3,
@@ -28,13 +28,16 @@
         "status": "canceled",
         "total_amount": 200000,
         "shipping_address": "201 Fixture Street",
-        "created_at": "2026-12-06 03:35:10"
+        "created_at": "2026-12-06 04:02:22"
       },
       "contentType": "application/json; charset=utf-8",
       "responseFields": {
         "message": "string"
       },
-      "responseMessage": "Order canceled successfully"
+      "responseMessage": "Order canceled successfully",
+      "businessChecks": [
+        "Persisted contract outcome: REJECT"
+      ]
     }
   ],
   "assertionErrors": [

@@ -1,5 +1,6 @@
-EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T03:35:09.769Z
+EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T04:02:22.347Z
 GET http://127.0.0.1:3000/api/categories HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
 POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
 POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
 A-001 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
@@ -19,15 +20,15 @@ A-007 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expec
 A-008 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
 A-008 OBSERVED
 A-009 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
-A-009 OBSERVED
+A-009 FAIL | FR-04 invalid populated phone persisted
 A-010 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
 A-010 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
 A-011 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
 A-011 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
 A-012 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
-A-012 OBSERVED
+A-012 FAIL | FR-04 invalid populated phone persisted
 A-013 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
-A-013 OBSERVED
+A-013 FAIL | FR-04 invalid populated phone persisted
 A-014 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
 A-014 OBSERVED
 A-015 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
@@ -74,7 +75,7 @@ A-034 PASS
 A-035 STATIC
 A-036 STATIC
 A-037 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
-A-037 OBSERVED
+A-037 PASS
 A-038 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
 A-038 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
 A-101 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
@@ -87,6 +88,12 @@ A-104 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
 A-104 PASS
 A-105 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
 A-105 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-106 PUT http://127.0.0.1:3000/api/users/me HTTP 403 X-Student-Id: 23120127
+A-106 PASS
+A-107 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-107 PASS
+A-108 STATIC
+A-109 STATIC
 B-001 PUT http://127.0.0.1:3000/api/orders/1/cancel HTTP 200 X-Student-Id: 23120127
 B-001 PASS
 B-002 PUT http://127.0.0.1:3000/api/orders/2/cancel HTTP 200 X-Student-Id: 23120127
@@ -124,15 +131,15 @@ B-016 PASS
 B-017 PUT http://127.0.0.1:3000/api/orders/018/cancel HTTP 200 X-Student-Id: 23120127
 B-017 OBSERVED
 B-018 PUT http://127.0.0.1:3000/api/orders/order/cancel HTTP 404 X-Student-Id: 23120127
-B-018 OBSERVED
+B-018 PASS
 B-019 PUT http://127.0.0.1:3000/api/orders/1order/cancel HTTP 404 X-Student-Id: 23120127
-B-019 OBSERVED
+B-019 PASS
 B-020 PUT http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel HTTP 404 X-Student-Id: 23120127
-B-020 OBSERVED
+B-020 PASS
 B-021 PUT http://127.0.0.1:3000/api/orders/2e3/cancel HTTP 404 X-Student-Id: 23120127
-B-021 OBSERVED
+B-021 PASS
 B-022 PUT http://127.0.0.1:3000/api/orders/9007199254740991/cancel HTTP 404 X-Student-Id: 23120127
-B-022 OBSERVED
+B-022 PASS
 B-023 PUT http://127.0.0.1:3000/api/orders/24/cancel HTTP 200 X-Student-Id: 23120127
 B-023 OBSERVED
 B-024 PUT http://127.0.0.1:3000/api/orders/25/cancel HTTP 200 X-Student-Id: 23120127
@@ -148,13 +155,13 @@ B-028 PASS
 B-029 PUT http://127.0.0.1:3000/api/orders/30/cancel HTTP 400 X-Student-Id: 23120127
 B-029 PASS
 B-030 PUT http://127.0.0.1:3000/api/orders/31/cancel HTTP 200 X-Student-Id: 23120127
-B-030 OBSERVED
+B-030 PASS
 B-031 PUT http://127.0.0.1:3000/api/orders/32/cancel HTTP 400 X-Student-Id: 23120127
-B-031 OBSERVED
+B-031 PASS
 B-032 PUT http://127.0.0.1:3000/api/orders/33/cancel HTTP 401 X-Student-Id: 23120127
-B-032 OBSERVED
+B-032 PASS
 B-033 PUT http://127.0.0.1:3000/api/orders/999999999/cancel HTTP 404 X-Student-Id: 23120127
-B-033 OBSERVED
+B-033 PASS
 B-034 STATIC
 B-035 STATIC
 B-036 STATIC
@@ -171,6 +178,11 @@ B-104 PUT http://127.0.0.1:3000/api/orders/999999999/cancel HTTP 404 X-Student-I
 B-104 PASS
 B-105 PUT http://127.0.0.1:3000/api/orders/43/cancel HTTP 400 X-Student-Id: 23120127
 B-105 OBSERVED
+B-106 PUT http://127.0.0.1:3000/api/orders/44/cancel HTTP 403 X-Student-Id: 23120127
+B-106 PASS
+B-107 PUT http://127.0.0.1:3000/api/orders/45/cancel HTTP 200 X-Student-Id: 23120127
+B-107 PASS
+B-108 STATIC
 C-001 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-001 PASS
 C-002 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
@@ -244,7 +256,7 @@ C-035 PASS
 C-036 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-036 OBSERVED
 C-037 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
-C-037 OBSERVED
+C-037 PASS
 C-038 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-038 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
 C-039 STATIC
@@ -260,4 +272,5 @@ C-104 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-104 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
 C-105 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
 C-105 OBSERVED
-{"PASS":45,"FAIL":30,"OBSERVED":47,"STATIC":10,"BLOCKED":0}
+C-106 STATIC
+{"PASS":60,"FAIL":33,"OBSERVED":33,"STATIC":14,"BLOCKED":0}

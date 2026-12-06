@@ -3,7 +3,7 @@
   "caseId": "C-003",
   "suite": "full",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
-  "started": "2026-12-06T03:35:09.769Z",
+  "started": "2026-12-06T04:02:22.347Z",
   "requirement": "FR-15 name presence and length; API §3.3",
   "expectation": "REJECT Return a client-visible validation error and create no product.",
   "observations": [
@@ -30,7 +30,10 @@
         "message": "string",
         "id": "number"
       },
-      "responseMessage": "Product created"
+      "responseMessage": "Product created",
+      "businessChecks": [
+        "Persisted contract outcome: REJECT"
+      ]
     }
   ],
   "assertionErrors": [
