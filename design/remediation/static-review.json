@@ -1,0 +1,156 @@
+[
+  {
+    "id": "A-035",
+    "requirement": "FR-04 / SEC-02",
+    "originalLocation": "backend/server.js:100–134",
+    "originalFinding": "JWT middleware precedes profile mutation; the authenticated user is the bound write target.",
+    "originalVerdict": "conforming",
+    "fixedLocation": "backend/server.js:100–134",
+    "fixedFinding": "Same trusted identity and bound target.",
+    "fixedVerdict": "conforming",
+    "evidence": "A-034/A-106/A-107"
+  },
+  {
+    "id": "A-036",
+    "requirement": "FR-04 / SEC-06",
+    "originalLocation": "backend/server.js:118–134",
+    "originalFinding": "Profile write lacks server-enforced protected-field immutability.",
+    "originalVerdict": "nonconforming",
+    "fixedLocation": "backend/server.js:118–134",
+    "fixedFinding": "Write statement contains only documented personal fields and a bound authenticated target.",
+    "fixedVerdict": "conforming",
+    "evidence": "SRC-A-01; source-only"
+  },
+  {
+    "id": "A-108",
+    "requirement": "SEC-05",
+    "originalLocation": "backend/server.js:118–134",
+    "originalFinding": "Profile mutation values are bound parameters.",
+    "originalVerdict": "conforming",
+    "fixedLocation": "backend/server.js:118–134",
+    "fixedFinding": "The narrowed update still has bound values and ID.",
+    "fixedVerdict": "conforming",
+    "evidence": "A-032/A-107"
+  },
+  {
+    "id": "A-109",
+    "requirement": "SEC-04",
+    "originalLocation": "frontend-web/src/App.jsx:27",
+    "originalFinding": "Reviewed profile greeting inserts the display name as HTML.",
+    "originalVerdict": "nonconforming",
+    "fixedLocation": "frontend-web/src/App.jsx:27",
+    "fixedFinding": "Reviewed greeting uses JSX text interpolation.",
+    "fixedVerdict": "conforming",
+    "evidence": "SRC-A-02; source-only"
+  },
+  {
+    "id": "B-034",
+    "requirement": "SEC-02",
+    "originalLocation": "backend/server.js:100–110,321",
+    "originalFinding": "JWT middleware precedes cancellation.",
+    "originalVerdict": "conforming",
+    "fixedLocation": "backend/server.js:100–110,335",
+    "fixedFinding": "Cancellation still requires JWT middleware.",
+    "fixedVerdict": "conforming",
+    "evidence": "B-013/B-106"
+  },
+  {
+    "id": "B-035",
+    "requirement": "FR-10 / FR-11",
+    "originalLocation": "backend/server.js:311–341",
+    "originalFinding": "Owner history and cancellation lookup bind the authenticated owner.",
+    "originalVerdict": "conforming",
+    "fixedLocation": "backend/server.js:325–350",
+    "fixedFinding": "Authenticated owner is bound in history, update and fallback lookup.",
+    "fixedVerdict": "conforming",
+    "evidence": "B-039/B-040/B-107; ordinary paths"
+  },
+  {
+    "id": "B-036",
+    "requirement": "SEC-05",
+    "originalLocation": "backend/server.js:321–342",
+    "originalFinding": "Order lookup and update bind values.",
+    "originalVerdict": "conforming",
+    "fixedLocation": "backend/server.js:335–350",
+    "fixedFinding": "Atomic update and fallback lookup bind ID and owner.",
+    "fixedVerdict": "conforming",
+    "evidence": "B-015/B-018"
+  },
+  {
+    "id": "B-037",
+    "requirement": "FR-10 / FR-12",
+    "originalLocation": "backend/server.js:321–341,525–565",
+    "originalFinding": "Owner shipping guard is absent. Admin transition handler allows an outgoing transition from canceled and lacks its admin check.",
+    "originalVerdict": "nonconforming",
+    "fixedLocation": "backend/server.js:335–350,534–575",
+    "fixedFinding": "Owner update permits pending/confirmed only; reviewed admin path requires administrator and protects terminal states.",
+    "fixedVerdict": "conforming",
+    "evidence": "BUG-B-01 dynamic; SRC-B-03 source-only"
+  },
+  {
+    "id": "B-038",
+    "requirement": "FR-10 / API §4.6",
+    "originalLocation": "backend/server.js:321–342",
+    "originalFinding": "Owner cancel callback can return success without handling the write error.",
+    "originalVerdict": "nonconforming",
+    "fixedLocation": "backend/server.js:335–350",
+    "fixedFinding": "Checks write/lookup errors and only reports success for a changed row.",
+    "fixedVerdict": "conforming",
+    "evidence": "SRC-B-01; source-only"
+  },
+  {
+    "id": "B-108",
+    "requirement": "SEC-04",
+    "originalLocation": "frontend-admin/src/App.jsx:798–805",
+    "originalFinding": "Reviewed admin address cell interprets stored text as HTML.",
+    "originalVerdict": "nonconforming",
+    "fixedLocation": "frontend-admin/src/App.jsx:799–802",
+    "fixedFinding": "Reviewed address cell uses JSX text interpolation.",
+    "fixedVerdict": "conforming",
+    "evidence": "SRC-B-02; source-only"
+  },
+  {
+    "id": "C-039",
+    "requirement": "FR-12 / SEC-02",
+    "originalLocation": "backend/server.js:167–177",
+    "originalFinding": "No valid-JWT middleware on the selected create route.",
+    "originalVerdict": "nonconforming",
+    "fixedLocation": "backend/server.js:100–110,165–195",
+    "fixedFinding": "JWT middleware precedes role check, validation and persistence.",
+    "fixedVerdict": "conforming",
+    "evidence": "SRC-C-01; source-only"
+  },
+  {
+    "id": "C-040",
+    "requirement": "FR-12 / SEC-03",
+    "originalLocation": "backend/server.js:167–177",
+    "originalFinding": "No administrator decision before the selected create write.",
+    "originalVerdict": "nonconforming",
+    "fixedLocation": "backend/server.js:165–195",
+    "fixedFinding": "Guard checks role from verified identity before insertion.",
+    "fixedVerdict": "conforming",
+    "evidence": "SRC-C-01; source-only"
+  },
+  {
+    "id": "C-041",
+    "requirement": "SEC-05",
+    "originalLocation": "backend/server.js:167–177",
+    "originalFinding": "Insert binds user-supplied values.",
+    "originalVerdict": "conforming",
+    "fixedLocation": "backend/server.js:182–194",
+    "fixedFinding": "Category validation and product insert use bound values.",
+    "fixedVerdict": "conforming",
+    "evidence": "C-021/C-022"
+  },
+  {
+    "id": "C-106",
+    "requirement": "SEC-04",
+    "originalLocation": "frontend-web/src/pages/ProductDetail.jsx:42–52",
+    "originalFinding": "Reviewed product name and description use JSX text interpolation.",
+    "originalVerdict": "conforming",
+    "fixedLocation": "frontend-web/src/pages/ProductDetail.jsx:42–52",
+    "fixedFinding": "Reviewed rendering path remains text interpolation.",
+    "fixedVerdict": "conforming",
+    "evidence": "Source-only surface review"
+  }
+]

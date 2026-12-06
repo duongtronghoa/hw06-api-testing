@@ -1,0 +1,21 @@
+{
+  "id": "INT-0011",
+  "sentAt": "2026-12-06T04:34:00.239Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "targeted B coverage generation",
+  "api": "B",
+  "purpose": "Generate two additional owner-history integration cases before freezing the common suite",
+  "prompt": "raw/INT-0011.prompt.txt",
+  "output": "raw/INT-0011.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T11:34:00+07:00",
+  "outputSavedLocal": "2026-12-06T11:34:37+07:00",
+  "review": "Checked FR-10/11, API §§4.4/4.6, and the pinned owner-scoped history route. B-039/B-040 differ from B-011/B-004 by performing real before/after HTTP reads as the fixture owner.",
+  "decision": "Retain both cases as AI-generated additions. Compare the exact order ID, projected status, total and order date plus independent persisted state.",
+  "followup": "INT-0012",
+  "deliverable": "design/remediation/B-history-ai.json and evidence/original-sut/B/Newman_Report.json",
+  "verification": "Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence."
+}

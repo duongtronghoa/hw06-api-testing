@@ -1,0 +1,21 @@
+{
+  "id": "INT-0012",
+  "sentAt": "2026-12-06T04:41:15.401Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "fixed suite interpretation",
+  "api": "A/B/C",
+  "purpose": "Challenge equivalence, observation treatment and single-case regression",
+  "prompt": "raw/INT-0012.prompt.txt",
+  "output": "raw/INT-0012.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T11:41:15+07:00",
+  "outputSavedLocal": "2026-12-06T11:42:53+07:00",
+  "review": "Reconciled the preliminary local four-run manifests and confirmed A-101 was the only failed case. The review detected that the first controlled regression also changed A-008's HTTP response.",
+  "decision": "Keep preliminary runs. Narrow the deliberate defect to a second ASCII zero and compare all recorded response code, body and schema fields in the final hosted pair. A-101 alone differs.",
+  "followup": null,
+  "deliverable": "reports/CICD_Report.md and evidence/fixed-sut-trial-failing/",
+  "verification": "Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence."
+}

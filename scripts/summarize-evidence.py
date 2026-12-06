@@ -28,6 +28,16 @@ REVIEWS = {
                  "Apply verified absence and full projection to B-015/016 as well. Keep lexical examples, input business "
                  "requirements and unresolved normalization distinct.",
                  None, "reports/Domain_Partition_Table.md and evidence/local/B/Newman_Report.json"),
+    "INT-0011": ("Checked FR-10/11, API §§4.4/4.6, and the pinned owner-scoped history route. "
+                 "B-039/B-040 differ from B-011/B-004 by performing real before/after HTTP reads as the fixture owner.",
+                 "Retain both cases as AI-generated additions. Compare the exact order ID, projected status, total "
+                 "and order date plus independent persisted state.",
+                 "INT-0012", "design/remediation/B-history-ai.json and evidence/original-sut/B/Newman_Report.json"),
+    "INT-0012": ("Reconciled the preliminary local four-run manifests and confirmed A-101 was the only failed case. "
+                 "The review detected that the first controlled regression also changed A-008's HTTP response.",
+                 "Keep preliminary runs. Narrow the deliberate defect to a second ASCII zero and compare all "
+                 "recorded response code, body and schema fields in the final hosted pair. A-101 alone differs.",
+                 None, "reports/CICD_Report.md and evidence/fixed-sut-trial-failing/"),
 }
 
 
@@ -54,6 +64,8 @@ def audit():
         "subsequent recorded evidence was produced from source, CLI execution or downloaded server artifacts.", "",
         "Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 "
         "are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.", "",
+        "INT-0011 and INT-0012 concern the subsequent separate fixed-SUT decision. The same common suite was "
+        "frozen after two additional ordinary owner-history cases. Earlier run and interaction evidence remains archived.", "",
         "INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, "
         "preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. "
         "These timestamps distinguish execution, later commit time and full-suite execution.", "",
@@ -121,6 +133,28 @@ def bugs():
             "A coercion policy could change the numeric-string oracle if the course or API contract documents it.", "",
             "Read-only control discrepancies from the selected source paths are documented in Security Review. "
             "This report and its public Issues contain the dynamically verified business defects.", ""]
+    original = Path("evidence/original-sut/full/Newman_Report.json")
+    if original.is_file():
+        final = get_json(original)
+        out += ["## Fixed SUT verification, with Original SUT evidence preserved", "",
+                "The pinned Original still reproduced all 33 failing business cases. The five existing Issues "
+                "remain evidence about that revision. The separately patched SUT was used to verify fixes only. "
+                "[Fix ledger](Fixed_SUT_Fixes.md) · [Static Review](Static_Case_Review.md)", "",
+                "Representative original HTTP requests and complete recorded JSON envelopes are below. Tokens are "
+                "redacted. Request paths use the fixture order ID allocated in that run.", ""]
+        for row in rows:
+            req = final["cases"][row["caseId"]]["requests"][0]
+            trace = f"../evidence/original-sut/full/Newman_Report.html#{row['caseId']}"
+            out += [f"### {row['id']} · {row['caseId']}", "",
+                    f"{req['method']} {req['url']}  ",
+                    "X-Student-Id: 23120127 · Authorization: redacted  ",
+                    "JSON body: " + (req.get("requestBody") or "(omitted)"), "",
+                    f"HTTP {req['code']} · `{json.dumps(req['responseBody'], ensure_ascii=False)}`.", "",
+                    f"Fixture: {row['setup']}", "",
+                    f"Severity {row['severity']} because this defect compromises " +
+                    {"A": "stored contact details", "B": "fulfillment state", "C": "catalog data integrity"}[row["api"]] +
+                    f". Priority {row['priority']} because it violates {row['ref']}.", "",
+                    f"[Original trace]({trace}) · [GitHub Issue]({links[row['id']]}) · screenshot pending.", ""]
     put(Path("reports/Bug_Report.md"), "\n".join(out))
 
 
@@ -136,7 +170,9 @@ def reaudit():
     baseline = "5dc94921cd0cf1ba3473cf9b24c41a574dd5c1ae"
     name = "evidence/local/full/Newman_Report.json"
     old = json.loads(subprocess.check_output(["git", "show", f"{baseline}:{name}"]))["cases"]
-    new = get_json(Path(name))["cases"]
+    original_run = Path("evidence/original-sut/full/Newman_Report.json")
+    new = get_json(original_run if original_run.is_file() else Path(name))["cases"]
+    link = "../evidence/original-sut/full/Newman_Report.html#" if original_run.is_file() else "../evidence/local/full/Newman_Report.html#"
     original = [key for key, case in old.items() if case.get("original")]
     observed = [key for key, case in old.items() if case["status"] == "OBSERVED"]
     if len(original) != 117 or len(observed) != 47 or not set(old).issubset(new):
@@ -166,7 +202,7 @@ def reaudit():
     for key in original:
         prev, now = old[key], new[key]
         out.append(row([
-            f"[{key}](../evidence/local/full/Newman_Report.html#{key})", now["basis"],
+            f"[{key}]({link}{key})", now["basis"],
             f"{prev['audit']} → {now['audit']}", f"{summary(prev)} → {summary(now)}", now["reason"],
         ]))
     out.extend(["", "## All 47 formerly OBSERVED cases", "",
@@ -182,8 +218,16 @@ def reaudit():
             evidence += "; all seeded order projections unchanged"
         if now["faults"]:
             evidence += "; " + "; ".join(now["faults"])
-        out.append(row([f"[{key}](../evidence/local/full/Newman_Report.html#{key})", now["basis"],
+        out.append(row([f"[{key}]({link}{key})", now["basis"],
                         f"{summary(prev)} → {summary(now)}", evidence]))
+    if original_run.is_file():
+        out += ["", "## Additional AI-generated HTTP cases before suite freeze", "",
+                "| Case | Requirement | Result on original | Independent review |", "|---|---|---|---|"]
+        for key in ("B-039", "B-040"):
+            item = new[key]
+            out.append(row([f"[{key}]({link}{key})", item["basis"], summary(item), item["reason"]]))
+        out += ["", "The B pool now contains 35 AI-generated HTTP cases and five original STATIC reviews. "
+                "Two new cases came from INT-0011, followed by independent review and real execution."]
     put(Path("reports/Case_Reaudit.md"), "\n".join(out))
 
 

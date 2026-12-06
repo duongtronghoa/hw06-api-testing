@@ -8,6 +8,8 @@ Student reported that the course allows full substitution. The local handout con
 
 Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.
 
+INT-0011 and INT-0012 concern the subsequent separate fixed-SUT decision. The same common suite was frozen after two additional ordinary owner-history cases. Earlier run and interaction evidence remains archived.
+
 INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. These timestamps distinguish execution, later commit time and full-suite execution.
 
 The local archive also contains the supplied master prompt and student directions from this session. No prior external AI session was available for audit. Original messages and outputs recorded here contain no reusable credentials. No hidden reasoning was collected.
@@ -646,3 +648,120 @@ Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, 
 Follow-up: None.
 
 Deliverable: reports/Domain_Partition_Table.md and evidence/local/B/Newman_Report.json
+
+## INT-0011 · Targeted B Coverage Generation · API B
+
+Sent 2026-12-06T11:34:00+07:00 · output saved 2026-12-06T11:34:37+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+
+Generate two additional owner-history integration cases before freezing the common suite
+
+### Original prompt
+
+```text
+INT-0011. Continue as AI_TESTING_ASSISTANT. The user selected a separate fixed CI variant while retaining original SUT evidence. The current assignment needs two additional meaningful AI-generated executable B cases, because five of the original 38 B designs are source-only. Review API specification §§4.4 and 4.6, FR-10, FR-11, B-011 and B-004 in cases/B.json, and notes from INT-0010. Draft exactly two normal authenticated owner scenarios with independent SQLite readback plus an actual owner history GET as an integration assertion. One should prove an accepted cancellation remains visible as canceled, the other that refusal from a terminal delivered state leaves the same order visible and unchanged. Explain why this HTTP projection is distinct from B-011/B-004, how to identify the same row, and which response-shape details are unspecified. Use own fixture resources only. No exploit, bypass or vulnerability reproduction. Write the full output to ai-audit/raw/INT-0011.output.md and return the path. Do not edit other files.
+```
+
+### Original output
+
+# INT-0011 · Owner history integration cases after cancellation
+
+Use a fresh order owned by the ordinary signed-in fixture customer for each case. Retain the exact SQLite order ID at setup and carry it into the cancellation path and history lookup. Issue both history requests with that same owner's normal session. Attach `X-Student-Id: 23120127` to login, cancellation and both history requests. Capture the mutation response, independent SQLite snapshots and the matching history entries without retaining session credentials.
+
+## B-039 · Accepted cancellation remains visible in the owner's history
+
+**Technique and basis.** State transition and read integration. FR-10 allows cancellation from confirmed. FR-11 requires owner history to show the order and current state. API §§4.4 and 4.6 identify the history and cancellation routes.
+
+**Setup and steps.**
+
+1. Seed a disposable confirmed order for the signed-in customer with a distinct total, for example 217391, and a retained creation timestamp. Independently read its ID, owner, state, total, shipping address and creation time from SQLite.
+2. Issue `GET /api/orders/my-orders` and find the fixture by its order ID. Verify it appears as confirmed with the seeded total and order date.
+3. Issue the normal `PUT /api/orders/{fixtureId}/cancel` once. Require a successful cancellation outcome.
+4. Independently reread the same SQLite row. Require that it remains present with the same ID, owner, total, address and creation time and that its state is canceled.
+5. Issue a new `GET /api/orders/my-orders` with the same customer session. Require the identified order to remain in history and report canceled with its original total and order date.
+
+**Distinct assertion.** B-011 now stops at SQLite record retention after a pending cancellation. This case uses an actual customer history request on each side of a confirmed cancellation and can detect stale status or omission in that endpoint even if storage is correct.
+
+## B-040 · Terminal-state refusal preserves the same delivered order in the owner's history
+
+**Technique and basis.** Terminal-state guard and read integration. FR-10 prohibits transitions out of delivered and requires an appropriate error. FR-11 and API §4.4 give the owner history outcome. API §4.6 supplies the cancellation route.
+
+**Setup and steps.**
+
+1. Seed a distinct delivered order owned by the signed-in customer with a recognizable total, for example 217492, and a retained creation timestamp. Independently capture the stored row.
+2. Issue `GET /api/orders/my-orders`. Locate the exact fixture ID and capture its delivered state, total and order date.
+3. Issue the normal `PUT /api/orders/{fixtureId}/cancel` once. Require an appropriate refusal.
+4. Independently reread the exact SQLite row and verify the captured order fields remain unchanged, including the delivered state.
+5. Issue a fresh `GET /api/orders/my-orders` with the same session. Require the same fixture ID to appear and its status, total and order date to agree with both the initial history projection and unchanged storage.
+
+**Distinct assertion.** B-004 checks the refusal and persisted state. This case also tests that the failed cancellation leaves the customer-facing HTTP history projection intact.
+
+## Fixture correlation and contract limits
+
+Select the exact order ID captured during fixture creation and confirmed in SQLite. Use the total and order date as secondary comparisons, never match by list position or by total alone. Document the observed client-side mapping from the history response to order ID, current state, total and date. A missing or ambiguous match after a successful setup is a failed history assertion. The contract describes the history fields conceptually but gives no exact JSON names, identifier encoding, envelope, row ordering, timestamp representation, status code or cancellation error schema. Record those details as compatibility evidence. Compare the actual order date semantically where its format is understood. FR-11's UI translation and color rules need separate frontend evidence.
+
+### Independent review and verification
+
+Checked FR-10/11, API §§4.4/4.6, and the pinned owner-scoped history route. B-039/B-040 differ from B-011/B-004 by performing real before/after HTTP reads as the fixture owner.
+
+Retain both cases as AI-generated additions. Compare the exact order ID, projected status, total and order date plus independent persisted state.
+
+Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+
+Follow-up: INT-0012.
+
+Deliverable: design/remediation/B-history-ai.json and evidence/original-sut/B/Newman_Report.json
+
+## INT-0012 · Fixed Suite Interpretation · API A/B/C
+
+Sent 2026-12-06T11:41:15+07:00 · output saved 2026-12-06T11:42:53+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+
+Challenge equivalence, observation treatment and single-case regression
+
+### Original prompt
+
+```text
+INT-0012. Follow up to INT-0011 after the final original suite and local variant executions. Inspect evidence/original-sut/full/Test_Manifest.json, the three local reports under output/execution/fixed-*/full, and fixed-sut/series.json. Challenge whether the unchanged suite really supports a passing demonstration while observations remain, and verify the expected single-case A-101 regression versus other response differences. Review the patch scope and whether the source-only access-control and rendering findings should remain separate from the five dynamic defects. Do not propose exploit requests or vulnerability reproduction. Write your full actual output to ai-audit/raw/INT-0012.output.md and return the path. Do not edit other files.
+```
+
+### Original output
+
+# INT-0012 · Fixed-variant evidence review
+
+## The four reports use the same full suite
+
+The original manifest and the three variant manifests are byte-identical. Their common suite digest, `321f339da6e31841d72f45daa5388a409755939c726032168b627ecfc981bf21`, also appears in all four reports. The runner computes it from test definitions, the generated collection and runner sources. I compared each report's case IDs, kinds and request counts against the manifest and found no differences. Each report covers 142 designs, with 128 executed cases and 136 Newman requests. Four additional HTTP requests are setup outside that Newman count. The 14 source-only cases each have zero requests. Both B-039 and B-040 ran all three stages in all variants and passed the history and persistence checks.
+
+| Local run | PASS | OBSERVED | FAIL | STATIC | Failed Newman assertions | Compatibility failures |
+|---|---:|---:|---:|---:|---:|---:|
+| Original pinned SUT | 62 | 33 | 33 | 14 | 30 | 0 |
+| Fixed variant · passing | 92 | 36 | 0 | 14 | 0 | 0 |
+| Fixed variant · controlled failure | 91 | 36 | 1 | 14 | 1 | 0 |
+| Fixed variant · restored | 92 | 36 | 0 | 14 | 0 | 0 |
+
+All four reports show zero blocked cases and no infrastructure errors. The passing and restored versions support a green demonstration of the unchanged full suite against the fixed variant. In those versions, all enforced invariants pass, while 36 cases retain observational classifications because those inputs leave some behavior unspecified. A-009, A-012 and A-013 illustrate the distinction. The original run failed their independent persistence checks. The fixed run returned 400 and left the original profile unchanged, so each case satisfies its invariant and retains its observational label. A literal claim of 128 `PASS` labels would be incorrect. Preserve the 33 original failing cases and five original dynamic defect groups.
+
+## One failed case, two observed response changes
+
+- **A-101 is the only failed case.** The passing and restored versions accepted and stored `0001234567` with HTTP 200. The deliberate second-digit restriction returned 400 and left the baseline phone unchanged. The same case therefore failed its HTTP assertion and independent expected-state check. These are two evidence points for one failed case. FR-04 supplies no second-digit restriction.
+- **A-008 also changed response.** The passing version accepted the phone with full-width decimal digits after the leading zero and the controlled-failure version rejected it without altering the profile. Both outcomes satisfy the existing observation's branch-specific invariants, so A-008 remains `OBSERVED`. Among the captured status, media type, field types and message/error values, A-008 and A-101 were the only changes between the passing and controlled-failure reports. Passing and restored matched on all of that response metadata.
+- `series.json` matches the recorded SUT revision for each variant. I checked the variant Git tree objects. Passing and restored have the same tree, and passing to controlled failure changes one line in `backend/server.js`. Report the demonstration as **one failed case** and retain A-008's response difference as an observation.
+
+## Patch scope and evidence classification
+
+The three functional patch groups cover profile phone validation, the ordinary owner's guarded and atomic cancellation, and product create validation for name, price and existing category. This corresponds to the five dynamic defect groups: profile phone, owner transition, product name, product price and product category. The profile write allowlist and product JWT/admin guards also address the distinct A-036, C-039 and C-040 source findings. Their acceptance evidence remains review of the patched write and guard paths. The routine authorized suite demonstrates their supported paths.
+
+The rendering patch changes the reviewed profile greeting and admin order address to text rendering, corresponding to A-109 and B-108. The neighboring product-detail review C-106 already described text rendering. The additional admin order-status patch applies role and terminal-state controls to the adjacent admin mutation. The three-route suite does not directly exercise that admin mutation or the UI, so keep those fixes and findings scoped to source review. Neither the local green run nor those patches alone supports a broader claim about security, rendering or all EShop endpoints.
+
+Evidence: `evidence/original-sut/full/Test_Manifest.json`, `evidence/original-sut/full/Newman_Report.json`, the matching reports and manifests in `output/execution/fixed-{passing,failing,restored}/full/`, `fixed-sut/series.json`, and the ordered patches in `fixed-sut/`.
+
+### Independent review and verification
+
+Reconciled the preliminary local four-run manifests and confirmed A-101 was the only failed case. The review detected that the first controlled regression also changed A-008's HTTP response.
+
+Keep preliminary runs. Narrow the deliberate defect to a second ASCII zero and compare all recorded response code, body and schema fields in the final hosted pair. A-101 alone differs.
+
+Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+
+Follow-up: None.
+
+Deliverable: reports/CICD_Report.md and evidence/fixed-sut-trial-failing/
