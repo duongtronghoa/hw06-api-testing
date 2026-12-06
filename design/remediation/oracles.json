@@ -1,0 +1,373 @@
+{
+  "A-008": {
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
+    "expectation": "If accepted, store a phone starting with 0 and containing 10–11 decimal digits. Observe the Unicode normalization policy."
+  },
+  "A-009": {
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
+    "expectation": "If accepted, persist a valid phone without surrounding whitespace. Rejection and trimming are both allowed; the stored invalid value is a failure."
+  },
+  "A-012": {
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
+    "expectation": "If accepted, persist a valid scalar phone. Observe whether equivalent normalization or rejection is chosen."
+  },
+  "A-013": {
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
+    "expectation": "If accepted, persist a valid scalar phone. Record coercion policy separately."
+  },
+  "A-014": {
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants."
+  },
+  "A-015": {
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants."
+  },
+  "A-018": {
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success."
+  },
+  "A-019": {
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success."
+  },
+  "A-020": {
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success."
+  },
+  "A-021": {
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success."
+  },
+  "A-023": {
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
+    "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity."
+  },
+  "A-024": {
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
+    "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity."
+  },
+  "A-025": {
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
+    "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity."
+  },
+  "A-026": {
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately."
+  },
+  "A-027": {
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
+    "expectation": "Observe name omission semantics. If accepted, verify the supplied phone and address and retain identity."
+  },
+  "A-028": {
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
+    "expectation": "Observe address omission semantics. If accepted, verify the supplied name and phone and retain identity."
+  },
+  "A-029": {
+    "invariant": {
+      "fields": []
+    },
+    "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection."
+  },
+  "A-030": {
+    "invariant": {
+      "fields": []
+    },
+    "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection."
+  },
+  "A-031": {
+    "invariant": {
+      "fields": []
+    },
+    "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection."
+  },
+  "A-037": {
+    "kind": "OK",
+    "expectation": "A valid update succeeds and persists the three requested fields. Record and check the compatibility envelope separately."
+  },
+  "B-017": {
+    "invariant": {
+      "acceptedState": "canceled"
+    },
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
+  },
+  "B-023": {
+    "invariant": {
+      "acceptedState": "canceled"
+    },
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
+  },
+  "B-024": {
+    "invariant": {
+      "acceptedState": "canceled"
+    },
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
+  },
+  "B-025": {
+    "invariant": {
+      "acceptedState": "canceled"
+    },
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
+  },
+  "B-026": {
+    "invariant": {
+      "acceptedState": "canceled"
+    },
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
+  },
+  "B-027": {
+    "invariant": {
+      "acceptedState": "canceled"
+    },
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
+  },
+  "B-105": {
+    "invariant": {
+      "acceptedState": "canceled"
+    },
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
+  },
+  "B-018": {
+    "kind": "REJECT",
+    "verifyAbsent": true,
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
+  },
+  "B-019": {
+    "kind": "REJECT",
+    "verifyAbsent": true,
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
+  },
+  "B-020": {
+    "kind": "REJECT",
+    "verifyAbsent": true,
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
+  },
+  "B-021": {
+    "kind": "REJECT",
+    "verifyAbsent": true,
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
+  },
+  "B-022": {
+    "kind": "REJECT",
+    "verifyAbsent": true,
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
+  },
+  "B-030": {
+    "kind": "OK",
+    "expectation": "The owned confirmed order must become canceled. Record and check the compatibility envelope independently."
+  },
+  "B-031": {
+    "kind": "REJECT",
+    "expectation": "The delivered order must remain delivered and unchanged. Record and check the compatibility error envelope separately."
+  },
+  "B-032": {
+    "kind": "AUTH",
+    "expectation": "Reject unauthenticated cancellation, preserve the confirmed order, and check compatibility shape separately."
+  },
+  "B-033": {
+    "kind": "REJECT",
+    "expectation": "The fixture's absent target cannot cancel another order. Verify the existing fixture remains unchanged and check compatibility shape separately.",
+    "verifyAbsent": true
+  },
+  "C-006": {
+    "invariant": {
+      "fields": [
+        "price",
+        "description",
+        "imageUrl",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-009": {
+    "invariant": {
+      "fields": [
+        "price",
+        "description",
+        "imageUrl",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-014": {
+    "invariant": {
+      "fields": [
+        "name",
+        "description",
+        "imageUrl",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-025": {
+    "invariant": {
+      "fields": [
+        "name",
+        "price",
+        "description",
+        "imageUrl",
+        "category_id"
+      ],
+      "category": 2
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-030": {
+    "invariant": {
+      "fields": [
+        "name",
+        "price",
+        "imageUrl",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-031": {
+    "invariant": {
+      "fields": [
+        "name",
+        "price",
+        "description",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-032": {
+    "invariant": {
+      "fields": [
+        "name",
+        "price",
+        "imageUrl",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-033": {
+    "invariant": {
+      "fields": [
+        "name",
+        "price",
+        "description",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-036": {
+    "invariant": {
+      "fields": [
+        "name",
+        "price",
+        "description",
+        "imageUrl",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-105": {
+    "invariant": {
+      "fields": [
+        "price",
+        "description",
+        "imageUrl",
+        "category_id"
+      ]
+    },
+    "expectation": "Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row."
+  },
+  "C-037": {
+    "kind": "OK",
+    "expectation": "A valid admin create succeeds and persists exactly one product with the submitted values. Record and check the compatibility envelope separately."
+  }
+}

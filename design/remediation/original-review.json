@@ -1,0 +1,361 @@
+{
+  "A-001": {
+    "reason": "Nine decimal digits violates the inclusive lower limit; verify rejection and unchanged valid profile."
+  },
+  "A-002": {
+    "reason": "Ten digits with an initial zero meets the lower bound; the exact seeded update must persist."
+  },
+  "A-003": {
+    "reason": "Eleven digits meets the upper bound and must retain the leading zero on readback."
+  },
+  "A-004": {
+    "reason": "Twelve digits exceeds the upper bound even with a valid prefix; verify no successful update."
+  },
+  "A-005": {
+    "reason": "A ten-digit value with nonzero initial digit fails the prefix constraint independently of length."
+  },
+  "A-006": {
+    "reason": "A letter inside the value breaks the digit-only condition; no policy about outer trimming is relevant."
+  },
+  "A-007": {
+    "reason": "An internal separator makes the stored phone nonconforming; this differs from trim ambiguity."
+  },
+  "A-008": {
+    "reason": "Unicode digit repertoire is unspecified. On success require a leading zero and 10–11 decimal digits; record canonicalization."
+  },
+  "A-009": {
+    "verdict": "INCOMPLETE",
+    "reason": "Accept or trim remains unspecified. The original omitted a failure for persisting the literal spaces; assert validity of populated data."
+  },
+  "A-010": {
+    "reason": "The supplied number cannot encode the required leading zero; actual truncated-width data substantiates failure."
+  },
+  "A-011": {
+    "reason": "A Boolean has no meaningful phone interpretation; both scalar representation and persisted length fail."
+  },
+  "A-012": {
+    "reason": "Array normalization may be attempted; the original already named a valid scalar. Implement validation of the resulting phone."
+  },
+  "A-013": {
+    "verdict": "INCOMPLETE",
+    "reason": "Object handling is ambiguous, but the original readback lacked the populated-phone invariant. Stored object text is nonconforming."
+  },
+  "A-014": {
+    "reason": "Explicit null might clear the field; the source supplies no clear/required semantics. On success still match valid name/address."
+  },
+  "A-015": {
+    "reason": "Explicit empty string may represent clearing. Leave empty policy open and verify submitted companion fields."
+  },
+  "A-016": {
+    "reason": "FR-04 authorizes this ordinary Vietnamese name. Preserve the supplied Unicode value and other valid fields."
+  },
+  "A-017": {
+    "reason": "The apostrophe is a normal name character. Preserve its value and retain identity without inventing a character restriction."
+  },
+  "A-018": {
+    "reason": "FR-04 gives no length maximum for names. Measure long-name behavior and verify the ordinary phone/address."
+  },
+  "A-019": {
+    "reason": "Empty name policy is unspecified. Evaluate phone and address if accepted; record any name change."
+  },
+  "A-020": {
+    "reason": "Nullability of name is unspecified. Evaluate phone and address if accepted; record any clear."
+  },
+  "A-021": {
+    "reason": "API §2.2's string sample does not settle coercion of numeric name. Validate the supplied phone/address on success."
+  },
+  "A-022": {
+    "reason": "The ordinary Vietnamese delivery address is in scope; assert persisted value and other supplied fields."
+  },
+  "A-023": {
+    "reason": "FR-04 does not define clearing the address. On success validate provided phone/name and identity."
+  },
+  "A-024": {
+    "reason": "Address null semantics are unspecified; verify the other recognized successful changes."
+  },
+  "A-025": {
+    "verdict": "INCOMPLETE",
+    "reason": "The original checked only the ambiguous address conversion. Verify the unambiguous name and phone on acceptance."
+  },
+  "A-026": {
+    "verdict": "INCOMPLETE",
+    "reason": "Phone omission may clear the old value because full versus partial PUT is unstated. Verify the two supplied values independently."
+  },
+  "A-027": {
+    "verdict": "INCOMPLETE",
+    "reason": "Omission of name is ambiguous. If the update succeeds the original overlooked the prescribed phone/address fixture values."
+  },
+  "A-028": {
+    "verdict": "INCOMPLETE",
+    "reason": "Omission of address is ambiguous. If accepted, verify the submitted name and valid phone."
+  },
+  "A-029": {
+    "reason": "An empty object has unspecified PUT semantics; log clears explicitly, protect identity and require no write on rejection."
+  },
+  "A-030": {
+    "reason": "The root array differs from the illustrated object; record acceptance, protect the identity and capture all changed fields."
+  },
+  "A-031": {
+    "reason": "The root null parser rejection is observable; the corrected wording preserves all profile state on rejection."
+  },
+  "A-032": {
+    "reason": "Full overwrite of the three allowed fields is a direct FR-04 contract check with readback."
+  },
+  "A-033": {
+    "reason": "Two valid writes must each persist the intended values. The original only checked readback of the second phase."
+  },
+  "A-034": {
+    "reason": "Absent credentials exercise the SEC-02 gate; use a valid body to isolate authentication and verify unchanged state."
+  },
+  "A-035": {
+    "reason": "Owner ID from verified request context and scoped write are static evidence; positive isolation supplement is A-107."
+  },
+  "A-036": {
+    "reason": "A source allowlist criterion is appropriate. It reports a control discrepancy without invoking privileged behavior."
+  },
+  "A-037": {
+    "reason": "A complete accepted update requires persistence even when response schema is unspecified. Keep the shape as compatibility-only."
+  },
+  "A-038": {
+    "reason": "Signed international notation fails the documented local leading-zero form; no exact error envelope is required."
+  },
+  "B-001": {
+    "reason": "Pending to canceled is explicit for an ordinary owner; verify the single target."
+  },
+  "B-002": {
+    "reason": "Confirmed to canceled is explicit for an ordinary owner; verify the single target."
+  },
+  "B-003": {
+    "reason": "FR-10 expressly bars an ordinary owner from canceling a shipping order. Preserve the failing oracle."
+  },
+  "B-004": {
+    "reason": "Delivered is terminal, so rejection and an unchanged snapshot are business requirements."
+  },
+  "B-005": {
+    "reason": "Already canceled is terminal. Reject the new transition without writing."
+  },
+  "B-006": {
+    "reason": "First pending cancellation succeeds, second fails, both snapshots must be canceled; stable material fields remain."
+  },
+  "B-007": {
+    "reason": "Confirmed variant covers distinct starting state and repeat behavior, with independent phase assertions."
+  },
+  "B-008": {
+    "reason": "Cancellation targets status; total and the order identity remain unchanged."
+  },
+  "B-009": {
+    "reason": "Cancellation targets status; an existing delivery address should not change in this fixture."
+  },
+  "B-010": {
+    "reason": "Delivered rejection must preserve status and order values, not merely return a client status."
+  },
+  "B-011": {
+    "reason": "The first audit narrowed unsupported owner-history HTTP verification to the stored record inspected by this runner."
+  },
+  "B-012": {
+    "reason": "The prior correction materializes a separate control order. Verify the observed control comparison."
+  },
+  "B-013": {
+    "reason": "Use an eligible order to isolate missing authentication; no legitimate change is possible."
+  },
+  "B-014": {
+    "reason": "A terminal order is still protected first; the request has no caller identity and the row remains unchanged."
+  },
+  "B-015": {
+    "reason": "The controlled absent ID cannot cancel an order; do not infer exact 404 from the appendix."
+  },
+  "B-016": {
+    "reason": "Fixture zero is absent. The rejection follows absence rather than any undocumented numeric grammar."
+  },
+  "B-017": {
+    "reason": "Canonical path spelling is open. Success must affect only the eligible normalized target; rejection leaves it unchanged."
+  },
+  "B-018": {
+    "reason": "Alphabetic syntax is unspecified; verify no fixture ID resolves and assert no order changed."
+  },
+  "B-019": {
+    "reason": "Prefix-like spelling is unspecified; enforce the known-absent invariant separately from parsing."
+  },
+  "B-020": {
+    "reason": "Unbounded identifier precision is unspecified; validate fixture absence and protect all seeded orders."
+  },
+  "B-021": {
+    "verdict": "INCOMPLETE",
+    "reason": "The original distinguished exponent spelling but did not require proving no order changed. Verify both fixture absence and no writes."
+  },
+  "B-022": {
+    "reason": "Safe-integer edge is not a contract limit; known absence and unchanged orders are testable."
+  },
+  "B-023": {
+    "reason": "Empty body-object policy is open. A success must cancel; a rejection must leave the order unchanged."
+  },
+  "B-024": {
+    "reason": "The note field is unspecified, but the status transition and no unintended change are still checkable."
+  },
+  "B-025": {
+    "reason": "Root-null parsing is unspecified. Separate representation acceptance from the order invariant."
+  },
+  "B-026": {
+    "reason": "Root-array parsing is unspecified. Verify canceled if accepted and unchanged if rejected."
+  },
+  "B-027": {
+    "reason": "A scalar body may be rejected by the parser; a 2xx still entails cancellation of that eligible order."
+  },
+  "B-028": {
+    "reason": "Undocumented bodies cannot override the terminal delivered rule."
+  },
+  "B-029": {
+    "reason": "An extra annotation cannot make a canceled order eligible again."
+  },
+  "B-030": {
+    "reason": "The original called for independent state confirmation. Wire its promised mutation check into the runner, alongside compatibility."
+  },
+  "B-031": {
+    "reason": "The original identified terminal-state evidence. Implement rejection and persistence independently from error keys."
+  },
+  "B-032": {
+    "reason": "No-token rejection is required by SEC-02. Assert it and unchanged state in the envelope probe."
+  },
+  "B-033": {
+    "verdict": "INCOMPLETE",
+    "reason": "The original deferred missing-order rejection to a different case. This request must also reject and preserve all fixtures."
+  },
+  "B-034": {
+    "reason": "Authentication middleware and JWT verification support a scoped static result, corroborated by no-token and invalid-token checks."
+  },
+  "B-035": {
+    "reason": "Lookup uses the signed-in owner's identity. B-107 exercises only positive authorized routing and a second owner's control row."
+  },
+  "B-036": {
+    "reason": "Order lookup and update bind values separately. This is a defensive review of the selected path."
+  },
+  "B-037": {
+    "reason": "Document shipping behavior per actor and route. This selected ordinary-owner route fails B-003."
+  },
+  "B-038": {
+    "reason": "Report terminal guard inspection separately from callback reliability; avoid inventing a database fault."
+  },
+  "C-001": {
+    "reason": "254 ASCII characters are below the specified ceiling; verify creation and the exact name."
+  },
+  "C-002": {
+    "reason": "255 ASCII characters are the inclusive FR-15 upper limit."
+  },
+  "C-003": {
+    "reason": "256 ASCII characters exceed the limit; persisted insertion demonstrates failure."
+  },
+  "C-004": {
+    "reason": "A one-character nonempty name satisfies the specified contract."
+  },
+  "C-005": {
+    "reason": "The empty string fails the required product-name condition, independent of trimming."
+  },
+  "C-006": {
+    "reason": "Whitespace-only naming policy is ambiguous. If accepted, still verify nonempty scalar name, price and category."
+  },
+  "C-007": {
+    "reason": "The missing required name must not create a product."
+  },
+  "C-008": {
+    "reason": "Null provides no required name; preserve product count on rejection."
+  },
+  "C-009": {
+    "reason": "String coercion is unspecified for numeric names; if accepted ensure a valid persisted name and other required values."
+  },
+  "C-010": {
+    "reason": "Unicode text is allowed subject to the documented length limit; compare exact ordinary name."
+  },
+  "C-011": {
+    "reason": "Zero is excluded by the expressly positive price requirement."
+  },
+  "C-012": {
+    "reason": "One is a valid positive integer representative and serves as a contrast with zero."
+  },
+  "C-013": {
+    "reason": "Negative one fails the explicit >0 rule."
+  },
+  "C-014": {
+    "reason": "Currency precision and fractional acceptance are unspecified; an accepted price must stay numeric and positive."
+  },
+  "C-015": {
+    "reason": "The specified contract has no price maximum; this positive fixture should persist without precision loss."
+  },
+  "C-016": {
+    "reason": "FR-15 lists positive number under input constraints. RFC 8259 makes the serialized string distinct; SQLite numeric persistence does not validate the wire type."
+  },
+  "C-017": {
+    "reason": "Boolean is a separate wire type under RFC 8259. SQLite converting true to 1 does not satisfy the positive-number input contract."
+  },
+  "C-018": {
+    "reason": "Object input is nonnumeric and stored object text also violates numeric data integrity."
+  },
+  "C-019": {
+    "reason": "Omission fails the expressly required price condition even with the other valid fields."
+  },
+  "C-020": {
+    "reason": "Null price is not a positive numeric input and must not add a row."
+  },
+  "C-021": {
+    "reason": "The original requested category preservation without a before/after fixture. The first audit limits this case to category 2 readback."
+  },
+  "C-022": {
+    "reason": "A numeric category identifier is still invalid if absent from the seeded category list."
+  },
+  "C-023": {
+    "reason": "Omission violates the required category relation independently of referential existence."
+  },
+  "C-024": {
+    "reason": "Null has no category association. Reject and check no product row was added."
+  },
+  "C-025": {
+    "reason": "Wire representation of category ID is unspecified. If normalized successfully, the reference must resolve to the intended category 2."
+  },
+  "C-026": {
+    "reason": "This non-integral value is absent from the category list. Rejection follows referential absence."
+  },
+  "C-027": {
+    "reason": "Description is not among the required fields. Verify the supplied fields without assuming an omitted default."
+  },
+  "C-028": {
+    "reason": "Image URL is not a listed mandatory field. Required fields and supplied description must persist."
+  },
+  "C-029": {
+    "reason": "Minimum valid body checks the three explicit prerequisites. Avoid requiring null defaults for omitted optional properties."
+  },
+  "C-030": {
+    "reason": "Description nullability remains exploratory; still enforce valid required fields and other supplied values."
+  },
+  "C-031": {
+    "reason": "Image nullability remains exploratory; still enforce valid required fields and other supplied values."
+  },
+  "C-032": {
+    "reason": "Empty description policy is unstated. Any accepted create must satisfy the required-field invariants."
+  },
+  "C-033": {
+    "reason": "Absolute URL enforcement is undocumented. Verify supplied product fields when this representation is accepted."
+  },
+  "C-034": {
+    "reason": "Persistence of all five supplied fields is valid evidence for a correct admin create."
+  },
+  "C-035": {
+    "reason": "First audit added the actual category before/after check promised by this case."
+  },
+  "C-036": {
+    "reason": "First audit separated duplicate fixtures by price. A POST must not mutate the pre-existing product irrespective of duplicate-name policy."
+  },
+  "C-037": {
+    "reason": "The original explicitly intended a create check. Assert row creation and required fields; the ID envelope and correlation are compatibility evidence."
+  },
+  "C-038": {
+    "reason": "Retain the negative-price business oracle even though the precise response envelope is unspecified."
+  },
+  "C-039": {
+    "reason": "JWT must gate create under SEC-02/FR-12. Source discrepancy is recorded without exercising the missing gate."
+  },
+  "C-040": {
+    "reason": "Admin role must gate create under SEC-03/FR-12. The valid administrator run only proves the permitted path."
+  },
+  "C-041": {
+    "reason": "Source binding checks the selected insert independently from authentication, validation and other queries."
+  }
+}
