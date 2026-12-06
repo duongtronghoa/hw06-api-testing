@@ -6,8 +6,8 @@
   },
   "stages": {
     "passing": "a70ced2220e0df4a1bd9be4fbd6d8015ac6771da",
-    "failing": "9ad1fd0e8af5cd45be06e7034442ca5f98bed7f4",
-    "restored": "f0520d9baa355f29b21611d8087fd4cf5a9aa967"
+    "failing": "2fe2088fa278de28058cbacf52ef279beee41f47",
+    "restored": "9f508d4040c83228ba4659e50e95ca69feb479c7"
   },
   "patches": [
     {
@@ -37,6 +37,18 @@
     {
       "file": "07-restore-validation.patch",
       "commit": "f0520d9baa355f29b21611d8087fd4cf5a9aa967"
+    },
+    {
+      "file": "08-isolated-regression.patch",
+      "commit": "2fe2088fa278de28058cbacf52ef279beee41f47"
+    },
+    {
+      "file": "09-restore-isolated-regression.patch",
+      "commit": "9f508d4040c83228ba4659e50e95ca69feb479c7"
     }
-  ]
+  ],
+  "preliminaryStages": {
+    "failing": "9ad1fd0e8af5cd45be06e7034442ca5f98bed7f4",
+    "restored": "f0520d9baa355f29b21611d8087fd4cf5a9aa967"
+  }
 }
