@@ -4,5 +4,5 @@
     "B-001",
     "C-001"
   ],
-  "injectFailure": false
+  "injectFailure": true
 }
