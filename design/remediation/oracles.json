@@ -44,18 +44,22 @@
       "fields": [
         "name",
         "shipping_address"
-      ]
+      ],
+      "validPhone": true,
+      "allowClearedPhone": true
     },
-    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants."
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04."
   },
   "A-015": {
     "invariant": {
       "fields": [
         "name",
         "shipping_address"
-      ]
+      ],
+      "validPhone": true,
+      "allowClearedPhone": true
     },
-    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants."
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04."
   },
   "A-018": {
     "invariant": {
@@ -125,9 +129,11 @@
       "fields": [
         "name",
         "shipping_address"
-      ]
+      ],
+      "validPhone": true,
+      "allowClearedPhone": true
     },
-    "expectation": "Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately."
+    "expectation": "Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately. A non-cleared phone must still satisfy FR-04."
   },
   "A-027": {
     "invariant": {

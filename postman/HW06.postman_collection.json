@@ -694,7 +694,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define clearing or nullability. Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
+            "description": "FR-04 does not define clearing or nullability. Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":null,\"shipping_address\":\"101 Test Street\"}"
@@ -742,7 +742,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define clearing semantics. Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
+            "description": "FR-04 does not define clearing semantics. Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"\",\"shipping_address\":\"101 Test Street\"}"
@@ -1270,7 +1270,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 does not document required fields or partial PUT. Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately.",
+            "description": "API §2.2 does not document required fields or partial PUT. Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately. A non-cleared phone must still satisfy FR-04.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"No Phone Fixture\",\"shipping_address\":\"11 Fixture Road\"}"

@@ -14,6 +14,7 @@ const apis = ['A', 'B', 'C'];
 const sutCommit = '85af3ba875c88283615e22cb108f13e2fccaf0e9';
 const baseUrl = 'http://127.0.0.1:3000';
 const studentIdHeader = { 'X-Student-Id': '23120127' };
+const otherProfilesSql = 'SELECT id,name,phone,shipping_address,email,role FROM users WHERE id!=? ORDER BY id';
 const suite = process.argv[2] || 'full';
 if (![...apis, 'full', 'demo'].includes(suite)) throw new Error('Unknown suite ' + suite);
 const output = join('output', 'execution', suite);
@@ -101,7 +102,7 @@ function prepareFixture(test, user, otherUser) {
     db.prepare('UPDATE users SET name=?, phone=?, shipping_address=? WHERE id=?')
       .run('HW06 Prior', '09876543210', '99 Prior Street', user.id);
     if (test.verifyPeer) {
-      return { profilePeer: db.prepare('SELECT id,name,phone,shipping_address FROM users WHERE id!=? ORDER BY id').all(user.id) };
+      return { profilePeer: db.prepare(otherProfilesSql).all(user.id) };
     }
   }
   if (test.api === 'B') {
@@ -172,7 +173,8 @@ function facts(test, code, before, after) {
       }
       if (test.invariant.validPhone) {
         verification.push('Persisted scalar phone satisfies FR-04');
-        if (typeof after.phone !== 'string' || !/^0\p{Nd}{9,10}$/u.test(after.phone)) {
+        const cleared = test.invariant.allowClearedPhone && (after.phone === null || after.phone === '');
+        if (!cleared && (typeof after.phone !== 'string' || !/^0\p{Nd}{9,10}$/u.test(after.phone))) {
           failures.push('FR-04 invalid populated phone persisted');
         }
       }
@@ -309,8 +311,7 @@ async function run() {
         if (!request.allOrdersUnchanged) result.faults.push('An order changed despite the absent target');
       }
       if (fixture.profilePeer) {
-        const otherProfiles = db.prepare('SELECT id,name,phone,shipping_address FROM users WHERE id!=? ORDER BY id')
-          .all(ownerFor(test).id);
+        const otherProfiles = db.prepare(otherProfilesSql).all(ownerFor(test).id);
         request.peerUnchanged = isDeepStrictEqual(fixture.profilePeer, otherProfiles);
         if (!request.peerUnchanged) result.faults.push('Independent profile changed');
       }
@@ -334,7 +335,8 @@ async function run() {
         }
       }
       if (test.id === 'C-037' && actual.length === 1 && request.responseFields?.id === 'number') {
-        request.responseMatchesCreatedId = args.response.json().id === actual[0].id;
+        request.responseProductId = args.response.json().id;
+        request.responseMatchesCreatedId = request.responseProductId === actual[0].id;
         if (!request.responseMatchesCreatedId) result.compatibilityFaults.push('Response ID did not match the created row');
       }
     }));

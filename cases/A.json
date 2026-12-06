@@ -447,7 +447,7 @@
     "data": {
       "phone": null
     },
-    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.",
     "basis": "FR-04 does not define clearing or nullability",
     "kind": "OBSERVE",
     "source": "INT-0002",
@@ -455,7 +455,9 @@
       "fields": [
         "name",
         "shipping_address"
-      ]
+      ],
+      "validPhone": true,
+      "allowClearedPhone": true
     },
     "audit": "VALID",
     "reason": "Explicit null might clear the field; the source supplies no clear/required semantics. On success still match valid name/address.",
@@ -484,7 +486,7 @@
     "data": {
       "phone": ""
     },
-    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.",
     "basis": "FR-04 does not define clearing semantics",
     "kind": "OBSERVE",
     "source": "INT-0002",
@@ -492,7 +494,9 @@
       "fields": [
         "name",
         "shipping_address"
-      ]
+      ],
+      "validPhone": true,
+      "allowClearedPhone": true
     },
     "audit": "VALID",
     "reason": "Explicit empty string may represent clearing. Leave empty policy open and verify submitted companion fields.",
@@ -880,7 +884,7 @@
       "name": "No Phone Fixture",
       "shipping_address": "11 Fixture Road"
     },
-    "expectation": "Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately.",
+    "expectation": "Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately. A non-cleared phone must still satisfy FR-04.",
     "basis": "API §2.2 does not document required fields or partial PUT",
     "kind": "OBSERVE",
     "source": "INT-0002",
@@ -888,7 +892,9 @@
       "fields": [
         "name",
         "shipping_address"
-      ]
+      ],
+      "validPhone": true,
+      "allowClearedPhone": true
     },
     "audit": "INCOMPLETE",
     "reason": "Phone omission may clear the old value because full versus partial PUT is unstated. Verify the two supplied values independently.",
