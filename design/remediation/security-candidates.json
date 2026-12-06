@@ -1,0 +1,95 @@
+{
+  "A": [
+    {
+      "operation": "put",
+      "technique": "Authentication",
+      "title": "Invalid credential rejected without profile changes",
+      "data": {},
+      "credential": "invalid",
+      "kind": "AUTH",
+      "expectation": "Reject a plainly invalid bearer credential and preserve both fixture profiles.",
+      "basis": "SEC-02; API §2; FR-04",
+      "verifyPeer": true
+    },
+    {
+      "operation": "put",
+      "technique": "Ownership",
+      "title": "Second signed-in customer updates only their own profile",
+      "data": {
+        "name": "HW06 Second Customer",
+        "phone": "0934567890"
+      },
+      "actor": "peer",
+      "kind": "OK",
+      "expectation": "The second customer's profile changes and the other fixture profiles remain unchanged.",
+      "basis": "FR-04; API §2.2",
+      "verifyPeer": true
+    },
+    {
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Check binding of profile write values",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "The reviewed profile write binds values separately from SQL text.",
+      "basis": "SEC-05; API §2.2"
+    },
+    {
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Review UI rendering of the profile display name",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "User-supplied profile names are rendered as text in a related frontend surface.",
+      "basis": "SEC-04; related UI, separate from API §2.2"
+    }
+  ],
+  "B": [
+    {
+      "operation": "cancel",
+      "technique": "Authentication",
+      "title": "Invalid credential rejected for an eligible order",
+      "data": {
+        "state": "pending"
+      },
+      "credential": "invalid",
+      "kind": "AUTH",
+      "expectation": "Reject a plainly invalid bearer credential and preserve the order.",
+      "basis": "SEC-02; API §4; FR-10"
+    },
+    {
+      "operation": "cancel",
+      "technique": "Ownership",
+      "title": "Second signed-in customer cancels their own confirmed order",
+      "data": {
+        "state": "confirmed"
+      },
+      "actor": "peer",
+      "kind": "OK",
+      "expectation": "Only the second customer's confirmed order moves to canceled. Verify another customer's pending order remains intact.",
+      "basis": "FR-10; FR-11; API §4.6",
+      "verifyPeer": true,
+      "peerDifferentOwner": true
+    },
+    {
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Review the order-address UI rendering surface",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "User-supplied order addresses are rendered as text in the reviewed admin surface.",
+      "basis": "SEC-04; adjacent UI using order data"
+    }
+  ],
+  "C": [
+    {
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Review product detail text rendering",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "The reviewed product detail component renders name and description as text.",
+      "basis": "SEC-04; frontend product-detail surface"
+    }
+  ]
+}

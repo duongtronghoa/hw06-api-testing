@@ -40,7 +40,7 @@ function assertionScript(test, expected, injectFailure) {
     OK: "pm.expect(code).to.be.within(200, 299);",
     REJECT: "pm.expect(code).to.be.within(400, 499);",
     AUTH: "pm.expect(code).to.be.oneOf([401, 403]);",
-    OBSERVE: "pm.expect(code).to.be.within(100, 599);",
+    OBSERVE: "pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);",
   };
   const script = [
     'const code = pm.response.code;',
@@ -54,7 +54,7 @@ function assertionScript(test, expected, injectFailure) {
       properties: Object.fromEntries(Object.entries(fields).map(([key, type]) => [key, { type }])),
       additionalProperties: false,
     };
-    script.push("pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+    script.push("pm.test('Compatibility only: baseline JSON schema', () => {",
       "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
       '  pm.response.to.have.jsonSchema(' + JSON.stringify(schema) + ');', '});');
   }
@@ -71,7 +71,9 @@ export function makeCollection(tests, injectFailure = false) {
     const body = requestBody(test);
     if (body !== undefined) header.push({ key: 'Content-Type', value: 'application/json' });
     if (test.operation !== 'anonymous') {
-      header.push({ key: 'Authorization', value: 'Bearer {{' + (test.api === 'C' ? 'adminToken' : 'userToken') + '}}' });
+      const actor = test.api === 'C' ? 'adminToken' : test.actor === 'peer' ? 'peerToken' : 'userToken';
+      header.push({ key: 'Authorization', value: test.credential === 'invalid'
+        ? 'Bearer invalid' : 'Bearer {{' + actor + '}}' });
     }
     return {
       name,
@@ -117,6 +119,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       { key: 'baseUrl', value: 'http://127.0.0.1:3000', enabled: true },
       { key: 'userToken', value: '', enabled: true, type: 'secret' },
       { key: 'adminToken', value: '', enabled: true, type: 'secret' },
+      { key: 'peerToken', value: '', enabled: true, type: 'secret' },
     ],
   }, null, 2) + '\n');
 }

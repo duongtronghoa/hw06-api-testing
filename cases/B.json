@@ -13,7 +13,7 @@
     "kind": "OK",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Valid pending owner transition; fixture targets the ordinary owner.",
+    "reason": "Pending to canceled is explicit for an ordinary owner; verify the single target.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-001",
@@ -44,7 +44,7 @@
     "kind": "OK",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Confirmed is the second explicit cancellable state.",
+    "reason": "Confirmed to canceled is explicit for an ordinary owner; verify the single target.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-002",
@@ -75,7 +75,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "The owner cannot cancel shipping orders under the specific FR-10 rule.",
+    "reason": "FR-10 expressly bars an ordinary owner from canceling a shipping order. Preserve the failing oracle.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-003",
@@ -106,7 +106,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Delivered is an explicit terminal state.",
+    "reason": "Delivered is terminal, so rejection and an unchanged snapshot are business requirements.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-004",
@@ -137,7 +137,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Terminal state requires rejection of the invalid repeat under the invalid-transition rule.",
+    "reason": "Already canceled is terminal. Reject the new transition without writing.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-005",
@@ -168,7 +168,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Tracks both responses and each persisted state, so the sequence differs from a seeded canceled case.",
+    "reason": "First pending cancellation succeeds, second fails, both snapshots must be canceled; stable material fields remain.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-006",
@@ -199,7 +199,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Checks first success from confirmed before second rejection, complementing the pending sequence.",
+    "reason": "Confirmed variant covers distinct starting state and repeat behavior, with independent phase assertions.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-007",
@@ -231,7 +231,7 @@
     "kind": "OK",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Verifies a distinctive amount and ID persist through the state-only mutation.",
+    "reason": "Cancellation targets status; total and the order identity remain unchanged.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-008",
@@ -264,7 +264,7 @@
     "kind": "OK",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "The shipping address is a stable property of the existing order.",
+    "reason": "Cancellation targets status; an existing delivery address should not change in this fixture.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-009",
@@ -298,7 +298,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Combines terminal rejection with checking known non-default fields for mutation.",
+    "reason": "Delivered rejection must preserve status and order values, not merely return a client status.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-010",
@@ -332,7 +332,7 @@
     "kind": "OK",
     "source": "INT-0003",
     "audit": "INCOMPLETE",
-    "reason": "The runner reads SQLite, so it cannot establish visibility through the separate history endpoint.",
+    "reason": "The first audit narrowed unsupported owner-history HTTP verification to the stored record inspected by this runner.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-011",
@@ -367,7 +367,7 @@
     "source": "INT-0003",
     "verifyPeer": true,
     "audit": "INCOMPLETE",
-    "reason": "The original input does not instantiate the explicitly required independent order.",
+    "reason": "The prior correction materializes a separate control order. Verify the observed control comparison.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-012",
@@ -400,7 +400,7 @@
     "kind": "AUTH",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Confirms the HTTP gate protects an ordinarily cancellable fixture.",
+    "reason": "Use an eligible order to isolate missing authentication; no legitimate change is possible.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-013",
@@ -431,7 +431,7 @@
     "kind": "AUTH",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "A separate terminal state checks that no-auth rejection takes precedence over a business error.",
+    "reason": "A terminal order is still protected first; the request has no caller identity and the row remains unchanged.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-014",
@@ -462,7 +462,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "A known absent target cannot undergo the requested transition.",
+    "reason": "The controlled absent ID cannot cancel an order; do not infer exact 404 from the appendix.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-015",
@@ -493,7 +493,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Zero is verified absent in this dataset; the test establishes no global minimum.",
+    "reason": "Fixture zero is absent. The rejection follows absence rather than any undocumented numeric grammar.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-016",
@@ -520,12 +520,15 @@
       "id": "leading-zero",
       "state": "confirmed"
     },
-    "expectation": "OBSERVE Record whether normalization selects the owned fixture or rejects the spelling, then verify actual state.",
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
     "basis": "API §4.6 gives no canonical identifier grammar",
     "kind": "OBSERVE",
     "source": "INT-0003",
+    "invariant": {
+      "acceptedState": "canceled"
+    },
     "audit": "VALID",
-    "reason": "An alias of a real fixture is appropriate for exploration without declaring normalization rules.",
+    "reason": "Canonical path spelling is open. Success must affect only the eligible normalized target; rejection leaves it unchanged.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-017",
@@ -552,12 +555,13 @@
     "data": {
       "id": "order"
     },
-    "expectation": "OBSERVE Record client rejection shape or other behavior and corroborate that fixture orders were not changed.",
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
     "basis": "API §4.6 gives no order ID type/grammar",
-    "kind": "OBSERVE",
+    "kind": "REJECT",
     "source": "INT-0003",
+    "verifyAbsent": true,
     "audit": "VALID",
-    "reason": "An alphabetic ID illustrates the nondigit partition; the contract omits syntax.",
+    "reason": "Alphabetic syntax is unspecified; verify no fixture ID resolves and assert no order changed.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-018",
@@ -583,12 +587,13 @@
     "data": {
       "id": "1order"
     },
-    "expectation": "OBSERVE Record how a nonnumeric suffix is handled and whether the selected fixture changes.",
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
     "basis": "API §4.6 gives no complete-input parsing rule",
-    "kind": "OBSERVE",
+    "kind": "REJECT",
     "source": "INT-0003",
+    "verifyAbsent": true,
     "audit": "VALID",
-    "reason": "The suffix case probes complete parsing separately from all-letter text.",
+    "reason": "Prefix-like spelling is unspecified; enforce the known-absent invariant separately from parsing.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-019",
@@ -614,12 +619,13 @@
     "data": {
       "id": "999999999999999999999999999999"
     },
-    "expectation": "OBSERVE Record error classification and check that no fixture was modified.",
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
     "basis": "API §4.6 specifies neither identifier size nor overflow behavior",
-    "kind": "OBSERVE",
+    "kind": "REJECT",
     "source": "INT-0003",
+    "verifyAbsent": true,
     "audit": "VALID",
-    "reason": "Very large decimal text is a valid exploratory coercion boundary, with no contract maximum.",
+    "reason": "Unbounded identifier precision is unspecified; validate fixture absence and protect all seeded orders.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-020",
@@ -645,12 +651,13 @@
     "data": {
       "id": "2e3"
     },
-    "expectation": "OBSERVE Record whether scientific-looking text is treated as a literal ID or normalized. Keep it absent under both interpretations.",
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
     "basis": "API §4.6 gives no supported number syntax",
-    "kind": "OBSERVE",
+    "kind": "REJECT",
     "source": "INT-0003",
-    "audit": "VALID",
-    "reason": "Exponent text is a distinct spelling and uses an absent value under either interpretation.",
+    "verifyAbsent": true,
+    "audit": "INCOMPLETE",
+    "reason": "The original distinguished exponent spelling but did not require proving no order changed. Verify both fixture absence and no writes.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-021",
@@ -676,12 +683,13 @@
     "data": {
       "id": "9007199254740991"
     },
-    "expectation": "OBSERVE Record status family and verify existing fixture states. Keep the spelled value absent.",
+    "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
     "basis": "API §4.6 gives no identifier storage or precision constraints",
-    "kind": "OBSERVE",
+    "kind": "REJECT",
     "source": "INT-0003",
+    "verifyAbsent": true,
     "audit": "VALID",
-    "reason": "An integer representation boundary is observational only without a documented numeric API type.",
+    "reason": "Safe-integer edge is not a contract limit; known absence and unchanged orders are testable.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-022",
@@ -708,12 +716,15 @@
       "state": "pending",
       "body": {}
     },
-    "expectation": "OBSERVE Compare with the no-body baseline and record response and resulting state.",
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
     "basis": "API §4.6 gives no request-body contract",
     "kind": "OBSERVE",
     "source": "INT-0003",
+    "invariant": {
+      "acceptedState": "canceled"
+    },
     "audit": "VALID",
-    "reason": "Present empty object differs from omitted body; compare actual result.",
+    "reason": "Empty body-object policy is open. A success must cancel; a rejection must leave the order unchanged.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-023",
@@ -743,12 +754,15 @@
         "note": "Fixture annotation"
       }
     },
-    "expectation": "OBSERVE Record whether the extra field is ignored or causes rejection and verify actual state.",
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
     "basis": "API §4.6 defines no cancellation note or unknown-field policy",
     "kind": "OBSERVE",
     "source": "INT-0003",
+    "invariant": {
+      "acceptedState": "canceled"
+    },
     "audit": "VALID",
-    "reason": "No note input is documented; the harmless property is a request-schema observation.",
+    "reason": "The note field is unspecified, but the status transition and no unintended change are still checkable.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-024",
@@ -778,12 +792,15 @@
       "state": "pending",
       "body": null
     },
-    "expectation": "OBSERVE Record routing or parser response and verify whether state changed.",
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
     "basis": "API §4.6 gives no null-body semantics",
     "kind": "OBSERVE",
     "source": "INT-0003",
+    "invariant": {
+      "acceptedState": "canceled"
+    },
     "audit": "VALID",
-    "reason": "Null parser behavior is a strict JSON parser observation.",
+    "reason": "Root-null parsing is unspecified. Separate representation acceptance from the order invariant.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-025",
@@ -811,12 +828,15 @@
       "state": "confirmed",
       "body": []
     },
-    "expectation": "OBSERVE Record array acceptance or parser/route rejection and verify resulting state.",
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
     "basis": "API §4.6 gives no JSON body type",
     "kind": "OBSERVE",
     "source": "INT-0003",
+    "invariant": {
+      "acceptedState": "canceled"
+    },
     "audit": "VALID",
-    "reason": "Array is a separate JSON class; no precise response is specified.",
+    "reason": "Root-array parsing is unspecified. Verify canceled if accepted and unchanged if rejected.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-026",
@@ -844,12 +864,15 @@
       "state": "pending",
       "body": "Fixture note"
     },
-    "expectation": "OBSERVE Record scalar acceptance or parser/route rejection and verify resulting state.",
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
     "basis": "API §4.6 gives no JSON scalar semantics",
     "kind": "OBSERVE",
     "source": "INT-0003",
+    "invariant": {
+      "acceptedState": "canceled"
+    },
     "audit": "VALID",
-    "reason": "A string scalar is an intentionally harmless body-shape observation.",
+    "reason": "A scalar body may be rejected by the parser; a 2xx still entails cancellation of that eligible order.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-027",
@@ -882,7 +905,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "The terminal transition must not happen even when an explicit empty object is present.",
+    "reason": "Undocumented bodies cannot override the terminal delivered rule.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-028",
@@ -917,7 +940,7 @@
     "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "The annotation should not affect the terminal-state guard.",
+    "reason": "An extra annotation cannot make a canceled order eligible again.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-029",
@@ -947,12 +970,12 @@
       "state": "confirmed",
       "amount": 110091
     },
-    "expectation": "OBSERVE Capture exact status, media type and body keys/types. Independently confirm the resulting state.",
+    "expectation": "The owned confirmed order must become canceled. Record and check the compatibility envelope independently.",
     "basis": "API §4.6 documents target state without a success schema",
-    "kind": "OBSERVE",
+    "kind": "OK",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Records the actual body and metadata while checking contract transition in separate state cases.",
+    "reason": "The original called for independent state confirmation. Wire its promised mutation check into the runner, alongside compatibility.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-030",
@@ -980,12 +1003,12 @@
       "state": "delivered",
       "amount": 110092
     },
-    "expectation": "OBSERVE Capture exact status, media type and error keys/types while independently checking terminal state.",
+    "expectation": "The delivered order must remain delivered and unchanged. Record and check the compatibility error envelope separately.",
     "basis": "FR-10 requires an appropriate error; API §4.6 omits its schema",
-    "kind": "OBSERVE",
+    "kind": "REJECT",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Includes metadata for a documented business error without fabricating a schema.",
+    "reason": "The original identified terminal-state evidence. Implement rejection and persistence independently from error keys.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-031",
@@ -1013,12 +1036,12 @@
       "state": "confirmed",
       "amount": 110093
     },
-    "expectation": "OBSERVE Capture exact HTTP status, content type, and response structure for the no-token rejection.",
+    "expectation": "Reject unauthenticated cancellation, preserve the confirmed order, and check compatibility shape separately.",
     "basis": "API §4 requires authentication but has no exact error shape for this path",
-    "kind": "OBSERVE",
+    "kind": "AUTH",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Records no-auth envelope independently of the AUTH assertions.",
+    "reason": "No-token rejection is required by SEC-02. Assert it and unchanged state in the envelope probe.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-032",
@@ -1047,12 +1070,13 @@
       "id": "unknown",
       "amount": 110094
     },
-    "expectation": "OBSERVE Capture exact error fields and status family. The missing-order rejection itself is covered separately.",
+    "expectation": "The fixture's absent target cannot cancel another order. Verify the existing fixture remains unchanged and check compatibility shape separately.",
     "basis": "API §4.6 omits missing-target response schema",
-    "kind": "OBSERVE",
+    "kind": "REJECT",
     "source": "INT-0003",
-    "audit": "VALID",
-    "reason": "Records absent-target response envelope without relying on exact error text.",
+    "verifyAbsent": true,
+    "audit": "INCOMPLETE",
+    "reason": "The original deferred missing-order rejection to a different case. This request must also reject and preserve all fixtures.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-033",
@@ -1085,7 +1109,7 @@
     "kind": "STATIC",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Only source reads are needed to verify route middleware position.",
+    "reason": "Authentication middleware and JWT verification support a scoped static result, corroborated by no-token and invalid-token checks.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-034",
@@ -1116,7 +1140,7 @@
     "kind": "STATIC",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Verifies subject/object binding defensively in the route implementation.",
+    "reason": "Lookup uses the signed-in owner's identity. B-107 exercises only positive authorized routing and a second owner's control row.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-035",
@@ -1147,7 +1171,7 @@
     "kind": "STATIC",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Parameter binding is the appropriate static evidence for SEC-05 at this route.",
+    "reason": "Order lookup and update bind values separately. This is a defensive review of the selected path.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-036",
@@ -1178,7 +1202,7 @@
     "kind": "STATIC",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "Source-level transition cross-check is useful and reports divergent conditions.",
+    "reason": "Document shipping behavior per actor and route. This selected ordinary-owner route fails B-003.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-037",
@@ -1209,7 +1233,7 @@
     "kind": "STATIC",
     "source": "INT-0003",
     "audit": "VALID",
-    "reason": "The intent to verify commit ordering is supported by implementation inspection; database fault testing is separate.",
+    "reason": "Report terminal guard inspection separately from callback reliability; avoid inventing a database fault.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "B-038",
@@ -1309,10 +1333,60 @@
       "body": false
     },
     "kind": "OBSERVE",
-    "expectation": "OBSERVE Capture parser handling of a Boolean scalar and observe the order state.",
+    "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
     "basis": "API §4.6 does not define a cancellation request body",
     "reason": "INT-0003 included string, null and array but omitted the Boolean class.",
+    "invariant": {
+      "acceptedState": "canceled"
+    },
     "source": "Student Proxy AI extension",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "B-106",
+    "api": "B",
+    "operation": "cancel",
+    "technique": "Authentication",
+    "title": "Invalid credential rejected for an eligible order",
+    "data": {
+      "state": "pending"
+    },
+    "credential": "invalid",
+    "kind": "AUTH",
+    "expectation": "Reject a plainly invalid bearer credential and preserve the order.",
+    "basis": "SEC-02; API §4; FR-10",
+    "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "B-107",
+    "api": "B",
+    "operation": "cancel",
+    "technique": "Ownership",
+    "title": "Second signed-in customer cancels their own confirmed order",
+    "data": {
+      "state": "confirmed"
+    },
+    "actor": "peer",
+    "kind": "OK",
+    "expectation": "Only the second customer's confirmed order moves to canceled. Verify another customer's pending order remains intact.",
+    "basis": "FR-10; FR-11; API §4.6",
+    "verifyPeer": true,
+    "peerDifferentOwner": true,
+    "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "B-108",
+    "api": "B",
+    "operation": "review",
+    "technique": "Defensive source review",
+    "title": "Review the order-address UI rendering surface",
+    "data": {},
+    "kind": "STATIC",
+    "expectation": "User-supplied order addresses are rendered as text in the reviewed admin surface.",
+    "basis": "SEC-04; adjacent UI using order data",
+    "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
     "audit": "EXTENDED"
   }
 ]

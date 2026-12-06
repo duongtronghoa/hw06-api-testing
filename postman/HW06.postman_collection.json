@@ -384,7 +384,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -406,7 +406,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not specify ASCII versus Unicode digit classes. OBSERVE Record whether the service accepts, normalizes or rejects these decimal digits.",
+            "description": "FR-04 does not specify ASCII versus Unicode digit classes. If accepted, store a phone starting with 0 and containing 10–11 decimal digits. Observe the Unicode normalization policy.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"0１２３４５６７８９\",\"shipping_address\":\"101 Test Street\"}"
@@ -432,7 +432,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -454,7 +454,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 specifies a valid phone without defining normalization. OBSERVE Record whether surrounding spaces are rejected or normalized and read back the stored representation.",
+            "description": "FR-04 specifies a valid phone without defining normalization. If accepted, persist a valid phone without surrounding whitespace. Rejection and trimming are both allowed; the stored invalid value is a failure.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\" 0912345678 \",\"shipping_address\":\"101 Test Street\"}"
@@ -576,7 +576,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -598,7 +598,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 shows a scalar string but gives no coercion policy. OBSERVE Record rejection, coercion to the contained valid phone, or other persistence behavior.",
+            "description": "API §2.2 shows a scalar string but gives no coercion policy. If accepted, persist a valid scalar phone. Observe whether equivalent normalization or rejection is chosen.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":[\"0912345678\"],\"shipping_address\":\"101 Test Street\"}"
@@ -624,7 +624,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -646,7 +646,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 depicts a string and does not specify object coercion. OBSERVE Record response and persisted data to determine object-shape handling.",
+            "description": "API §2.2 depicts a string and does not specify object coercion. If accepted, persist a valid scalar phone. Record coercion policy separately.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":{\"number\":\"0912345678\"},\"shipping_address\":\"101 Test Street\"}"
@@ -672,7 +672,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -694,7 +694,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define clearing or nullability. OBSERVE Record rejection, clearing or preservation of phone.",
+            "description": "FR-04 does not define clearing or nullability. Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":null,\"shipping_address\":\"101 Test Street\"}"
@@ -720,7 +720,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -742,7 +742,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define clearing semantics. OBSERVE Record whether the empty value is rejected or treated as clearing.",
+            "description": "FR-04 does not define clearing semantics. Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"\",\"shipping_address\":\"101 Test Street\"}"
@@ -864,7 +864,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -886,7 +886,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 gives no maximum name length. OBSERVE Record acceptance, truncation or rejection and the resulting name.",
+            "description": "FR-04 gives no maximum name length. Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}"
@@ -912,7 +912,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -934,7 +934,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define empty name handling. OBSERVE Record rejection, clearing or retention of the name.",
+            "description": "FR-04 does not define empty name handling. Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}"
@@ -960,7 +960,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -982,7 +982,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define name nullability. OBSERVE Record rejection, clearing or retention of the name.",
+            "description": "FR-04 does not define name nullability. Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":null,\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}"
@@ -1008,7 +1008,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1030,7 +1030,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 shows a string example without formal type errors. OBSERVE Record rejection or coercion and verify actual stored representation.",
+            "description": "API §2.2 shows a string example without formal type errors. Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":12345,\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}"
@@ -1104,7 +1104,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1126,7 +1126,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define address clearing. OBSERVE Record whether the value is rejected or clears the previous address.",
+            "description": "FR-04 does not define address clearing. Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"\"}"
@@ -1152,7 +1152,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1174,7 +1174,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "FR-04 does not define address nullability. OBSERVE Record whether the value is rejected or clears the previous address.",
+            "description": "FR-04 does not define address nullability. Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":null}"
@@ -1200,7 +1200,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1222,7 +1222,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 depicts one string without a formal request schema. OBSERVE Record rejection or conversion and inspect only the persisted address field.",
+            "description": "API §2.2 depicts one string without a formal request schema. Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":{\"street\":\"101 Test Street\",\"city\":\"HCMC\"}}"
@@ -1248,7 +1248,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1270,7 +1270,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 does not document required fields or partial PUT. OBSERVE Record whether request is rejected, phone retained or phone cleared.",
+            "description": "API §2.2 does not document required fields or partial PUT. Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"No Phone Fixture\",\"shipping_address\":\"11 Fixture Road\"}"
@@ -1296,7 +1296,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1318,7 +1318,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 does not document required fields or partial PUT. OBSERVE Record whether request is rejected, name retained or name cleared.",
+            "description": "API §2.2 does not document required fields or partial PUT. Observe name omission semantics. If accepted, verify the supplied phone and address and retain identity.",
             "body": {
               "mode": "raw",
               "raw": "{\"phone\":\"0912121212\",\"shipping_address\":\"12 Fixture Road\"}"
@@ -1344,7 +1344,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1366,7 +1366,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 does not document required fields or partial PUT. OBSERVE Record whether request is rejected, address retained or address cleared.",
+            "description": "API §2.2 does not document required fields or partial PUT. Observe address omission semantics. If accepted, verify the supplied name and phone and retain identity.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"No Address Fixture\",\"phone\":\"0913131313\"}"
@@ -1392,7 +1392,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1414,7 +1414,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 does not define minimum field count. OBSERVE Record whether update is rejected, is a no-op or clears profile fields.",
+            "description": "API §2.2 does not define minimum field count. Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
             "body": {
               "mode": "raw",
               "raw": "{}"
@@ -1440,7 +1440,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1462,7 +1462,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 depicts a JSON object and does not specify parser error contract. OBSERVE Record HTTP status family, JSON media type or parser behavior and whether profile fields changed.",
+            "description": "API §2.2 depicts a JSON object and does not specify parser error contract. Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
             "body": {
               "mode": "raw",
               "raw": "[]"
@@ -1488,7 +1488,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -1510,7 +1510,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 does not specify a null root or parser error envelope. OBSERVE Record the response and any resulting profile change without assuming the parser or no-op behavior.",
+            "description": "API §2.2 does not specify a null root or parser error envelope. Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
             "body": {
               "mode": "raw",
               "raw": "null"
@@ -1724,8 +1724,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
-                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});",
+                  "pm.test('Compatibility only: baseline JSON schema', () => {",
                   "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
                   "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{\"type\":\"string\"}},\"additionalProperties\":false});",
                   "});"
@@ -1750,7 +1750,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/users/me",
-            "description": "API §2.2 has no exact success body or status. OBSERVE Record successful status, content type and response object keys separately from persisted profile data.",
+            "description": "API §2.2 has no exact success body or status. A valid update succeeds and persists the three requested fields. Record and check the compatibility envelope separately.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}"
@@ -2042,6 +2042,102 @@
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Rejected Composite\",\"phone\":\"098765432\",\"shipping_address\":\"345 Test Avenue\"}"
+            }
+          }
+        },
+        {
+          "name": "A-106 | Invalid credential rejected without profile changes",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome AUTH', () => {pm.expect(code).to.be.oneOf([401, 403]);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "description": "SEC-02; API §2; FR-04. Reject a plainly invalid bearer credential and preserve both fixture profiles.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}"
+            }
+          }
+        },
+        {
+          "name": "A-107 | Second signed-in customer updates only their own profile",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{peerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "description": "FR-04; API §2.2. The second customer's profile changes and the other fixture profiles remain unchanged.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"HW06 Second Customer\",\"phone\":\"0934567890\",\"shipping_address\":\"101 Test Street\"}"
             }
           }
         }
@@ -2781,7 +2877,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -2799,7 +2895,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no canonical identifier grammar. OBSERVE Record whether normalization selects the owned fixture or rejects the spelling, then verify actual state."
+            "description": "API §4.6 gives no canonical identifier grammar. Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged."
           }
         },
         {
@@ -2821,7 +2917,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});"
                 ]
               }
             }
@@ -2839,7 +2935,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no order ID type/grammar. OBSERVE Record client rejection shape or other behavior and corroborate that fixture orders were not changed."
+            "description": "API §4.6 gives no order ID type/grammar. Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
           }
         },
         {
@@ -2861,7 +2957,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});"
                 ]
               }
             }
@@ -2879,7 +2975,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no complete-input parsing rule. OBSERVE Record how a nonnumeric suffix is handled and whether the selected fixture changes."
+            "description": "API §4.6 gives no complete-input parsing rule. Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
           }
         },
         {
@@ -2901,7 +2997,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});"
                 ]
               }
             }
@@ -2919,7 +3015,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 specifies neither identifier size nor overflow behavior. OBSERVE Record error classification and check that no fixture was modified."
+            "description": "API §4.6 specifies neither identifier size nor overflow behavior. Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
           }
         },
         {
@@ -2941,7 +3037,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});"
                 ]
               }
             }
@@ -2959,7 +3055,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no supported number syntax. OBSERVE Record whether scientific-looking text is treated as a literal ID or normalized. Keep it absent under both interpretations."
+            "description": "API §4.6 gives no supported number syntax. Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
           }
         },
         {
@@ -2981,7 +3077,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});"
                 ]
               }
             }
@@ -2999,7 +3095,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no identifier storage or precision constraints. OBSERVE Record status family and verify existing fixture states. Keep the spelled value absent."
+            "description": "API §4.6 gives no identifier storage or precision constraints. Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately."
           }
         },
         {
@@ -3021,7 +3117,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -3043,7 +3139,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no request-body contract. OBSERVE Compare with the no-body baseline and record response and resulting state.",
+            "description": "API §4.6 gives no request-body contract. Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
             "body": {
               "mode": "raw",
               "raw": "{}"
@@ -3069,7 +3165,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -3091,7 +3187,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 defines no cancellation note or unknown-field policy. OBSERVE Record whether the extra field is ignored or causes rejection and verify actual state.",
+            "description": "API §4.6 defines no cancellation note or unknown-field policy. Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
             "body": {
               "mode": "raw",
               "raw": "{\"note\":\"Fixture annotation\"}"
@@ -3117,7 +3213,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -3139,7 +3235,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no null-body semantics. OBSERVE Record routing or parser response and verify whether state changed.",
+            "description": "API §4.6 gives no null-body semantics. Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
             "body": {
               "mode": "raw",
               "raw": "null"
@@ -3165,7 +3261,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -3187,7 +3283,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no JSON body type. OBSERVE Record array acceptance or parser/route rejection and verify resulting state.",
+            "description": "API §4.6 gives no JSON body type. Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
             "body": {
               "mode": "raw",
               "raw": "[]"
@@ -3213,7 +3309,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -3235,7 +3331,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 gives no JSON scalar semantics. OBSERVE Record scalar acceptance or parser/route rejection and verify resulting state.",
+            "description": "API §4.6 gives no JSON scalar semantics. Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
             "body": {
               "mode": "raw",
               "raw": "\"Fixture note\""
@@ -3357,8 +3453,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
-                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});",
+                  "pm.test('Compatibility only: baseline JSON schema', () => {",
                   "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
                   "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{\"type\":\"string\"}},\"additionalProperties\":false});",
                   "});"
@@ -3379,7 +3475,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 documents target state without a success schema. OBSERVE Capture exact status, media type and body keys/types. Independently confirm the resulting state."
+            "description": "API §4.6 documents target state without a success schema. The owned confirmed order must become canceled. Record and check the compatibility envelope independently."
           }
         },
         {
@@ -3401,8 +3497,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
-                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});",
+                  "pm.test('Compatibility only: baseline JSON schema', () => {",
                   "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
                   "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}},\"additionalProperties\":false});",
                   "});"
@@ -3423,7 +3519,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "FR-10 requires an appropriate error; API §4.6 omits its schema. OBSERVE Capture exact status, media type and error keys/types while independently checking terminal state."
+            "description": "FR-10 requires an appropriate error; API §4.6 omits its schema. The delivered order must remain delivered and unchanged. Record and check the compatibility error envelope separately."
           }
         },
         {
@@ -3445,8 +3541,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
-                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "pm.test('HTTP outcome AUTH', () => {pm.expect(code).to.be.oneOf([401, 403]);});",
+                  "pm.test('Compatibility only: baseline JSON schema', () => {",
                   "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
                   "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}},\"additionalProperties\":false});",
                   "});"
@@ -3463,7 +3559,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4 requires authentication but has no exact error shape for this path. OBSERVE Capture exact HTTP status, content type, and response structure for the no-token rejection."
+            "description": "API §4 requires authentication but has no exact error shape for this path. Reject unauthenticated cancellation, preserve the confirmed order, and check compatibility shape separately."
           }
         },
         {
@@ -3485,8 +3581,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
-                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});",
+                  "pm.test('Compatibility only: baseline JSON schema', () => {",
                   "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
                   "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}},\"additionalProperties\":false});",
                   "});"
@@ -3507,7 +3603,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 omits missing-target response schema. OBSERVE Capture exact error fields and status family. The missing-order rejection itself is covered separately."
+            "description": "API §4.6 omits missing-target response schema. The fixture's absent target cannot cancel another order. Verify the existing fixture remains unchanged and check compatibility shape separately."
           }
         },
         {
@@ -3729,7 +3825,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -3751,11 +3847,91 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 does not define a cancellation request body. OBSERVE Capture parser handling of a Boolean scalar and observe the order state.",
+            "description": "API §4.6 does not define a cancellation request body. Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
             "body": {
               "mode": "raw",
               "raw": "false"
             }
+          }
+        },
+        {
+          "name": "B-106 | Invalid credential rejected for an eligible order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome AUTH', () => {pm.expect(code).to.be.oneOf([401, 403]);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
+            "description": "SEC-02; API §4; FR-10. Reject a plainly invalid bearer credential and preserve the order."
+          }
+        },
+        {
+          "name": "B-107 | Second signed-in customer cancels their own confirmed order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{peerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
+            "description": "FR-10; FR-11; API §4.6. Only the second customer's confirmed order moves to canceled. Verify another customer's pending order remains intact."
           }
         }
       ]
@@ -4022,7 +4198,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -4044,7 +4220,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "FR-15 gives no whitespace normalization rule. OBSERVE Record rejection, trimming or exact storage and retain evidence of the prior and resulting records.",
+            "description": "FR-15 gives no whitespace normalization rule. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"   \",\"price\":100000,\"description\":\"Fictional QA product\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":1}"
@@ -4166,7 +4342,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -4188,7 +4364,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "API §3.3 gives a JSON string example without an explicit coercion policy. OBSERVE Record rejection or coercion and verify actual representation if a row exists.",
+            "description": "API §3.3 gives a JSON string example without an explicit coercion policy. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":417,\"price\":100000,\"description\":\"Fictional QA product\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":1}"
@@ -4406,7 +4582,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -4428,7 +4604,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "FR-15 states positive number without currency precision. OBSERVE Record whether the service accepts and preserves fractional precision, rounds, or rejects.",
+            "description": "FR-15 states positive number without currency precision. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Fractional Price Fixture\",\"price\":0.01,\"description\":\"Fictional QA product\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":1}"
@@ -4934,7 +5110,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -4956,7 +5132,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "API §3.3 depicts a numeric category ID without a formal binding type. OBSERVE Record whether the reference is normalized to category 2 or rejected.",
+            "description": "API §3.3 depicts a numeric category ID without a formal binding type. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"String Category Fixture\",\"price\":100000,\"description\":\"Fictional QA product\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":\"2\"}"
@@ -5174,7 +5350,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -5196,7 +5372,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "API §3.3 gives no description nullability. OBSERVE Record whether description can be null, is defaulted, or is rejected.",
+            "description": "API §3.3 gives no description nullability. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Null Description Product\",\"price\":100000,\"description\":null,\"imageUrl\":\"https://example.com/product.png\",\"category_id\":1}"
@@ -5222,7 +5398,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -5244,7 +5420,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "API §3.3 gives no image URL nullability. OBSERVE Record whether imageUrl can be null, is defaulted, or is rejected.",
+            "description": "API §3.3 gives no image URL nullability. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Null Image Product\",\"price\":100000,\"description\":\"Fictional QA product\",\"imageUrl\":null,\"category_id\":1}"
@@ -5270,7 +5446,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -5292,7 +5468,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "API §3.3 gives no description minimum length. OBSERVE Record accepted empty storage, defaulting or rejection.",
+            "description": "API §3.3 gives no description minimum length. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Empty Description Product\",\"price\":100000,\"description\":\"\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":1}"
@@ -5318,7 +5494,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -5340,7 +5516,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "API §3.3 illustrates an absolute URL but specifies no syntax or retrieval requirement. OBSERVE Record acceptance and stored value or rejection without requiring network access.",
+            "description": "API §3.3 illustrates an absolute URL but specifies no syntax or retrieval requirement. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Relative Image Product\",\"price\":100000,\"description\":\"Fictional QA product\",\"imageUrl\":\"/assets/fixture.png\",\"category_id\":1}"
@@ -5462,7 +5638,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -5484,7 +5660,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "FR-15 does not define name uniqueness or collision semantics. OBSERVE Seed the same name at a distinct price and capture prior row before/after plus any new row.",
+            "description": "FR-15 does not define name uniqueness or collision semantics. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Duplicate Name Fixture\",\"price\":150000,\"description\":\"Fictional QA product\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":2}"
@@ -5510,8 +5686,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
-                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});",
+                  "pm.test('Compatibility only: baseline JSON schema', () => {",
                   "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
                   "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}},\"additionalProperties\":false});",
                   "});"
@@ -5536,7 +5712,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "API §3.3 gives no success status or response schema. OBSERVE Record exact status, media type and object keys/types; independently confirm creation.",
+            "description": "API §3.3 gives no success status or response schema. A valid admin create succeeds and persists exactly one product with the submitted values. Record and check the compatibility envelope separately.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"HW06 Fixture Product\",\"price\":100000,\"description\":\"Fictional QA product\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":1}"
@@ -5802,7 +5978,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(Math.floor(code / 100)).to.be.oneOf([2, 4]);});"
                 ]
               }
             }
@@ -5824,7 +6000,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/products",
-            "description": "FR-15 name bound with no documented encoding-length semantics. OBSERVE Record whether character counting treats 255 Unicode letters as 255 characters and whether the value is stored without truncation.",
+            "description": "FR-15 name bound with no documented encoding-length semantics. Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.",
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"ááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá\",\"price\":100000,\"description\":\"Fictional QA product\",\"imageUrl\":\"https://example.com/product.png\",\"category_id\":1}"

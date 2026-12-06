@@ -13,7 +13,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Nine is one below the specified 10-digit lower limit.",
+    "reason": "Nine decimal digits violates the inclusive lower limit; verify rejection and unchanged valid profile.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-001",
@@ -44,7 +44,7 @@
     "kind": "OK",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Ten is the inclusive lower boundary and a stored string preserves its leading zero.",
+    "reason": "Ten digits with an initial zero meets the lower bound; the exact seeded update must persist.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-002",
@@ -75,7 +75,7 @@
     "kind": "OK",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Eleven is the inclusive upper boundary; readback guards against truncation.",
+    "reason": "Eleven digits meets the upper bound and must retain the leading zero on readback.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-003",
@@ -106,7 +106,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Twelve is one above the maximum; the supplied prefix is valid.",
+    "reason": "Twelve digits exceeds the upper bound even with a valid prefix; verify no successful update.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-004",
@@ -137,7 +137,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "A 10-digit value isolates the invalid initial digit.",
+    "reason": "A ten-digit value with nonzero initial digit fails the prefix constraint independently of length.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-005",
@@ -168,7 +168,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "The input has one non-digit within an otherwise local format; it fails the documented domain.",
+    "reason": "A letter inside the value breaks the digit-only condition; no policy about outer trimming is relevant.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-006",
@@ -199,7 +199,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "The separator replaces a digit position and is not outer whitespace.",
+    "reason": "An internal separator makes the stored phone nonconforming; this differs from trim ambiguity.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-007",
@@ -225,12 +225,19 @@
     "data": {
       "phone": "0１２３４５６７８９"
     },
-    "expectation": "OBSERVE Record whether the service accepts, normalizes or rejects these decimal digits.",
+    "expectation": "If accepted, store a phone starting with 0 and containing 10–11 decimal digits. Observe the Unicode normalization policy.",
     "basis": "FR-04 does not specify ASCII versus Unicode digit classes",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
     "audit": "VALID",
-    "reason": "Unicode decimal digits are a reasonable exploratory partition; the contract provides no exact character class.",
+    "reason": "Unicode digit repertoire is unspecified. On success require a leading zero and 10–11 decimal digits; record canonicalization.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-008",
@@ -256,12 +263,19 @@
     "data": {
       "phone": " 0912345678 "
     },
-    "expectation": "OBSERVE Record whether surrounding spaces are rejected or normalized and read back the stored representation.",
+    "expectation": "If accepted, persist a valid phone without surrounding whitespace. Rejection and trimming are both allowed; the stored invalid value is a failure.",
     "basis": "FR-04 specifies a valid phone without defining normalization",
     "kind": "OBSERVE",
     "source": "INT-0002",
-    "audit": "VALID",
-    "reason": "Whitespace normalization is unspecified. A documented rejection would not be assumed.",
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
+    "audit": "INCOMPLETE",
+    "reason": "Accept or trim remains unspecified. The original omitted a failure for persisting the literal spaces; assert validity of populated data.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-009",
@@ -292,7 +306,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "The concrete JSON numeric value lacks a leading zero when treated as decimal.",
+    "reason": "The supplied number cannot encode the required leading zero; actual truncated-width data substantiates failure.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-010",
@@ -323,7 +337,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "A boolean cannot itself be a sequence of 10 or 11 phone digits.",
+    "reason": "A Boolean has no meaningful phone interpretation; both scalar representation and persisted length fail.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-011",
@@ -351,12 +365,19 @@
         "0912345678"
       ]
     },
-    "expectation": "OBSERVE Record rejection, coercion to the contained valid phone, or other persistence behavior.",
+    "expectation": "If accepted, persist a valid scalar phone. Observe whether equivalent normalization or rejection is chosen.",
     "basis": "API §2.2 shows a scalar string but gives no coercion policy",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
     "audit": "VALID",
-    "reason": "Coercion of a JSON array into one valid scalar is undocumented.",
+    "reason": "Array normalization may be attempted; the original already named a valid scalar. Implement validation of the resulting phone.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-012",
@@ -386,12 +407,19 @@
         "number": "0912345678"
       }
     },
-    "expectation": "OBSERVE Record response and persisted data to determine object-shape handling.",
+    "expectation": "If accepted, persist a valid scalar phone. Record coercion policy separately.",
     "basis": "API §2.2 depicts a string and does not specify object coercion",
     "kind": "OBSERVE",
     "source": "INT-0002",
-    "audit": "VALID",
-    "reason": "The example is a scalar string; structured nested input has no formal error contract.",
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ],
+      "validPhone": true
+    },
+    "audit": "INCOMPLETE",
+    "reason": "Object handling is ambiguous, but the original readback lacked the populated-phone invariant. Stored object text is nonconforming.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-013",
@@ -419,12 +447,18 @@
     "data": {
       "phone": null
     },
-    "expectation": "OBSERVE Record rejection, clearing or preservation of phone.",
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
     "basis": "FR-04 does not define clearing or nullability",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ]
+    },
     "audit": "VALID",
-    "reason": "Nullability is absent, so this records the stored result only.",
+    "reason": "Explicit null might clear the field; the source supplies no clear/required semantics. On success still match valid name/address.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-014",
@@ -450,12 +484,18 @@
     "data": {
       "phone": ""
     },
-    "expectation": "OBSERVE Record whether the empty value is rejected or treated as clearing.",
+    "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants.",
     "basis": "FR-04 does not define clearing semantics",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ]
+    },
     "audit": "VALID",
-    "reason": "The brief provides a positive phone constraint but does not define clearing behavior.",
+    "reason": "Explicit empty string may represent clearing. Leave empty policy open and verify submitted companion fields.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-015",
@@ -486,7 +526,7 @@
     "kind": "OK",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Ordinary Vietnamese name text is appropriate to the domain; compare persisted content.",
+    "reason": "FR-04 authorizes this ordinary Vietnamese name. Preserve the supplied Unicode value and other valid fields.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-016",
@@ -517,7 +557,7 @@
     "kind": "OK",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "An apostrophe in a name is ordinary input, and no character restrictions are specified.",
+    "reason": "The apostrophe is a normal name character. Preserve its value and retain identity without inventing a character restriction.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-017",
@@ -543,12 +583,18 @@
     "data": {
       "name": "Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu"
     },
-    "expectation": "OBSERVE Record acceptance, truncation or rejection and the resulting name.",
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
     "basis": "FR-04 gives no maximum name length",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
     "audit": "VALID",
-    "reason": "No documented name limit exists; recording truncation or acceptance is appropriate.",
+    "reason": "FR-04 gives no length maximum for names. Measure long-name behavior and verify the ordinary phone/address.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-018",
@@ -574,12 +620,18 @@
     "data": {
       "name": ""
     },
-    "expectation": "OBSERVE Record rejection, clearing or retention of the name.",
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
     "basis": "FR-04 does not define empty name handling",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
     "audit": "VALID",
-    "reason": "No named constraint establishes whether the empty name should clear the field.",
+    "reason": "Empty name policy is unspecified. Evaluate phone and address if accepted; record any name change.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-019",
@@ -605,12 +657,18 @@
     "data": {
       "name": null
     },
-    "expectation": "OBSERVE Record rejection, clearing or retention of the name.",
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
     "basis": "FR-04 does not define name nullability",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
     "audit": "VALID",
-    "reason": "Nullability for name is unspecified.",
+    "reason": "Nullability of name is unspecified. Evaluate phone and address if accepted; record any clear.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-020",
@@ -636,12 +694,18 @@
     "data": {
       "name": 12345
     },
-    "expectation": "OBSERVE Record rejection or coercion and verify actual stored representation.",
+    "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
     "basis": "API §2.2 shows a string example without formal type errors",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
     "audit": "VALID",
-    "reason": "The string request example is not a formal contract for coercion or its rejection.",
+    "reason": "API §2.2's string sample does not settle coercion of numeric name. Validate the supplied phone/address on success.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-021",
@@ -672,7 +736,7 @@
     "kind": "OK",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Address writes are explicit in FR-04, with no punctuation rule.",
+    "reason": "The ordinary Vietnamese delivery address is in scope; assert persisted value and other supplied fields.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-022",
@@ -698,12 +762,18 @@
     "data": {
       "shipping_address": ""
     },
-    "expectation": "OBSERVE Record whether the value is rejected or clears the previous address.",
+    "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
     "basis": "FR-04 does not define address clearing",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
     "audit": "VALID",
-    "reason": "Clearing a saved address is unspecified.",
+    "reason": "FR-04 does not define clearing the address. On success validate provided phone/name and identity.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-023",
@@ -729,12 +799,18 @@
     "data": {
       "shipping_address": null
     },
-    "expectation": "OBSERVE Record whether the value is rejected or clears the previous address.",
+    "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
     "basis": "FR-04 does not define address nullability",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
     "audit": "VALID",
-    "reason": "No documented nullable rule defines the address outcome.",
+    "reason": "Address null semantics are unspecified; verify the other recognized successful changes.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-024",
@@ -763,12 +839,18 @@
         "city": "HCMC"
       }
     },
-    "expectation": "OBSERVE Record rejection or conversion and inspect only the persisted address field.",
+    "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
     "basis": "API §2.2 depicts one string without a formal request schema",
     "kind": "OBSERVE",
     "source": "INT-0002",
-    "audit": "VALID",
-    "reason": "Structured address has no specified mechanics or error envelope.",
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
+    "audit": "INCOMPLETE",
+    "reason": "The original checked only the ambiguous address conversion. Verify the unambiguous name and phone on acceptance.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-025",
@@ -798,12 +880,18 @@
       "name": "No Phone Fixture",
       "shipping_address": "11 Fixture Road"
     },
-    "expectation": "OBSERVE Record whether request is rejected, phone retained or phone cleared.",
+    "expectation": "Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately.",
     "basis": "API §2.2 does not document required fields or partial PUT",
     "kind": "OBSERVE",
     "source": "INT-0002",
-    "audit": "VALID",
-    "reason": "Phone omission tests a legitimate partial-write ambiguity.",
+    "invariant": {
+      "fields": [
+        "name",
+        "shipping_address"
+      ]
+    },
+    "audit": "INCOMPLETE",
+    "reason": "Phone omission may clear the old value because full versus partial PUT is unstated. Verify the two supplied values independently.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-026",
@@ -831,12 +919,18 @@
       "phone": "0912121212",
       "shipping_address": "12 Fixture Road"
     },
-    "expectation": "OBSERVE Record whether request is rejected, name retained or name cleared.",
+    "expectation": "Observe name omission semantics. If accepted, verify the supplied phone and address and retain identity.",
     "basis": "API §2.2 does not document required fields or partial PUT",
     "kind": "OBSERVE",
     "source": "INT-0002",
-    "audit": "VALID",
-    "reason": "Name omission needs an independent full prior profile to distinguish preservation from clearing.",
+    "invariant": {
+      "fields": [
+        "phone",
+        "shipping_address"
+      ]
+    },
+    "audit": "INCOMPLETE",
+    "reason": "Omission of name is ambiguous. If the update succeeds the original overlooked the prescribed phone/address fixture values.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-027",
@@ -864,12 +958,18 @@
       "name": "No Address Fixture",
       "phone": "0913131313"
     },
-    "expectation": "OBSERVE Record whether request is rejected, address retained or address cleared.",
+    "expectation": "Observe address omission semantics. If accepted, verify the supplied name and phone and retain identity.",
     "basis": "API §2.2 does not document required fields or partial PUT",
     "kind": "OBSERVE",
     "source": "INT-0002",
-    "audit": "VALID",
-    "reason": "Address omission is a separate optionality question.",
+    "invariant": {
+      "fields": [
+        "name",
+        "phone"
+      ]
+    },
+    "audit": "INCOMPLETE",
+    "reason": "Omission of address is ambiguous. If accepted, verify the submitted name and valid phone.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-028",
@@ -894,12 +994,15 @@
     "title": "Submit empty JSON object",
     "operation": "raw",
     "data": {},
-    "expectation": "OBSERVE Record whether update is rejected, is a no-op or clears profile fields.",
+    "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
     "basis": "API §2.2 does not define minimum field count",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": []
+    },
     "audit": "VALID",
-    "reason": "An empty object isolates minimum request field count ambiguity.",
+    "reason": "An empty object has unspecified PUT semantics; log clears explicitly, protect identity and require no write on rejection.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-029",
@@ -921,12 +1024,15 @@
     "title": "Submit JSON array instead of object",
     "operation": "raw",
     "data": [],
-    "expectation": "OBSERVE Record HTTP status family, JSON media type or parser behavior and whether profile fields changed.",
+    "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
     "basis": "API §2.2 depicts a JSON object and does not specify parser error contract",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": []
+    },
     "audit": "VALID",
-    "reason": "The array is valid JSON but differs from the request example; no exact parser contract is available.",
+    "reason": "The root array differs from the illustrated object; record acceptance, protect the identity and capture all changed fields.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-030",
@@ -948,12 +1054,15 @@
     "title": "Submit JSON null at the root",
     "operation": "raw",
     "data": null,
-    "expectation": "OBSERVE Record the response and any resulting profile change without assuming the parser or no-op behavior.",
+    "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
     "basis": "API §2.2 does not specify a null root or parser error envelope",
     "kind": "OBSERVE",
     "source": "INT-0002",
+    "invariant": {
+      "fields": []
+    },
     "audit": "INCOMPLETE",
-    "reason": "The outcome text has a grammatical error and can be read as requiring preservation despite its exploratory classification.",
+    "reason": "The root null parser rejection is observable; the corrected wording preserves all profile state on rejection.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-031",
@@ -984,7 +1093,7 @@
     "kind": "OK",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Use distinct before-and-after values to prove all three changes.",
+    "reason": "Full overwrite of the three allowed fields is a direct FR-04 contract check with readback.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-032",
@@ -1019,7 +1128,7 @@
     "kind": "OK",
     "source": "INT-0002",
     "audit": "INCOMPLETE",
-    "reason": "The text verifies readback only at the end. Newman and the independent snapshot should verify both phases.",
+    "reason": "Two valid writes must each persist the intended values. The original only checked readback of the second phase.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-033",
@@ -1050,7 +1159,7 @@
     "kind": "AUTH",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "An empty credential on an otherwise normal request directly checks the required authentication gate.",
+    "reason": "Absent credentials exercise the SEC-02 gate; use a valid body to isolate authentication and verify unchanged state.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-034",
@@ -1077,7 +1186,7 @@
     "kind": "STATIC",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Inspect route and DB identity selection without sending cross-account requests.",
+    "reason": "Owner ID from verified request context and scoped write are static evidence; positive isolation supplement is A-107.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-035",
@@ -1104,7 +1213,7 @@
     "kind": "STATIC",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Read the write allowlist and analyze against SEC-06 defensively.",
+    "reason": "A source allowlist criterion is appropriate. It reports a control discrepancy without invoking privileged behavior.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-036",
@@ -1126,12 +1235,12 @@
     "title": "Observe JSON and headers on successful baseline",
     "operation": "put",
     "data": {},
-    "expectation": "OBSERVE Record successful status, content type and response object keys separately from persisted profile data.",
+    "expectation": "A valid update succeeds and persists the three requested fields. Record and check the compatibility envelope separately.",
     "basis": "API §2.2 has no exact success body or status",
-    "kind": "OBSERVE",
+    "kind": "OK",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "Baseline schema is an observation of keys/media type because the response is unspecified.",
+    "reason": "A complete accepted update requires persistence even when response schema is unspecified. Keep the shape as compatibility-only.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-037",
@@ -1160,7 +1269,7 @@
     "kind": "REJECT",
     "source": "INT-0002",
     "audit": "VALID",
-    "reason": "The international format directly violates the documented leading-zero form for this API.",
+    "reason": "Signed international notation fails the documented local leading-zero form; no exact error envelope is required.",
     "reviewer": "Student Proxy AI (Codex)",
     "original": {
       "id": "A-038",
@@ -1260,6 +1369,65 @@
     "basis": "FR-04 phone constraint; atomicity is a test design interpretation",
     "reason": "INT-0002 changed the phone against a standard payload. Explicit composite input exercises rejection with two distinct intended writes.",
     "source": "Student Proxy AI extension",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "A-106",
+    "api": "A",
+    "operation": "put",
+    "technique": "Authentication",
+    "title": "Invalid credential rejected without profile changes",
+    "data": {},
+    "credential": "invalid",
+    "kind": "AUTH",
+    "expectation": "Reject a plainly invalid bearer credential and preserve both fixture profiles.",
+    "basis": "SEC-02; API §2; FR-04",
+    "verifyPeer": true,
+    "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "A-107",
+    "api": "A",
+    "operation": "put",
+    "technique": "Ownership",
+    "title": "Second signed-in customer updates only their own profile",
+    "data": {
+      "name": "HW06 Second Customer",
+      "phone": "0934567890"
+    },
+    "actor": "peer",
+    "kind": "OK",
+    "expectation": "The second customer's profile changes and the other fixture profiles remain unchanged.",
+    "basis": "FR-04; API §2.2",
+    "verifyPeer": true,
+    "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "A-108",
+    "api": "A",
+    "operation": "review",
+    "technique": "Defensive source review",
+    "title": "Check binding of profile write values",
+    "data": {},
+    "kind": "STATIC",
+    "expectation": "The reviewed profile write binds values separately from SQL text.",
+    "basis": "SEC-05; API §2.2",
+    "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "A-109",
+    "api": "A",
+    "operation": "review",
+    "technique": "Defensive source review",
+    "title": "Review UI rendering of the profile display name",
+    "data": {},
+    "kind": "STATIC",
+    "expectation": "User-supplied profile names are rendered as text in a related frontend surface.",
+    "basis": "SEC-04; related UI, separate from API §2.2",
+    "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
     "audit": "EXTENDED"
   }
 ]
