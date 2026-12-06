@@ -1,0 +1,1360 @@
+﻿contract	Set up job	﻿2026-12-06T04:40:00.6291308Z Current runner version: '2.338.2'
+contract	Set up job	2026-12-06T04:40:00.6310603Z ##[group]Runner Image Provisioner
+contract	Set up job	2026-12-06T04:40:00.6311600Z Hosted Compute Agent
+contract	Set up job	2026-12-06T04:40:00.6312038Z Version: 20261111.635
+contract	Set up job	2026-12-06T04:40:00.6312512Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+contract	Set up job	2026-12-06T04:40:00.6313083Z Build Date: 2026-11-11T01:49:01Z
+contract	Set up job	2026-12-06T04:40:00.6313546Z Worker ID: {81f2228c-1b5f-49e4-a75a-7bd2e213beab}
+contract	Set up job	2026-12-06T04:40:00.6314069Z Region: us-west-2
+contract	Set up job	2026-12-06T04:40:00.6314455Z Cloud: AWS
+contract	Set up job	2026-12-06T04:40:00.6314848Z ##[endgroup]
+contract	Set up job	2026-12-06T04:40:00.6315865Z ##[group]Operating System
+contract	Set up job	2026-12-06T04:40:00.6316275Z Ubuntu
+contract	Set up job	2026-12-06T04:40:00.6316664Z 26.04.1
+contract	Set up job	2026-12-06T04:40:00.6317040Z LTS
+contract	Set up job	2026-12-06T04:40:00.6317402Z ##[endgroup]
+contract	Set up job	2026-12-06T04:40:00.6317795Z ##[group]Runner Image
+contract	Set up job	2026-12-06T04:40:00.6318214Z Image: ubuntu-26.04
+contract	Set up job	2026-12-06T04:40:00.6318863Z Version: 20261129.15.1
+contract	Set up job	2026-12-06T04:40:00.6319633Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+contract	Set up job	2026-12-06T04:40:00.6321136Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+contract	Set up job	2026-12-06T04:40:00.6321835Z ##[endgroup]
+contract	Set up job	2026-12-06T04:40:00.6322651Z ##[group]GITHUB_TOKEN Permissions
+contract	Set up job	2026-12-06T04:40:00.6324364Z Contents: read
+contract	Set up job	2026-12-06T04:40:00.6324783Z Metadata: read
+contract	Set up job	2026-12-06T04:40:00.6325163Z ##[endgroup]
+contract	Set up job	2026-12-06T04:40:00.6326696Z Secret source: Actions
+contract	Set up job	2026-12-06T04:40:00.6327347Z Cache mode: write
+contract	Set up job	2026-12-06T04:40:00.6327819Z Prepare workflow directory
+contract	Set up job	2026-12-06T04:40:00.6565037Z Prepare all required actions
+contract	Set up job	2026-12-06T04:40:00.6617224Z Getting action download info
+contract	Set up job	2026-12-06T04:40:01.0040489Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+contract	Set up job	2026-12-06T04:40:02.0365920Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+contract	Set up job	2026-12-06T04:40:02.1173836Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+contract	Set up job	2026-12-06T04:40:02.3962328Z Complete job name: contract
+contract	Run actions/checkout@v4	﻿2026-12-06T04:40:02.4637500Z ##[group]Run actions/checkout@v4
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4638715Z with:
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4639388Z   repository: duongtronghoa/hw06-api-testing
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4644653Z   token: ***
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4645369Z   ssh-strict: true
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4645989Z   ssh-user: git
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4646660Z   persist-credentials: true
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4647309Z   clean: true
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4648010Z   sparse-checkout-cone-mode: true
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4648724Z   fetch-depth: 1
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4649252Z   fetch-tags: false
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4649807Z   show-progress: true
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4650438Z   lfs: false
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4651087Z   submodules: false
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4651602Z   set-safe-directory: true
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4652084Z   allow-unsafe-pr-checkout: false
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.4653070Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8641667Z Syncing repository: duongtronghoa/hw06-api-testing
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8643595Z ##[group]Getting Git version info
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8644338Z Working directory is '/home/runner/work/hw06-api-testing/hw06-api-testing'
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8645451Z [command]/usr/bin/git version
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8645981Z git version 2.56.1
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8658804Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8663325Z Temporarily overriding HOME='/home/runner/work/_temp/95ff60a9-bcb8-4cca-b997-e02c59f3538a' before making global git config changes
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8664602Z Adding repository directory to the temporary git global config as a safe directory
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8665886Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hw06-api-testing/hw06-api-testing
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8735957Z Deleting the contents of '/home/runner/work/hw06-api-testing/hw06-api-testing'
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8738276Z ##[group]Initializing the repository
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.8741833Z [command]/usr/bin/git init /home/runner/work/hw06-api-testing/hw06-api-testing
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9491353Z hint: Using 'master' as the name for the initial branch. This default branch name
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9492593Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9493517Z hint: to use in all of your new repositories, which will suppress this warning,
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9494220Z hint: call:
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9494624Z hint:
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9495172Z hint: 	git config --global init.defaultBranch <name>
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9495722Z hint:
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9496242Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9497055Z hint: 'development'. The just-created branch can be renamed via this command:
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9497744Z hint:
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9498148Z hint: 	git branch -m <name>
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9498587Z hint:
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9499171Z hint: Disable this message with "git config set advice.defaultBranchName false"
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9510008Z Initialized empty Git repository in /home/runner/work/hw06-api-testing/hw06-api-testing/.git/
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9518357Z [command]/usr/bin/git remote add origin https://github.com/duongtronghoa/hw06-api-testing
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9577419Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9578233Z ##[group]Disabling automatic garbage collection
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9579265Z [command]/usr/bin/git config --local gc.auto 0
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9601721Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9602491Z ##[group]Setting up auth
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9605784Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+contract	Run actions/checkout@v4	2026-12-06T04:40:02.9627513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2506871Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2530684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2709423Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2732369Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2907525Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2933699Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2934460Z ##[group]Fetching the repository
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.2945037Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d34e48a5ae3b81d7c324cc619078fac243883434:refs/remotes/origin/main
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8864895Z From https://github.com/duongtronghoa/hw06-api-testing
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8866873Z  * [new ref]         d34e48a5ae3b81d7c324cc619078fac243883434 -> origin/main
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8870781Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8872689Z ##[group]Determining the checkout info
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8874419Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8875332Z [command]/usr/bin/git sparse-checkout disable
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8924644Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8946226Z ##[group]Checking out the ref
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.8984456Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.9147959Z Switched to a new branch 'main'
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.9156152Z branch 'main' set up to track 'origin/main'.
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.9162164Z ##[endgroup]
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.9198181Z [command]/usr/bin/git log -1 --format=%H
+contract	Run actions/checkout@v4	2026-12-06T04:40:03.9215599Z d34e48a5ae3b81d7c324cc619078fac243883434
+contract	Run actions/setup-node@v4	﻿2026-12-06T04:40:03.9542052Z ##[group]Run actions/setup-node@v4
+contract	Run actions/setup-node@v4	2026-12-06T04:40:03.9543060Z with:
+contract	Run actions/setup-node@v4	2026-12-06T04:40:03.9543792Z   node-version: 24
+contract	Run actions/setup-node@v4	2026-12-06T04:40:03.9544587Z   cache: npm
+contract	Run actions/setup-node@v4	2026-12-06T04:40:03.9545524Z   always-auth: false
+contract	Run actions/setup-node@v4	2026-12-06T04:40:03.9546330Z   check-latest: false
+contract	Run actions/setup-node@v4	2026-12-06T04:40:03.9553848Z   token: ***
+contract	Run actions/setup-node@v4	2026-12-06T04:40:03.9554569Z ##[endgroup]
+contract	Run actions/setup-node@v4	2026-12-06T04:40:04.1947085Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+contract	Run actions/setup-node@v4	2026-12-06T04:40:04.1950091Z (node:2433) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+contract	Run actions/setup-node@v4	2026-12-06T04:40:04.1952620Z (Use `node --trace-deprecation ...` to show where the warning was created)
+contract	Run actions/setup-node@v4	2026-12-06T04:40:04.1954758Z ##[group]Environment details
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.0038507Z node: v24.22.3
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.0039162Z npm: 11.19.1
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.0039424Z yarn: 1.22.22
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.0040296Z ##[endgroup]
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.0053280Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.1631144Z /home/runner/.npm
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.4144725Z Cache hit for: node-cache-Linux-x64-npm-7f20c2593e0ff3fd305ae0cf14d0a694b0d2ac71f2b669ff5e5d8bea0ff68ae7
+contract	Run actions/setup-node@v4	2026-12-06T04:40:05.4218602Z (node:2433) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+contract	Run actions/setup-node@v4	2026-12-06T04:40:06.7717819Z Received 0 of 19855305 (0.0%), 0.0 MBs/sec
+contract	Run actions/setup-node@v4	2026-12-06T04:40:07.4912442Z Received 19855305 of 19855305 (100.0%), 11.0 MBs/sec
+contract	Run actions/setup-node@v4	2026-12-06T04:40:07.4914213Z Cache Size: ~19 MB (19855305 B)
+contract	Run actions/setup-node@v4	2026-12-06T04:40:07.4928940Z [command]/usr/bin/tar -xf /home/runner/work/_temp/18977679-20b2-4513-accb-aa9f0e498b2a/cache.tzst -P -C /home/runner/work/hw06-api-testing/hw06-api-testing --use-compress-program unzstd
+contract	Run actions/setup-node@v4	2026-12-06T04:40:07.5310076Z Cache restored successfully
+contract	Run actions/setup-node@v4	2026-12-06T04:40:07.5319354Z Cache restored from key: node-cache-Linux-x64-npm-7f20c2593e0ff3fd305ae0cf14d0a694b0d2ac71f2b669ff5e5d8bea0ff68ae7
+contract	Install pinned backend and Newman	﻿2026-12-06T04:40:07.5450013Z ##[group]Run git clone --quiet https://github.com/ttbhanh/eshop-sut.git .sut
+contract	Install pinned backend and Newman	2026-12-06T04:40:07.5450724Z ^[[36;1mgit clone --quiet https://github.com/ttbhanh/eshop-sut.git .sut^[[0m
+contract	Install pinned backend and Newman	2026-12-06T04:40:07.5451489Z ^[[36;1mgit -C .sut checkout --quiet 85af3ba875c88283615e22cb108f13e2fccaf0e9^[[0m
+contract	Install pinned backend and Newman	2026-12-06T04:40:07.5451865Z ^[[36;1mnpm ci --prefix .sut/backend^[[0m
+contract	Install pinned backend and Newman	2026-12-06T04:40:07.5452139Z ^[[36;1mnpm ci^[[0m
+contract	Install pinned backend and Newman	2026-12-06T04:40:07.5488875Z shell: /usr/bin/bash -e {0}
+contract	Install pinned backend and Newman	2026-12-06T04:40:07.5489212Z ##[endgroup]
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.0172785Z npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2807741Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2809479Z added 135 packages, and audited 136 packages in 1s
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2809945Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2810179Z 36 packages are looking for funding
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2810532Z   run `npm fund` for details
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2918161Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2919003Z 5 vulnerabilities (1 moderate, 2 high, 2 critical)
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2919459Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2919712Z To address all issues, run:
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2920006Z   npm audit fix
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2920151Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2920299Z Run `npm audit` for details.
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2952052Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2967975Z npm warn install-scripts   sqlite3@6.0.1 (install: prebuild-install -r napi || node-gyp rebuild)
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2971824Z npm warn install-scripts
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.2972567Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.8108652Z npm warn deprecated har-validator@5.1.5: this library is no longer supported
+contract	Install pinned backend and Newman	2026-12-06T04:40:09.8958306Z npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.0016922Z npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4571773Z npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4794240Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4795105Z added 120 packages, and audited 121 packages in 1s
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4795392Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4797050Z 10 packages are looking for funding
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4797598Z   run `npm fund` for details
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4970590Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4971767Z 19 vulnerabilities (6 moderate, 12 high, 1 critical)
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4972298Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4972573Z To address all issues (including breaking changes), run:
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4973024Z   npm audit fix --force
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4973269Z 
+contract	Install pinned backend and Newman	2026-12-06T04:40:10.4973462Z Run `npm audit` for details.
+contract	Execute full contract suite	﻿2026-12-06T04:40:10.5119152Z ##[group]Run npm test
+contract	Execute full contract suite	2026-12-06T04:40:10.5119437Z ^[[36;1mnpm test^[[0m
+contract	Execute full contract suite	2026-12-06T04:40:10.5136478Z shell: /usr/bin/bash -e {0}
+contract	Execute full contract suite	2026-12-06T04:40:10.5136782Z ##[endgroup]
+contract	Execute full contract suite	2026-12-06T04:40:10.5864721Z 
+contract	Execute full contract suite	2026-12-06T04:40:10.5865524Z > test
+contract	Execute full contract suite	2026-12-06T04:40:10.5865918Z > node scripts/run-newman.mjs
+contract	Execute full contract suite	2026-12-06T04:40:10.5866169Z 
+contract	Execute full contract suite	2026-12-06T04:40:10.8609273Z (node:2548) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+contract	Execute full contract suite	2026-12-06T04:40:10.8609994Z (Use `node --trace-deprecation ...` to show where the warning was created)
+contract	Execute full contract suite	2026-12-06T04:40:11.2028306Z newman
+contract	Execute full contract suite	2026-12-06T04:40:11.2028644Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.2028843Z HW06 EShop API testing
+contract	Execute full contract suite	2026-12-06T04:40:11.2089822Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.2091149Z ❏ A
+contract	Execute full contract suite	2026-12-06T04:40:11.2091694Z ↳ A-001 | Leading-zero phone of nine digits
+contract	Execute full contract suite	2026-12-06T04:40:11.2163789Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.2164225Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.2258311Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.2488956Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 18ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.2588254Z   1. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.2639799Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.2640482Z ↳ A-002 | Leading-zero phone of ten digits
+contract	Execute full contract suite	2026-12-06T04:40:11.2671830Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.2694692Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.2797301Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.2874167Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 8ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.2903913Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.2943859Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.2944474Z ↳ A-003 | Leading-zero phone of eleven digits
+contract	Execute full contract suite	2026-12-06T04:40:11.2968103Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.2968536Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.3018503Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.3048778Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 3ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.3079498Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.3118043Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.3118772Z ↳ A-004 | Leading-zero phone of twelve digits
+contract	Execute full contract suite	2026-12-06T04:40:11.3142456Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.3142968Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.3183009Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.3213211Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.3247479Z   2. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.3287105Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.3287773Z ↳ A-005 | Ten-digit phone without leading zero
+contract	Execute full contract suite	2026-12-06T04:40:11.3311249Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.3311859Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.3367278Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.3398575Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 3ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.3430809Z   3. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.3469125Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.3469590Z ↳ A-006 | Alphabetic character inside phone
+contract	Execute full contract suite	2026-12-06T04:40:11.3492964Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.3493536Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.3541487Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.3573171Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.3602569Z   4. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.3642844Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.3664730Z ↳ A-007 | Separator inside phone
+contract	Execute full contract suite	2026-12-06T04:40:11.3665076Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.3665445Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.3714529Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.3742679Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.3770259Z   5. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.3810436Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.3811203Z ↳ A-008 | Non-ASCII phone digits after the leading zero
+contract	Execute full contract suite	2026-12-06T04:40:11.3833359Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.3833694Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.3883147Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.3912903Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.3943172Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.3982437Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.3982875Z ↳ A-009 | Phone with outer whitespace
+contract	Execute full contract suite	2026-12-06T04:40:11.4005277Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.4006265Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.4055673Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.4084823Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.4111238Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.4149886Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.4150486Z ↳ A-010 | Phone supplied as JSON number
+contract	Execute full contract suite	2026-12-06T04:40:11.4175516Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.4175938Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.4227265Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.4256276Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 3ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.4283088Z   6. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.4318834Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.4319275Z ↳ A-011 | Phone supplied as JSON boolean
+contract	Execute full contract suite	2026-12-06T04:40:11.4342300Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.4342726Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.4388871Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.4419561Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 3ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.4439960Z   7. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.4478594Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.4499743Z ↳ A-012 | Phone supplied as a singleton JSON array
+contract	Execute full contract suite	2026-12-06T04:40:11.4500190Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.4500456Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.4538433Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.4563839Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.4590169Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.4627467Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.4628157Z ↳ A-013 | Phone supplied as a JSON object
+contract	Execute full contract suite	2026-12-06T04:40:11.4648428Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.4648741Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.4696712Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.4720011Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.4745242Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.4782405Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.4782744Z ↳ A-014 | Null phone in otherwise complete profile
+contract	Execute full contract suite	2026-12-06T04:40:11.4803298Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.4851624Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.4851927Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.4876019Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.4900986Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.4941118Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.4941641Z ↳ A-015 | Empty phone in otherwise complete profile
+contract	Execute full contract suite	2026-12-06T04:40:11.4950697Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.4951197Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.4998736Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.5022937Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.5047927Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.5086094Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.5086776Z ↳ A-016 | Profile name with Vietnamese accents
+contract	Execute full contract suite	2026-12-06T04:40:11.5106548Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.5106861Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.5157360Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.5179700Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.5203121Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.5229388Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.5229707Z ↳ A-017 | Profile name with standard apostrophe
+contract	Execute full contract suite	2026-12-06T04:40:11.5252291Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.5252742Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.5296691Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.5319374Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.5344342Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.5384062Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.5384590Z ↳ A-018 | Profile name at an exploratory long length
+contract	Execute full contract suite	2026-12-06T04:40:11.5406418Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.5406874Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.5456815Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.5481466Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.5496936Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.5535358Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.5535753Z ↳ A-019 | Empty name
+contract	Execute full contract suite	2026-12-06T04:40:11.5556252Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.5557001Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.5603441Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.5626633Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.5652181Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.5680084Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.5680381Z ↳ A-020 | Null name
+contract	Execute full contract suite	2026-12-06T04:40:11.5701084Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.5701409Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.5748099Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.5772168Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.5800293Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.5839255Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.5839635Z ↳ A-021 | Numeric name
+contract	Execute full contract suite	2026-12-06T04:40:11.5860670Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.5861470Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.5908269Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.5931725Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.5948053Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.5986709Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.5987304Z ↳ A-022 | Shipping address with Vietnamese punctuation
+contract	Execute full contract suite	2026-12-06T04:40:11.6008971Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.6009332Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.6062544Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.6086552Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.6111808Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.6149655Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.6150144Z ↳ A-023 | Empty shipping address
+contract	Execute full contract suite	2026-12-06T04:40:11.6172942Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.6173359Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.6237718Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.6260006Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.6285662Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.6319325Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.6319683Z ↳ A-024 | Null shipping address
+contract	Execute full contract suite	2026-12-06T04:40:11.6338976Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.6339989Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.6375639Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.6398910Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.6423056Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.6460255Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.6460665Z ↳ A-025 | Structured address instead of text
+contract	Execute full contract suite	2026-12-06T04:40:11.6480499Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.6523776Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.6524112Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.6545721Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.6569905Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.6607363Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.6607864Z ↳ A-026 | Omit phone while updating name and address
+contract	Execute full contract suite	2026-12-06T04:40:11.6620543Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.6621126Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.6670393Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.6691648Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.6715979Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.6751865Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.6752267Z ↳ A-027 | Omit name while updating phone and address
+contract	Execute full contract suite	2026-12-06T04:40:11.6773005Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.6773357Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.6815981Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.6836668Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.6859441Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.6889000Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.6889475Z ↳ A-028 | Omit address while updating name and phone
+contract	Execute full contract suite	2026-12-06T04:40:11.6909558Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.6909995Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.6974651Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.6997590Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.7022955Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.7063166Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.7063798Z ↳ A-029 | Submit empty JSON object
+contract	Execute full contract suite	2026-12-06T04:40:11.7084444Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.7084777Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.7132856Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.7156108Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.7179498Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.7232285Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.7232799Z ↳ A-030 | Submit JSON array instead of object
+contract	Execute full contract suite	2026-12-06T04:40:11.7252585Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.7253088Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.7286107Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.7308442Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.7332276Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.7358555Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.7358892Z ↳ A-031 | Submit JSON null at the root
+contract	Execute full contract suite	2026-12-06T04:40:11.7378658Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.7378985Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.7422626Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.7459792Z   PUT http://127.0.0.1:3000/api/users/me [400 Bad Request, 1.62kB, 3ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.7484463Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:11.7517715Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.7517978Z ↳ A-032 | Overwrite all three stored profile fields
+contract	Execute full contract suite	2026-12-06T04:40:11.7537391Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.7537800Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.7581821Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.7607308Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.7629294Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.7664972Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.7665258Z ↳ A-033 phase 1 | Repeat identical complete update
+contract	Execute full contract suite	2026-12-06T04:40:11.7685371Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.7685776Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.7723180Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.7746062Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.7775275Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.7804711Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.7805411Z ↳ A-033 phase 2 | Repeat identical complete update
+contract	Execute full contract suite	2026-12-06T04:40:11.7820721Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.7821550Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.7862858Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.7878088Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.7901527Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.7936266Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.7936885Z ↳ A-034 | Missing Authorization header
+contract	Execute full contract suite	2026-12-06T04:40:11.7952581Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.7952945Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.7995926Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.8011263Z   PUT http://127.0.0.1:3000/api/users/me [401 Unauthorized, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.8036877Z   ✓  HTTP outcome AUTH
+contract	Execute full contract suite	2026-12-06T04:40:11.8067435Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.8067857Z ↳ A-037 | Observe JSON and headers on successful baseline
+contract	Execute full contract suite	2026-12-06T04:40:11.8087573Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.8088161Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.8134217Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.8155600Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.8181201Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.8404528Z   ✓  Compatibility only: baseline JSON schema
+contract	Execute full contract suite	2026-12-06T04:40:11.8442385Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.8442990Z ↳ A-038 | Observe error envelope for signed phone input
+contract	Execute full contract suite	2026-12-06T04:40:11.8463318Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.8463952Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.8509007Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.8535479Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 3ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.8562489Z   8. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.8598394Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.8599046Z ↳ A-101 | Preserve multiple leading zeros in a valid phone
+contract	Execute full contract suite	2026-12-06T04:40:11.8619123Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.8619545Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.8656628Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.8681250Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.8694515Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.8731065Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.8731434Z ↳ A-102 | Change the name, shipping address and upper-bound phone together
+contract	Execute full contract suite	2026-12-06T04:40:11.8740547Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.8741054Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.8775786Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.8801320Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.8824703Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.8861131Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.8861655Z ↳ A-103 | Reject an internal newline in the phone
+contract	Execute full contract suite	2026-12-06T04:40:11.8881067Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.8881740Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.8923868Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.8947254Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.8974428Z   9. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.9009579Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.9010137Z ↳ A-104 | Preserve the independent fixture profile during a valid update
+contract	Execute full contract suite	2026-12-06T04:40:11.9029662Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.9030019Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.9062890Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.9085262Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.9108215Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.9146188Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.9146962Z ↳ A-105 | Reject an invalid phone alongside two otherwise valid new fields
+contract	Execute full contract suite	2026-12-06T04:40:11.9167659Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.9168139Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.9209764Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.9233248Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.9259499Z  10. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:11.9289361Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.9289848Z ↳ A-106 | Invalid credential rejected without profile changes
+contract	Execute full contract suite	2026-12-06T04:40:11.9308902Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.9309225Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.9352840Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.9366884Z   PUT http://127.0.0.1:3000/api/users/me [403 Forbidden, 295B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.9388193Z   ✓  HTTP outcome AUTH
+contract	Execute full contract suite	2026-12-06T04:40:11.9441443Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.9442233Z ↳ A-107 | Second signed-in customer updates only their own profile
+contract	Execute full contract suite	2026-12-06T04:40:11.9462192Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.9462699Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.9505945Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.9530788Z   PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.9553527Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.9582716Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.9583107Z ❏ B
+contract	Execute full contract suite	2026-12-06T04:40:11.9583579Z ↳ B-001 | Cancel an owned pending order
+contract	Execute full contract suite	2026-12-06T04:40:11.9602686Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.9603062Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.9643978Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.9674124Z   PUT http://127.0.0.1:3000/api/orders/1/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.9697596Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.9726515Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.9727154Z ↳ B-002 | Cancel an owned confirmed order
+contract	Execute full contract suite	2026-12-06T04:40:11.9746544Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.9746883Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.9788287Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.9812984Z   PUT http://127.0.0.1:3000/api/orders/2/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.9835761Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:11.9870044Z 
+contract	Execute full contract suite	2026-12-06T04:40:11.9871056Z ↳ B-003 | Reject owner cancellation once the order is shipping
+contract	Execute full contract suite	2026-12-06T04:40:11.9889451Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:11.9890023Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:11.9932340Z   └
+contract	Execute full contract suite	2026-12-06T04:40:11.9955878Z   PUT http://127.0.0.1:3000/api/orders/3/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:11.9982495Z  11. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.0011563Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0012338Z ↳ B-004 | Reject cancellation of an owned delivered order
+contract	Execute full contract suite	2026-12-06T04:40:12.0030356Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0030639Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0071204Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0087609Z   PUT http://127.0.0.1:3000/api/orders/4/cancel [400 Bad Request, 313B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.0110468Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.0139161Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0139467Z ↳ B-005 | Reject cancellation of an already canceled fixture
+contract	Execute full contract suite	2026-12-06T04:40:12.0158596Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0159140Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0193110Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0209113Z   PUT http://127.0.0.1:3000/api/orders/5/cancel [400 Bad Request, 313B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.0232204Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.0261011Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0261628Z ↳ B-006 phase 1 | Repeat cancellation after a pending order is canceled
+contract	Execute full contract suite	2026-12-06T04:40:12.0281065Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0281449Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0326929Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0349652Z   PUT http://127.0.0.1:3000/api/orders/6/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.0373128Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.0402133Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0402613Z ↳ B-006 phase 2 | Repeat cancellation after a pending order is canceled
+contract	Execute full contract suite	2026-12-06T04:40:12.0421708Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0422210Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0456907Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0476787Z   PUT http://127.0.0.1:3000/api/orders/6/cancel [400 Bad Request, 313B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.0500692Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.0529541Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0529961Z ↳ B-007 phase 1 | Repeat cancellation after a confirmed order is canceled
+contract	Execute full contract suite	2026-12-06T04:40:12.0540692Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0541240Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0583703Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0607425Z   PUT http://127.0.0.1:3000/api/orders/7/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.0624694Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.0644340Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0644938Z ↳ B-007 phase 2 | Repeat cancellation after a confirmed order is canceled
+contract	Execute full contract suite	2026-12-06T04:40:12.0664107Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0664615Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0706204Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0723312Z   PUT http://127.0.0.1:3000/api/orders/7/cancel [400 Bad Request, 313B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.0746046Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.0775065Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0775447Z ↳ B-008 | Preserve the total during a successful cancellation
+contract	Execute full contract suite	2026-12-06T04:40:12.0794430Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0794774Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0835832Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0858894Z   PUT http://127.0.0.1:3000/api/orders/8/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.0874678Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.0910213Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.0910765Z ↳ B-009 | Preserve the destination during a successful cancellation
+contract	Execute full contract suite	2026-12-06T04:40:12.0934339Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.0934687Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.0976906Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.0999446Z   PUT http://127.0.0.1:3000/api/orders/9/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.1022337Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.1043593Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1044263Z ↳ B-010 | Preserve delivered order data on rejected cancellation
+contract	Execute full contract suite	2026-12-06T04:40:12.1062933Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1063349Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.1104337Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.1119620Z   PUT http://127.0.0.1:3000/api/orders/10/cancel [400 Bad Request, 313B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.1142649Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.1162730Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1163324Z ↳ B-011 | Keep the canceled order record after cancellation
+contract	Execute full contract suite	2026-12-06T04:40:12.1183547Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1183865Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.1227780Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.1260776Z   PUT http://127.0.0.1:3000/api/orders/11/cancel [200 OK, 308B, 3ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.1282816Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.1303496Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1303935Z ↳ B-012 | A later fixture remains independent of the selected fixture
+contract	Execute full contract suite	2026-12-06T04:40:12.1322665Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1323105Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.1363868Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.1386792Z   PUT http://127.0.0.1:3000/api/orders/12/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.1409623Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.1433387Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1433697Z ↳ B-013 | No Authorization header for an eligible owned fixture
+contract	Execute full contract suite	2026-12-06T04:40:12.1450161Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1450503Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.1490208Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.1505223Z   PUT http://127.0.0.1:3000/api/orders/14/cancel [401 Unauthorized, 301B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.1528893Z   ✓  HTTP outcome AUTH
+contract	Execute full contract suite	2026-12-06T04:40:12.1557618Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1557987Z ↳ B-014 | No Authorization header for a delivered fixture
+contract	Execute full contract suite	2026-12-06T04:40:12.1569908Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1570297Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.1611534Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.1623388Z   PUT http://127.0.0.1:3000/api/orders/15/cancel [401 Unauthorized, 301B, 0µs]
+contract	Execute full contract suite	2026-12-06T04:40:12.1645602Z   ✓  HTTP outcome AUTH
+contract	Execute full contract suite	2026-12-06T04:40:12.1673758Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1674314Z ↳ B-015 | Known-absent order reference
+contract	Execute full contract suite	2026-12-06T04:40:12.1693348Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1693735Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.1733958Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.1749914Z   PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.1773201Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.1802600Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1803252Z ↳ B-016 | Zero ID with a verified absent fixture reference
+contract	Execute full contract suite	2026-12-06T04:40:12.1822107Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1822608Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.1855653Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.1871297Z   PUT http://127.0.0.1:3000/api/orders/0/cancel [404 Not Found, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.1893496Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.1923050Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.1923515Z ↳ B-017 | Leading-zero spelling of the fixture ID
+contract	Execute full contract suite	2026-12-06T04:40:12.1951148Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.1960536Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2012820Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.2037163Z   PUT http://127.0.0.1:3000/api/orders/018/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.2061076Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.2083229Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.2083469Z ↳ B-018 | Alphabetic order identifier
+contract	Execute full contract suite	2026-12-06T04:40:12.2102376Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.2102717Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2143523Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.2161848Z   PUT http://127.0.0.1:3000/api/orders/order/cancel [404 Not Found, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.2185622Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.2216118Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.2216649Z ↳ B-019 | Mixed digit and letter order identifier
+contract	Execute full contract suite	2026-12-06T04:40:12.2236005Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.2236435Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2277363Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.2324277Z   PUT http://127.0.0.1:3000/api/orders/1order/cancel [404 Not Found, 301B, 4ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.2345607Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.2376568Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.2377148Z ↳ B-020 | Digit string beyond ordinary integer precision
+contract	Execute full contract suite	2026-12-06T04:40:12.2396918Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.2397373Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2455742Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.2474182Z   PUT http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel [404 Not Found, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.2497105Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.2526703Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.2527308Z ↳ B-021 | Exponent-looking order identifier syntax
+contract	Execute full contract suite	2026-12-06T04:40:12.2546107Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.2546777Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2586918Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.2602117Z   PUT http://127.0.0.1:3000/api/orders/2e3/cancel [404 Not Found, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.2626006Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.2656949Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.2657364Z ↳ B-022 | Digit string at JavaScript safe-integer boundary
+contract	Execute full contract suite	2026-12-06T04:40:12.2675917Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.2676263Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2717945Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.2735070Z   PUT http://127.0.0.1:3000/api/orders/9007199254740991/cancel [404 Not Found, 301B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.2758120Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.2787777Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.2789131Z ↳ B-023 | Explicit empty object on an eligible order
+contract	Execute full contract suite	2026-12-06T04:40:12.2810264Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.2811293Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2854291Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.2881411Z   PUT http://127.0.0.1:3000/api/orders/24/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.2904265Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.2933296Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.2933923Z ↳ B-024 | Nonempty harmless object on an eligible order
+contract	Execute full contract suite	2026-12-06T04:40:12.2952722Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.2953104Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.2994452Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3017564Z   PUT http://127.0.0.1:3000/api/orders/25/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3040238Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.3069272Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.3069485Z ↳ B-025 | Root JSON null
+contract	Execute full contract suite	2026-12-06T04:40:12.3088375Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.3088864Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.3131727Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3150203Z   PUT http://127.0.0.1:3000/api/orders/26/cancel [400 Bad Request, 1.62kB, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3168132Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.3193241Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.3193446Z ↳ B-026 | Root JSON array
+contract	Execute full contract suite	2026-12-06T04:40:12.3212482Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.3212820Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.3254746Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3278038Z   PUT http://127.0.0.1:3000/api/orders/27/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3301448Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.3330200Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.3330416Z ↳ B-027 | Root JSON scalar string
+contract	Execute full contract suite	2026-12-06T04:40:12.3349212Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.3350133Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.3390240Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3405603Z   PUT http://127.0.0.1:3000/api/orders/28/cancel [400 Bad Request, 1.65kB, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3430022Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.3459321Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.3459914Z ↳ B-028 | Empty JSON object on a delivered order
+contract	Execute full contract suite	2026-12-06T04:40:12.3478310Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.3478671Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.3519302Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3536603Z   PUT http://127.0.0.1:3000/api/orders/29/cancel [400 Bad Request, 313B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3558653Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.3583331Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.3583609Z ↳ B-029 | Harmless annotation on a canceled order
+contract	Execute full contract suite	2026-12-06T04:40:12.3602307Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.3603189Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.3644645Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3661257Z   PUT http://127.0.0.1:3000/api/orders/30/cancel [400 Bad Request, 313B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3683839Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.3713091Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.3713527Z ↳ B-030 | Record success response independently of state readback
+contract	Execute full contract suite	2026-12-06T04:40:12.3731348Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.3731756Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.3771779Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3795228Z   PUT http://127.0.0.1:3000/api/orders/31/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3814424Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.3861402Z   ✓  Compatibility only: baseline JSON schema
+contract	Execute full contract suite	2026-12-06T04:40:12.3904734Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.3905933Z ↳ B-031 | Record the business-rule error envelope independently of state readback
+contract	Execute full contract suite	2026-12-06T04:40:12.3923765Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.3924064Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.3964991Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.3980291Z   PUT http://127.0.0.1:3000/api/orders/32/cancel [400 Bad Request, 313B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.3994368Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.4022890Z   ✓  Compatibility only: baseline JSON schema
+contract	Execute full contract suite	2026-12-06T04:40:12.4051450Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.4052033Z ↳ B-032 | Record authentication error structure
+contract	Execute full contract suite	2026-12-06T04:40:12.4071179Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.4071683Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.4147497Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.4160078Z   PUT http://127.0.0.1:3000/api/orders/33/cancel [401 Unauthorized, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.4184131Z   ✓  HTTP outcome AUTH
+contract	Execute full contract suite	2026-12-06T04:40:12.4211408Z   ✓  Compatibility only: baseline JSON schema
+contract	Execute full contract suite	2026-12-06T04:40:12.4233652Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.4234309Z ↳ B-033 | Record response shape for a missing fixture without relying on message text
+contract	Execute full contract suite	2026-12-06T04:40:12.4252908Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.4253268Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.4295800Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.4311643Z   PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.4335065Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.4365917Z   ✓  Compatibility only: baseline JSON schema
+contract	Execute full contract suite	2026-12-06T04:40:12.4398667Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.4399137Z ↳ B-039 phase 1 | Accepted cancellation remains visible in owner history
+contract	Execute full contract suite	2026-12-06T04:40:12.4419162Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.4419718Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.4457133Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.4478432Z   GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.4502957Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.4523472Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.4523948Z ↳ B-039 phase 2 | Accepted cancellation remains visible in owner history
+contract	Execute full contract suite	2026-12-06T04:40:12.4542737Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.4543100Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.4582849Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.4605218Z   PUT http://127.0.0.1:3000/api/orders/35/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.4627469Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.4656030Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.4656332Z ↳ B-039 phase 3 | Accepted cancellation remains visible in owner history
+contract	Execute full contract suite	2026-12-06T04:40:12.4675074Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.4675400Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.4715726Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.4734159Z   GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.4758984Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.4787846Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.4788458Z ↳ B-040 phase 1 | Terminal refusal preserves the delivered order in owner history
+contract	Execute full contract suite	2026-12-06T04:40:12.4806471Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.4806844Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.4844931Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.4860782Z   GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.4892880Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.4918944Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.4919421Z ↳ B-040 phase 2 | Terminal refusal preserves the delivered order in owner history
+contract	Execute full contract suite	2026-12-06T04:40:12.4938469Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.4938873Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.4980252Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.4994848Z   PUT http://127.0.0.1:3000/api/orders/36/cancel [400 Bad Request, 313B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5017401Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.5046077Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5046525Z ↳ B-040 phase 3 | Terminal refusal preserves the delivered order in owner history
+contract	Execute full contract suite	2026-12-06T04:40:12.5065395Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5065708Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5102762Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5119730Z   GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5144558Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.5173944Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5174754Z ↳ B-101 | Cancel a confirmed order while a second pending order remains untouched
+contract	Execute full contract suite	2026-12-06T04:40:12.5192390Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5192745Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5237779Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5263327Z   PUT http://127.0.0.1:3000/api/orders/37/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5291134Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.5319384Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5319980Z ↳ B-102 | Keep an independent pending order unchanged when a delivered order is rejected
+contract	Execute full contract suite	2026-12-06T04:40:12.5338510Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5338883Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5372359Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5386747Z   PUT http://127.0.0.1:3000/api/orders/39/cancel [400 Bad Request, 313B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5408945Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.5433185Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5433619Z ↳ B-103 phase 1 | Verify the same order data across both confirmed cancel attempts
+contract	Execute full contract suite	2026-12-06T04:40:12.5452202Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5452514Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5493329Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5517361Z   PUT http://127.0.0.1:3000/api/orders/41/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5539997Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.5563320Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5563687Z ↳ B-103 phase 2 | Verify the same order data across both confirmed cancel attempts
+contract	Execute full contract suite	2026-12-06T04:40:12.5582530Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5582869Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5623034Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5637542Z   PUT http://127.0.0.1:3000/api/orders/41/cancel [400 Bad Request, 313B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5660290Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.5684442Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5685082Z ↳ B-104 | Reject an absent identifier with a live control order
+contract	Execute full contract suite	2026-12-06T04:40:12.5703465Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5703775Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5736019Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5750315Z   PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5772476Z   ✓  HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.5804343Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5804642Z ↳ B-105 | Observe cancel with an explicit Boolean false body
+contract	Execute full contract suite	2026-12-06T04:40:12.5823656Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5824000Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5862977Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5877059Z   PUT http://127.0.0.1:3000/api/orders/45/cancel [400 Bad Request, 1.62kB, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.5901048Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.5923499Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.5924086Z ↳ B-106 | Invalid credential rejected for an eligible order
+contract	Execute full contract suite	2026-12-06T04:40:12.5942490Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.5942886Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.5983295Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.5996318Z   PUT http://127.0.0.1:3000/api/orders/46/cancel [403 Forbidden, 295B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6018641Z   ✓  HTTP outcome AUTH
+contract	Execute full contract suite	2026-12-06T04:40:12.6046938Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6047568Z ↳ B-107 | Second signed-in customer cancels their own confirmed order
+contract	Execute full contract suite	2026-12-06T04:40:12.6066153Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.6066556Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.6105103Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.6129935Z   PUT http://127.0.0.1:3000/api/orders/47/cancel [200 OK, 308B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6144572Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.6168521Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6169155Z ❏ C
+contract	Execute full contract suite	2026-12-06T04:40:12.6169759Z ↳ C-001 | Product name has exactly 254 ASCII characters
+contract	Execute full contract suite	2026-12-06T04:40:12.6188660Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.6189171Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.6228408Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.6252418Z   POST http://127.0.0.1:3000/api/products [200 OK, 303B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6275483Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.6303782Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6304234Z ↳ C-002 | Product name has exactly 255 ASCII characters
+contract	Execute full contract suite	2026-12-06T04:40:12.6324661Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.6325103Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.6367532Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.6389817Z   POST http://127.0.0.1:3000/api/products [200 OK, 303B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6413025Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.6441937Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6442231Z ↳ C-003 | Product name has exactly 256 ASCII characters
+contract	Execute full contract suite	2026-12-06T04:40:12.6461299Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.6461815Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.6504265Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.6532269Z   POST http://127.0.0.1:3000/api/products [200 OK, 303B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6556028Z  12. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.6585895Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6586203Z ↳ C-004 | Single-character product name
+contract	Execute full contract suite	2026-12-06T04:40:12.6605253Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.6605656Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.6642884Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.6664892Z   POST http://127.0.0.1:3000/api/products [200 OK, 303B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6687714Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.6731418Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6731988Z ↳ C-005 | Empty product name
+contract	Execute full contract suite	2026-12-06T04:40:12.6739658Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.6740452Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.6783608Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.6803456Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6829183Z  13. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.6854342Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6854878Z ↳ C-006 | Whitespace-only product name
+contract	Execute full contract suite	2026-12-06T04:40:12.6873671Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.6874117Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.6915041Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.6938970Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.6963182Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.6992365Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.6992536Z ↳ C-007 | Missing product name
+contract	Execute full contract suite	2026-12-06T04:40:12.7012443Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7012877Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7053756Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7074949Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7100141Z  14. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.7123982Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.7124259Z ↳ C-008 | Null product name
+contract	Execute full contract suite	2026-12-06T04:40:12.7143293Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7143897Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7184756Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7204878Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7232202Z  15. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.7253948Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.7254373Z ↳ C-009 | JSON number used as a product name
+contract	Execute full contract suite	2026-12-06T04:40:12.7272896Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7273253Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7315655Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7335530Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7359434Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.7391100Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.7391501Z ↳ C-010 | Unicode letters in product name
+contract	Execute full contract suite	2026-12-06T04:40:12.7401839Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7402201Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7444190Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7466474Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7488926Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.7513800Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.7514083Z ↳ C-011 | Zero price
+contract	Execute full contract suite	2026-12-06T04:40:12.7532894Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7533312Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7565029Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7585221Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7610185Z  16. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.7640517Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.7641023Z ↳ C-012 | Positive integer immediately above zero
+contract	Execute full contract suite	2026-12-06T04:40:12.7659084Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7659474Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7700621Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7723068Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7745719Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.7775324Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.7775758Z ↳ C-013 | Negative integer immediately below zero
+contract	Execute full contract suite	2026-12-06T04:40:12.7790009Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7790385Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7832490Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7854216Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7879496Z  17. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.7903418Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.7904178Z ↳ C-014 | Positive fractional price near zero
+contract	Execute full contract suite	2026-12-06T04:40:12.7922890Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.7923617Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.7956233Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.7976240Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.7999673Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.8029234Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8029777Z ↳ C-015 | Larger positive whole-unit price
+contract	Execute full contract suite	2026-12-06T04:40:12.8048908Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8049389Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.8094360Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.8115934Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.8138972Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.8169261Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8169722Z ↳ C-016 | Valid-looking price expressed as JSON string
+contract	Execute full contract suite	2026-12-06T04:40:12.8188503Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8188918Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.8225359Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.8245160Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.8269649Z  18. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.8292898Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8293132Z ↳ C-017 | Boolean price
+contract	Execute full contract suite	2026-12-06T04:40:12.8311899Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8312272Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.8351965Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.8371052Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.8387932Z  19. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.8414679Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8415391Z ↳ C-018 | Structured price object
+contract	Execute full contract suite	2026-12-06T04:40:12.8434665Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8435073Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.8483525Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.8505695Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.8531284Z  20. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.8561110Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8561398Z ↳ C-019 | Missing price
+contract	Execute full contract suite	2026-12-06T04:40:12.8579650Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8580051Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.8621479Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.8642038Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.8667666Z  21. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.8697316Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8697905Z ↳ C-020 | Null price
+contract	Execute full contract suite	2026-12-06T04:40:12.8717409Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8717743Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.8758579Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.8779931Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.8804532Z  22. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.8823828Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8824213Z ↳ C-021 | Associate a product with a different existing category
+contract	Execute full contract suite	2026-12-06T04:40:12.8842706Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8843203Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.8885200Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.8904815Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.8927426Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.8953917Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.8954331Z ↳ C-022 | Reject an absent category reference
+contract	Execute full contract suite	2026-12-06T04:40:12.8973121Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.8973437Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9005320Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9025604Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9051063Z  23. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.9081085Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9081432Z ↳ C-023 | Missing category reference
+contract	Execute full contract suite	2026-12-06T04:40:12.9101864Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9102278Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9142057Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9161041Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9175483Z  24. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.9205332Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9206132Z ↳ C-024 | Null category reference
+contract	Execute full contract suite	2026-12-06T04:40:12.9225015Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9225371Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9266950Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9286892Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9311051Z  25. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.9334223Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9334610Z ↳ C-025 | Alternate JSON string encoding of an existing numeric category
+contract	Execute full contract suite	2026-12-06T04:40:12.9353268Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9353598Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9393980Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9413655Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9434118Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:12.9465924Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9466566Z ↳ C-026 | Fractional category reference absent from category fixtures
+contract	Execute full contract suite	2026-12-06T04:40:12.9484873Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9485191Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9542077Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9561164Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9575352Z  26. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:12.9608076Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9608355Z ↳ C-027 | Omit only description
+contract	Execute full contract suite	2026-12-06T04:40:12.9627223Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9627582Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9666269Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9686107Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9708389Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.9733865Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9734088Z ↳ C-028 | Omit only image URL
+contract	Execute full contract suite	2026-12-06T04:40:12.9752935Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9753391Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9794900Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9813588Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9833072Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.9854010Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9854717Z ↳ C-029 | Supply only the three required fields
+contract	Execute full contract suite	2026-12-06T04:40:12.9873361Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9873726Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:12.9905778Z   └
+contract	Execute full contract suite	2026-12-06T04:40:12.9925884Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:12.9948027Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:12.9973103Z 
+contract	Execute full contract suite	2026-12-06T04:40:12.9973405Z ↳ C-030 | Explicit null description while providing a URL
+contract	Execute full contract suite	2026-12-06T04:40:12.9991881Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:12.9992272Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0033185Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0053064Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.0075549Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:13.0104772Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.0105408Z ↳ C-031 | Explicit null image URL while providing a description
+contract	Execute full contract suite	2026-12-06T04:40:13.0123811Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.0124149Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0164646Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0185054Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.0203148Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:13.0232748Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.0233233Z ↳ C-032 | Explicit empty description
+contract	Execute full contract suite	2026-12-06T04:40:13.0252713Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.0253520Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0287081Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0307419Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.0323383Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:13.0344758Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.0345328Z ↳ C-033 | Relative image reference rather than an absolute URL
+contract	Execute full contract suite	2026-12-06T04:40:13.0359975Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.0360298Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0402115Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0423270Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.0446653Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:13.0477210Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.0477805Z ↳ C-034 | Persist all five ordinary product fields together
+contract	Execute full contract suite	2026-12-06T04:40:13.0496573Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.0497107Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0536701Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0557592Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.0580986Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:13.0610737Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.0611262Z ↳ C-035 | Creation leaves the existing category list unchanged
+contract	Execute full contract suite	2026-12-06T04:40:13.0629984Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.0630291Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0670309Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0684903Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.0709981Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:13.0768519Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.0769169Z ↳ C-036 | Same product name already exists
+contract	Execute full contract suite	2026-12-06T04:40:13.0787804Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.0788159Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0828723Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0850506Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.0873140Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:13.0902244Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.0902650Z ↳ C-037 | Characterize response to a normal successful create
+contract	Execute full contract suite	2026-12-06T04:40:13.0920688Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.0921135Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.0976129Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.0996904Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.1020496Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:13.1048567Z   ✓  Compatibility only: baseline JSON schema
+contract	Execute full contract suite	2026-12-06T04:40:13.1078465Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.1079065Z ↳ C-038 | Characterize validation response with a rejection oracle
+contract	Execute full contract suite	2026-12-06T04:40:13.1098271Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.1098701Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.1135677Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.1155781Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.1176367Z  27. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:13.1205895Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.1206277Z ↳ C-101 | Combine a 255-character name with price one and category three
+contract	Execute full contract suite	2026-12-06T04:40:13.1219886Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.1220228Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.1260827Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.1281141Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.1302870Z   ✓  HTTP outcome OK
+contract	Execute full contract suite	2026-12-06T04:40:13.1324093Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.1324684Z ↳ C-102 | Reject a 256-character name with positive price one
+contract	Execute full contract suite	2026-12-06T04:40:13.1343273Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.1343747Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.1383983Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.1403729Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.1428307Z  28. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:13.1457467Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.1457839Z ↳ C-103 | Reject an empty name and unknown category in the same create
+contract	Execute full contract suite	2026-12-06T04:40:13.1476593Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.1476996Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.1519442Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.1539281Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.1564676Z  29. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:13.1602990Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.1603604Z ↳ C-104 | Verify category-table integrity during a rejected create
+contract	Execute full contract suite	2026-12-06T04:40:13.1622117Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.1622854Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.1663183Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.1683436Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 1ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.1708202Z  30. HTTP outcome REJECT
+contract	Execute full contract suite	2026-12-06T04:40:13.1737481Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.1738100Z ↳ C-105 | Observe multibyte length at the inclusive business limit
+contract	Execute full contract suite	2026-12-06T04:40:13.1750802Z   ┌
+contract	Execute full contract suite	2026-12-06T04:40:13.1751474Z   │ 'X-Student-Id: 23120127'
+contract	Execute full contract suite	2026-12-06T04:40:13.1785617Z   └
+contract	Execute full contract suite	2026-12-06T04:40:13.1805653Z   POST http://127.0.0.1:3000/api/products [200 OK, 304B, 2ms]
+contract	Execute full contract suite	2026-12-06T04:40:13.1829064Z   ✓  HTTP outcome OBSERVE
+contract	Execute full contract suite	2026-12-06T04:40:13.1898162Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.1898965Z ┌─────────────────────────┬─────────────────┬─────────────────┐
+contract	Execute full contract suite	2026-12-06T04:40:13.1899765Z │                         │        executed │          failed │
+contract	Execute full contract suite	2026-12-06T04:40:13.1900661Z ├─────────────────────────┼─────────────────┼─────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1901592Z │              iterations │               1 │               0 │
+contract	Execute full contract suite	2026-12-06T04:40:13.1902390Z ├─────────────────────────┼─────────────────┼─────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1902913Z │                requests │             136 │               0 │
+contract	Execute full contract suite	2026-12-06T04:40:13.1903621Z ├─────────────────────────┼─────────────────┼─────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1904329Z │            test-scripts │             136 │               0 │
+contract	Execute full contract suite	2026-12-06T04:40:13.1905014Z ├─────────────────────────┼─────────────────┼─────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1905638Z │      prerequest-scripts │             272 │               0 │
+contract	Execute full contract suite	2026-12-06T04:40:13.1906127Z ├─────────────────────────┼─────────────────┼─────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1906659Z │              assertions │             142 │              30 │
+contract	Execute full contract suite	2026-12-06T04:40:13.1907190Z ├─────────────────────────┴─────────────────┴─────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1907751Z │ total run duration: 1983ms                                  │
+contract	Execute full contract suite	2026-12-06T04:40:13.1908493Z ├─────────────────────────────────────────────────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1909220Z │ total data received: 35.77kB (approx)                       │
+contract	Execute full contract suite	2026-12-06T04:40:13.1910013Z ├─────────────────────────────────────────────────────────────┤
+contract	Execute full contract suite	2026-12-06T04:40:13.1910701Z │ average response time: 1ms [min: 1ms, max: 18ms, s.d.: 1ms] │
+contract	Execute full contract suite	2026-12-06T04:40:13.1911513Z └─────────────────────────────────────────────────────────────┘
+contract	Execute full contract suite	2026-12-06T04:40:13.2641598Z 
+contract	Execute full contract suite	2026-12-06T04:40:13.2642473Z    #  failure         detail                                                                                
+contract	Execute full contract suite	2026-12-06T04:40:13.2643530Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2644236Z  01.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2644872Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2645366Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2645849Z                       inside "A / A-001 | Leading-zero phone of nine digits"                                
+contract	Execute full contract suite	2026-12-06T04:40:13.2646315Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2646766Z  02.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2647303Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2647801Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2648314Z                       inside "A / A-004 | Leading-zero phone of twelve digits"                              
+contract	Execute full contract suite	2026-12-06T04:40:13.2648778Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2649220Z  03.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2649666Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2650347Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2651031Z                       inside "A / A-005 | Ten-digit phone without leading zero"                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2651505Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2651985Z  04.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2652459Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2652983Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2653432Z                       inside "A / A-006 | Alphabetic character inside phone"                                
+contract	Execute full contract suite	2026-12-06T04:40:13.2653897Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2654351Z  05.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2655020Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2655468Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2655959Z                       inside "A / A-007 | Separator inside phone"                                           
+contract	Execute full contract suite	2026-12-06T04:40:13.2656409Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2656844Z  06.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2657324Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2657768Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2658359Z                       inside "A / A-010 | Phone supplied as JSON number"                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2658781Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2659191Z  07.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2659700Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2660146Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2660654Z                       inside "A / A-011 | Phone supplied as JSON boolean"                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2661284Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2661792Z  08.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2662295Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2662746Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2663257Z                       inside "A / A-038 | Observe error envelope for signed phone input"                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2663686Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2664115Z  09.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2664596Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2665062Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2665534Z                       inside "A / A-103 | Reject an internal newline in the phone"                          
+contract	Execute full contract suite	2026-12-06T04:40:13.2666066Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2666507Z  10.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2666978Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2667459Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2667921Z                       inside "A / A-105 | Reject an invalid phone alongside two otherwise valid new fields" 
+contract	Execute full contract suite	2026-12-06T04:40:13.2668371Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2668801Z  11.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2669350Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2669848Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2670331Z                       inside "B / B-003 | Reject owner cancellation once the order is shipping"             
+contract	Execute full contract suite	2026-12-06T04:40:13.2681989Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2682690Z  12.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2683327Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2684251Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2684912Z                       inside "C / C-003 | Product name has exactly 256 ASCII characters"                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2685519Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2686161Z  13.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2686837Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2687533Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2688167Z                       inside "C / C-005 | Empty product name"                                               
+contract	Execute full contract suite	2026-12-06T04:40:13.2688781Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2689421Z  14.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2690086Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2690775Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2691579Z                       inside "C / C-007 | Missing product name"                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2692113Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2692644Z  15.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2693254Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2693823Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2694326Z                       inside "C / C-008 | Null product name"                                                
+contract	Execute full contract suite	2026-12-06T04:40:13.2694758Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2695174Z  16.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2695685Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2696131Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2696626Z                       inside "C / C-011 | Zero price"                                                       
+contract	Execute full contract suite	2026-12-06T04:40:13.2697029Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2697578Z  17.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2698079Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2698520Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2699058Z                       inside "C / C-013 | Negative integer immediately below zero"                          
+contract	Execute full contract suite	2026-12-06T04:40:13.2699489Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2699921Z  18.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2700407Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2701101Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2701604Z                       inside "C / C-016 | Valid-looking price expressed as JSON string"                     
+contract	Execute full contract suite	2026-12-06T04:40:13.2702050Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2702503Z  19.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2703014Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2703468Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2703912Z                       inside "C / C-017 | Boolean price"                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2704353Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2704785Z  20.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2705281Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2705762Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2706220Z                       inside "C / C-018 | Structured price object"                                          
+contract	Execute full contract suite	2026-12-06T04:40:13.2706678Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2707098Z  21.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2707558Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2708048Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2708492Z                       inside "C / C-019 | Missing price"                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2708912Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2709379Z  22.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2709891Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2710373Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2710801Z                       inside "C / C-020 | Null price"                                                       
+contract	Execute full contract suite	2026-12-06T04:40:13.2711391Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2711916Z  23.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2712384Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2712833Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2713317Z                       inside "C / C-022 | Reject an absent category reference"                              
+contract	Execute full contract suite	2026-12-06T04:40:13.2713758Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2714192Z  24.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2714667Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2715181Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2715698Z                       inside "C / C-023 | Missing category reference"                                       
+contract	Execute full contract suite	2026-12-06T04:40:13.2716122Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2716529Z  25.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2717037Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2717478Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2717988Z                       inside "C / C-024 | Null category reference"                                          
+contract	Execute full contract suite	2026-12-06T04:40:13.2718407Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2718828Z  26.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2719628Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2720067Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2720666Z                       inside "C / C-026 | Fractional category reference absent from category fixtures"      
+contract	Execute full contract suite	2026-12-06T04:40:13.2721301Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2721754Z  27.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2722247Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2722717Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2723198Z                       inside "C / C-038 | Characterize validation response with a rejection oracle"         
+contract	Execute full contract suite	2026-12-06T04:40:13.2723649Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2724085Z  28.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2724547Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2725038Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2725508Z                       inside "C / C-102 | Reject a 256-character name with positive price one"              
+contract	Execute full contract suite	2026-12-06T04:40:13.2725971Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2726474Z  29.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2726961Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2727457Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2727928Z                       inside "C / C-103 | Reject an empty name and unknown category in the same create"     
+contract	Execute full contract suite	2026-12-06T04:40:13.2728396Z                                                                                                             
+contract	Execute full contract suite	2026-12-06T04:40:13.2728828Z  30.  AssertionError  HTTP outcome REJECT                                                                   
+contract	Execute full contract suite	2026-12-06T04:40:13.2729348Z                       expected 200 to be within 400..499                                                    
+contract	Execute full contract suite	2026-12-06T04:40:13.2729860Z                       at assertion:0 in test-script                                                         
+contract	Execute full contract suite	2026-12-06T04:40:13.2730455Z                       inside "C / C-104 | Verify category-table integrity during a rejected create"         
+contract	Execute full contract suite	2026-12-06T04:40:13.2794592Z full { PASS: 62, FAIL: 33, OBSERVED: 33, STATIC: 14, BLOCKED: 0 }
+contract	Execute full contract suite	2026-12-06T04:40:13.2975642Z ##[error]Process completed with exit code 1.
+contract	Upload results even on failures	﻿2026-12-06T04:40:13.3039685Z ##[group]Run actions/upload-artifact@v4
+contract	Upload results even on failures	2026-12-06T04:40:13.3040003Z with:
+contract	Upload results even on failures	2026-12-06T04:40:13.3040224Z   name: newman-full
+contract	Upload results even on failures	2026-12-06T04:40:13.3040494Z   path: output/execution/full
+contract	Upload results even on failures	2026-12-06T04:40:13.3040757Z   if-no-files-found: warn
+contract	Upload results even on failures	2026-12-06T04:40:13.3041232Z   compression-level: 6
+contract	Upload results even on failures	2026-12-06T04:40:13.3041494Z   overwrite: false
+contract	Upload results even on failures	2026-12-06T04:40:13.3041755Z   include-hidden-files: false
+contract	Upload results even on failures	2026-12-06T04:40:13.3042004Z ##[endgroup]
+contract	Upload results even on failures	2026-12-06T04:40:13.4235970Z (node:2984) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+contract	Upload results even on failures	2026-12-06T04:40:13.4236672Z (Use `node --trace-deprecation ...` to show where the warning was created)
+contract	Upload results even on failures	2026-12-06T04:40:13.4275840Z With the provided path, there will be 4 files uploaded
+contract	Upload results even on failures	2026-12-06T04:40:13.4279043Z Artifact name is valid!
+contract	Upload results even on failures	2026-12-06T04:40:13.4279504Z Root directory input is valid!
+contract	Upload results even on failures	2026-12-06T04:40:13.8314076Z Beginning upload of artifact content to blob storage
+contract	Upload results even on failures	2026-12-06T04:40:13.8591825Z (node:2984) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+contract	Upload results even on failures	2026-12-06T04:40:14.3625232Z Uploaded bytes 42536
+contract	Upload results even on failures	2026-12-06T04:40:14.4549180Z Finished uploading artifact content to blob storage!
+contract	Upload results even on failures	2026-12-06T04:40:14.4550235Z SHA256 digest of uploaded artifact zip is 8022efaa77733309563da305f6091cf27fbb81c7cab90942a6627a15a99b4ed1
+contract	Upload results even on failures	2026-12-06T04:40:14.4551224Z Finalizing artifact upload
+contract	Upload results even on failures	2026-12-06T04:40:14.8346763Z Artifact newman-full.zip successfully finalized. Artifact ID 15970746846
+contract	Upload results even on failures	2026-12-06T04:40:14.8348025Z Artifact newman-full has been successfully uploaded! Final size is 42536 bytes. Artifact ID is 15970746846
+contract	Upload results even on failures	2026-12-06T04:40:14.8353090Z Artifact download URL: https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609311711/artifacts/15970746846
+contract	Post Run actions/checkout@v4	﻿2026-12-06T04:40:14.8508615Z Post job cleanup.
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9117483Z [command]/usr/bin/git version
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9146721Z git version 2.56.1
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9170734Z Temporarily overriding HOME='/home/runner/work/_temp/e39abe07-96cc-4e80-b5bc-5efb37972f5d' before making global git config changes
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9171759Z Adding repository directory to the temporary git global config as a safe directory
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9174502Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hw06-api-testing/hw06-api-testing
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9202280Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9225606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9412052Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9428922Z http.https://github.com/.extraheader
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9435267Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9457093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9628392Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+contract	Post Run actions/checkout@v4	2026-12-06T04:40:14.9650349Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+contract	Complete job	﻿2026-12-06T04:40:14.9924444Z Cleaning up orphan processes
+contract	Complete job	2026-12-06T04:40:15.0323148Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

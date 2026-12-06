@@ -6,6 +6,9 @@ import { SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 const { requestBody } = await import(pathToFileURL(resolve('scripts/build-collection.mjs')).href);
 const read = async file => JSON.parse((await fs.readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
 const report = await read('evidence/original-sut/full/Newman_Report.json');
+const hostedOriginalDir = 'evidence/original-sut/hosted-47609311711';
+const hostedOriginal = await read(hostedOriginalDir + '/Newman_Report.json');
+const originalRun = await read('evidence/original-sut/run.json');
 const sourceCases = await read('design/remediation/static-review.json');
 const sourceById = new Map(sourceCases.map(test => [test.id, test]));
 const stages = ['passing', 'failing', 'restored'];
@@ -127,30 +130,35 @@ summary.getRange('C5:P5').formulas = [Array.from({length:14},(_,i) => '=SUM(' + 
 summary.getRange('A5:P5').format.fill = '#D3E6F2';
 summary.getRange('A5:P5').format.font = { bold:true, color:'#183755' };
 summary.getRange('A7:B10').values = [
-  ['Run host','Original SUT · http://127.0.0.1:3000'],
+  ['Run host','Local Original SUT · http://127.0.0.1:3000'],
   ['Observed','Input policy is open; applicable persisted invariants were checked.'],
   ['Static','Defensive source-review cases.'],
   ['Authors','Codex Student Proxy AI and AI Testing Assistant.'],
 ];
 summary.getRange('B7:B10').format.wrapText = false;
 
-write('Fixed CI', ['SUT variant', 'SUT commit', 'Workflow commit', 'Hosted run', 'HTTP cases',
-  'PASS', 'FAIL', 'OBSERVED', 'STATIC', 'Native assertions', 'Suite SHA-256'],
+function runRow(label, execution, run, directory) {
+  return [label, execution.sutCommit, run?.headSha ?? '', run?.url ?? '',
+    Object.values(execution.cases).filter(test => test.requests.length).length,
+    execution.totals.PASS, execution.totals.FAIL, execution.totals.OBSERVED, execution.totals.STATIC,
+    execution.newman.assertions.total, execution.suiteSha256, execution.started, execution.node,
+    directory + '/Newman_Report.json'];
+}
+
+write('Fixed CI', ['SUT execution', 'SUT commit', 'Workflow commit', 'Hosted run', 'HTTP cases',
+  'PASS', 'FAIL', 'OBSERVED', 'STATIC', 'Native assertions', 'Suite SHA-256', 'Started UTC', 'Node.js', 'Report source'],
 [
-  ['Original', report.sutCommit, 'd34e48a5ae3b81d7c324cc619078fac243883434',
-    'https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609311711',
-    Object.values(report.cases).filter(test => test.requests.length).length, report.totals.PASS, report.totals.FAIL,
-    report.totals.OBSERVED, report.totals.STATIC, report.newman.assertions.total, report.suiteSha256],
-  ...ci.map(({stage, run, report: fixed}) => [stage, fixed.sutCommit, run.headSha, run.url,
-    Object.values(fixed.cases).filter(test => test.requests.length).length, fixed.totals.PASS, fixed.totals.FAIL,
-    fixed.totals.OBSERVED, fixed.totals.STATIC, fixed.newman.assertions.total, fixed.suiteSha256]),
-], widths(15,45,45,56,13,11,11,14,11,19,45), 48);
+  runRow('Original hosted', hostedOriginal, originalRun, hostedOriginalDir),
+  ...ci.map(({stage, run, report: fixed}) =>
+    runRow(stage, fixed, run, 'evidence/fixed-sut-' + stage + '/fixed-' + stage + '/full')),
+  runRow('Original local', report, null, 'evidence/original-sut/full'),
+], widths(20,45,45,56,13,11,11,14,11,19,45,29,14,54), 48);
 
 write('Static Review', ['Case', 'Requirement', 'Original location', 'Original verdict', 'Original observation',
-  'Fixed location', 'Fixed verdict', 'Fixed observation', 'Related case / finding'],
+  'Fixed location', 'Fixed source verdict', 'Fixed source observation', 'Related case / finding', 'Evidence scope'],
 sourceCases.map(row => [row.id, row.requirement, row.originalLocation, row.originalVerdict, row.originalFinding,
-  row.fixedLocation, row.fixedVerdict, row.fixedFinding, row.evidence]),
-widths(14,23,36,19,55,36,19,55,37), 48);
+  row.fixedLocation, row.fixedVerdict, row.fixedFinding, row.evidence, 'Source inspection; HTTP references have separate scope']),
+widths(14,23,36,19,55,36,21,55,37,36), 48);
 
 write('Coverage', ['Pool','Technique','Designs','Cases','Evidence basis'],
   apis.flatMap(api => {

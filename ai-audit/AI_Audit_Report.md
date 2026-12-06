@@ -12,7 +12,7 @@ INT-0011 and INT-0012 concern the subsequent separate fixed-SUT decision. The sa
 
 INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. These timestamps distinguish execution, later commit time and full-suite execution.
 
-The local archive also contains the supplied master prompt and student directions from this session. No prior external AI session was available for audit. Original messages and outputs recorded here contain no reusable credentials. No hidden reasoning was collected.
+The local archive also contains the supplied master prompt and student directions from this session. The student must supplement this record with any AI history used outside Codex, if applicable. No external transcripts were supplied for review. Original messages and outputs recorded here contain no reusable credentials. No hidden reasoning was collected.
 
 ## INT-0001 · Learning · API A/B/C
 

@@ -42,7 +42,9 @@ Repeat the materialize and run commands with `failing` or `restored`. A separate
 | C | 41 | 6 | 43 | 14 | 19 | 10 | 4 | 3 |
 | Total | 119 | 23 | 128 | 62 | 33 | 33 | 14 | 5 |
 
-All 33 established failures are preserved. B-039/B-040 add real history reads on the customer's own fixture and bring the B pool to 35 AI-generated HTTP cases. The final run records 136 Newman requests and four setup requests with the student header. [Original results](evidence/original-sut/full/Newman_Report.html) · [Bug reports](reports/Bug_Report.md) · [Case workbook](reports/HW06_Test_Cases.xlsx)
+All 33 established failures are preserved. B-039/B-040 add history reads on the customer's own fixture and bring B to 35 AI-generated HTTP cases. The local and hosted Original executions each recorded 136 Newman requests and four setup requests with the student header. [Local Original results](evidence/original-sut/full/Newman_Report.html) · [Hosted Original artifact and comparison](evidence/original-sut/hosted-47609311711/README.md) · [Case workbook](reports/HW06_Test_Cases.xlsx)
+
+[Bug reports](reports/Bug_Report.md) count five HTTP-reproduced business defects. The [six source-confirmed groups](reports/Source_Defect_Register.md) have separate evidence and execution limits.
 
 ## Fixed SUT CI
 

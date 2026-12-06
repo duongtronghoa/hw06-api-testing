@@ -70,7 +70,8 @@ def audit():
         "preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. "
         "These timestamps distinguish execution, later commit time and full-suite execution.", "",
         "The local archive also contains the supplied master prompt and student directions from this session. "
-        "No prior external AI session was available for audit. Original messages and outputs recorded here contain "
+        "The student must supplement this record with any AI history used outside Codex, if applicable. "
+        "No external transcripts were supplied for review. Original messages and outputs recorded here contain "
         "no reusable credentials. No hidden reasoning was collected.", "",
     ]
     index = []
@@ -140,7 +141,7 @@ def bugs():
                 "The pinned Original still reproduced all 33 failing business cases. The five existing Issues "
                 "remain evidence about that revision. The separately patched SUT was used to verify fixes only. "
                 "[Fix ledger](Fixed_SUT_Fixes.md) · [Static Review](Static_Case_Review.md)", "",
-                "Representative original HTTP requests and complete recorded JSON envelopes are below. Tokens are "
+                "Representative requests from the local Original execution and complete recorded JSON envelopes are below. Tokens are "
                 "redacted. Request paths use the fixture order ID allocated in that run.", ""]
         for row in rows:
             req = final["cases"][row["caseId"]]["requests"][0]
@@ -154,7 +155,12 @@ def bugs():
                     f"Severity {row['severity']} because this defect compromises " +
                     {"A": "stored contact details", "B": "fulfillment state", "C": "catalog data integrity"}[row["api"]] +
                     f". Priority {row['priority']} because it violates {row['ref']}.", "",
-                    f"[Original trace]({trace}) · [GitHub Issue]({links[row['id']]}) · screenshot pending.", ""]
+                    f"[Local Original trace]({trace}) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#{row['caseId']}) · "
+                    f"[GitHub Issue]({links[row['id']]}) · screenshot pending.", ""]
+    out += ["## Source-confirmed defects", "",
+            "Six source-confirmed groups are recorded in a separate [defect register](Source_Defect_Register.md). "
+            "Three concern selected API paths and three concern adjacent surfaces. Their source evidence and patch "
+            "verification are separate from the five HTTP business defects and existing GitHub Issues.", ""]
     put(Path("reports/Bug_Report.md"), "\n".join(out))
 
 

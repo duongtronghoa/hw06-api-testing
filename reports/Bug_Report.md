@@ -114,7 +114,7 @@ Read-only control discrepancies from the selected source paths are documented in
 
 The pinned Original still reproduced all 33 failing business cases. The five existing Issues remain evidence about that revision. The separately patched SUT was used to verify fixes only. [Fix ledger](Fixed_SUT_Fixes.md) · [Static Review](Static_Case_Review.md)
 
-Representative original HTTP requests and complete recorded JSON envelopes are below. Tokens are redacted. Request paths use the fixture order ID allocated in that run.
+Representative requests from the local Original execution and complete recorded JSON envelopes are below. Tokens are redacted. Request paths use the fixture order ID allocated in that run.
 
 ### BUG-A-01 · A-001
 
@@ -128,7 +128,7 @@ Fixture: Log in as the seeded ordinary user on a disposable local EShop. Start w
 
 Severity Medium because this defect compromises stored contact details. Priority High because it violates FR-04; API §2.2.
 
-[Original trace](../evidence/original-sut/full/Newman_Report.html#A-001) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#A-001) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#A-001) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · screenshot pending.
 
 ### BUG-B-01 · B-003
 
@@ -142,7 +142,7 @@ Fixture: Use an owned order in shipping on the disposable fixture server.
 
 Severity High because this defect compromises fulfillment state. Priority High because it violates FR-10 owner state guard; API §4.6.
 
-[Original trace](../evidence/original-sut/full/Newman_Report.html#B-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#B-003) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#B-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · screenshot pending.
 
 ### BUG-C-01 · C-003
 
@@ -156,7 +156,7 @@ Fixture: Use the ordinary seeded administrator and an existing category in dispo
 
 Severity Medium because this defect compromises catalog data integrity. Priority High because it violates FR-15 name presence and length; API §3.3.
 
-[Original trace](../evidence/original-sut/full/Newman_Report.html#C-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-003) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · screenshot pending.
 
 ### BUG-C-02 · C-011
 
@@ -170,7 +170,7 @@ Fixture: Use the ordinary seeded administrator and an existing category in dispo
 
 Severity High because this defect compromises catalog data integrity. Priority High because it violates FR-15 required positive numeric price; API §3.3.
 
-[Original trace](../evidence/original-sut/full/Newman_Report.html#C-011) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-011) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-011) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · screenshot pending.
 
 ### BUG-C-03 · C-022
 
@@ -184,4 +184,8 @@ Fixture: Use the ordinary seeded administrator. Verify category 999999999 is abs
 
 Severity Medium because this defect compromises catalog data integrity. Priority High because it violates FR-15 existing category requirement; API §3.3.
 
-[Original trace](../evidence/original-sut/full/Newman_Report.html#C-022) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-022) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-022) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · screenshot pending.
+
+## Source-confirmed defects
+
+Six source-confirmed groups are recorded in a separate [defect register](Source_Defect_Register.md). Three concern selected API paths and three concern adjacent surfaces. Their source evidence and patch verification are separate from the five HTTP business defects and existing GitHub Issues.

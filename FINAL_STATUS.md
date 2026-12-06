@@ -12,16 +12,19 @@
 
 Cùng 142 thiết kế, gồm 119 ca AI sinh và 23 extension, trên mọi phiên bản. Hai ca B mới là B-039 và B-040, xác nhận lịch sử đơn qua HTTP trước/sau, đưa số ca B HTTP do AI sinh lên 35. 136 request Newman và bốn request thiết lập có MSSV. Giữ nguyên 33 ca fail đã xác nhận trên Original và toàn bộ evidence cũ. Fixed pass nghĩa là không có business assertion fail; vẫn ghi đúng 36 OBSERVED, không tính là 36 PASS.
 
+Lượt Original local (04:37:44.982 UTC, Node.js v25.9.0) và hosted 47609311711 (04:40:10.864 UTC, Node.js v24.22.3) được lưu riêng. Đã tải artifact thật từ Actions và xác minh hai lượt khớp manifest, trạng thái từng case, 33 ID fail, số request và số assertion. [Nguồn và đối chiếu](evidence/original-sut/hosted-47609311711/README.md)
+
 ### Sửa lỗi và xác nhận
 
 - BUG-A-01 kiểm tra phone có giá trị trước khi ghi. BUG-B-01 chặn chủ đơn hủy đơn shipping. BUG-C-01/C-02/C-03 kiểm tra tên, giá và danh mục trước khi tạo sản phẩm.
-- Rà nguồn và sửa các kiểm soát trong phạm vi đã xác minh: profile writable fields, JWT/admin khi tạo sản phẩm, lỗi DB/terminal-state ở luồng đơn hàng và hai điểm hiển thị HTML. Đây là chứng cứ mã nguồn, tách riêng khỏi năm lỗi HTTP. [Danh sách bản vá](reports/Fixed_SUT_Fixes.md) · [14 mục rà nguồn](reports/Static_Case_Review.md)
+- Sáu nhóm SRC có báo cáo riêng. Ba nhóm thuộc API đã chọn và ba nhóm thuộc bề mặt liên quan. Kết luận về protected fields, từ chối trên C, admin endpoint lân cận, kết xuất UI và lỗi DB dựa trên đọc mã, với giới hạn test ghi rõ. [Sổ lỗi phát hiện từ mã nguồn](reports/Source_Defect_Register.md)
 - Regression cố ý chỉ đổi hành vi của A-101 trong lượt cuối. GitHub trả job đỏ và upload đủ Newman artifacts; commit sau khôi phục. [Báo cáo CI/CD](reports/CICD_Report.md)
 
 ### Các mục cần sinh viên xác nhận
 
 - **Giảng viên chưa xác nhận** cách dùng Fixed SUT để đáp ứng yêu cầu minh chứng CI. Package xác minh kỹ thuật cả ba lượt riêng nhưng giữ gate course acceptance ở trạng thái chờ.
 - Chụp Postman Console, hai lượt full CI và ảnh cho năm Issues. Thực hiện theo [hướng dẫn](HUONG_DAN_BO_SUNG_MINH_CHUNG.md).
+- Bổ sung lịch sử AI đã sử dụng ngoài Codex, nếu có. Cả 12 tương tác Codex được giữ nguyên.
 - Xác nhận quy định Human Review/Extend/sơ đồ tự vẽ, tài liệu lớp, lựa chọn API không trùng nhóm, hạn Moodle và review cuối. Chưa nộp Moodle.
 
 [Báo cáo remediation](REMEDIATION_REPORT.md) · [Repo công khai](https://github.com/duongtronghoa/hw06-api-testing)

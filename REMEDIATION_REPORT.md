@@ -110,3 +110,10 @@ OpenAPI và video là tùy chọn, chưa thực hiện. Ôn vấn đáp đã c�
 - **Chẩn đoán và bản vá.** Commit `a85f9f1` tạo patch series dựng Fixed SUT từ một checkout riêng. Sửa năm lỗi HTTP và sáu nhóm phát hiện phòng thủ đã rà. [Nguyên nhân và từng commit SUT](reports/Fixed_SUT_Fixes.md)
 - **Chứng cứ full thật.** Passing `63fbe13` có 0 fail. Trial `99b8e23` có một verdict FAIL và còn làm đổi HTTP của A-008. INT-0012 phát hiện điểm này, nên giữ trial và thu hẹp tại `1e5858b` để chỉ A-101 đổi response và fail. `15ca388` khôi phục tree passing. [Run links và manifest](reports/CICD_Report.md)
 - **Đóng gói.** Main Report, Excel và summary giữ kết quả Original 62 PASS / 33 FAIL / 33 OBSERVED. Ba lượt Fixed có khu vực evidence riêng. Gate kỹ thuật full CI đã qua, nhưng chấp nhận của môn, ảnh GUI và xác nhận sinh viên còn thiếu. [Trạng thái mới](FINAL_STATUS.md)
+
+## Hiệu chỉnh nguồn minh chứng sau rà soát Fixed SUT
+
+- [Artifact Original hosted 47609311711](evidence/original-sut/hosted-47609311711/README.md) được tải trực tiếp và lưu riêng khỏi báo cáo Windows local. Hai lượt khớp byte manifest, kết quả từng case và thống kê. Báo cáo và workbook ghi rõ nguồn, thời điểm và Node.js cho mỗi lượt.
+- Rà lại [sáu nhóm phát hiện từ mã nguồn](reports/Source_Defect_Register.md). Giữ năm lỗi HTTP và các Issue hiện tại. Phạm vi kiểm tra quyền HTTP và bằng chứng đọc mã được mô tả riêng.
+- Giữ nguyên source, test cases, manifests và 12 tương tác. Cập nhật AI Critique theo bài học từ INT-0012. Lịch sử AI ngoài Codex, nếu có, vẫn chờ sinh viên bổ sung.
+- Packaging kiểm tra hosted artifact Original và tiếp tục giữ `NOT_READY_FOR_SUBMISSION` khi thiếu xác nhận môn, ảnh thật hoặc review sinh viên. Không thực hiện lượt test mới trong vòng đồng bộ này.

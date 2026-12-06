@@ -25,10 +25,11 @@ REQUIRED = [
     "reports/Extension_Causes.md",
     "evidence/original-sut/full/Newman_CLI.log", "evidence/original-sut/full/Test_Manifest.json",
     "evidence/original-sut/run.json", "reports/Fixed_SUT_Fixes.md", "reports/Static_Case_Review.md",
-    "fixed-sut/series.json",
+    "reports/Source_Defect_Register.md", "fixed-sut/series.json",
 ]
 FIXED_STAGES = {"passing": ("success", set()), "failing": ("failure", {"A-101"}),
                 "restored": ("success", set())}
+HOSTED_ORIGINAL = "evidence/original-sut/hosted-47609311711"
 SCREENSHOTS = [
     "postman-console.png", "actions-passing.png", "actions-failing.png",
     "bug-a-01.png", "bug-b-01.png", "bug-c-01.png", "bug-c-02.png", "bug-c-03.png",
@@ -147,6 +148,43 @@ def verify_fixed_ci(stage, baseline_manifest):
     return usable, run.get("headSha"), report.get("totals", {})
 
 
+def verify_hosted_original(local):
+    hosted = read_json(f"{HOSTED_ORIGINAL}/Newman_Report.json")
+    run = read_json("evidence/original-sut/run.json")
+    upload = read_json(f"{HOSTED_ORIGINAL}/artifact.json")
+    manifest = ROOT / HOSTED_ORIGINAL / "Test_Manifest.json"
+    local_manifest = ROOT / "evidence/original-sut/full/Test_Manifest.json"
+    steps = [step for job in run.get("jobs", []) for step in job.get("steps", [])]
+    executed = next((step for step in steps if step.get("name") == "Execute full contract suite"), {})
+    uploaded = any(step.get("name", "").startswith("Upload ") and step.get("conclusion") == "success" for step in steps)
+
+    def case_outcomes(report):
+        return {
+            key: (row.get("kind"), row.get("status"), [request.get("code") for request in row.get("requests", [])])
+            for key, row in report.get("cases", {}).items()
+        }
+
+    matching = all(hosted.get(key) == local.get(key) for key in (
+        "sutCommit", "suiteSha256", "totals", "infrastructure", "compatibilityFailures",
+    ))
+    counts = all(hosted.get("newman", {}).get(key) == local.get("newman", {}).get(key)
+                 for key in ("requests", "assertions"))
+    return bool(
+        all(artifact(f"{HOSTED_ORIGINAL}/{file}") for file in (
+            "artifact.json", "Newman_Report.json", "Newman_Report.html", "Newman_Console.log",
+            "GitHub_Actions.log", "Test_Manifest.json", "README.md",
+        ))
+        and upload.get("name") == "newman-full"
+        and upload.get("workflow_run", {}).get("id") == 47609311711
+        and upload.get("workflow_run", {}).get("head_sha") == run.get("headSha")
+        and run.get("conclusion") == executed.get("conclusion") == "failure"
+        and uploaded and hosted.get("started", "")[:19] == executed.get("startedAt", "")[:19]
+        and hosted.get("started") != local.get("started")
+        and local_manifest.is_file() and manifest.read_bytes() == local_manifest.read_bytes()
+        and matching and counts and case_outcomes(hosted) == case_outcomes(local)
+    )
+
+
 def evaluate():
     gates = []
     missing = [path for path in REQUIRED if not artifact(path)]
@@ -181,6 +219,8 @@ def evaluate():
         for row in reqs
     )
     gates.append(("Full local Newman execution and student header", headers_ok, f"{len(executed)} planned HTTP cases, {len(reqs)} recorded requests"))
+    gates.append(("Hosted Original artifact provenance", headers_ok and verify_hosted_original(local),
+                  "Run 47609311711 has separate hosted artifacts, matching manifest and case outcomes"))
 
     variants = {stage: verify_fixed_ci(stage, baseline_manifest) for stage in FIXED_STAGES}
     distinct = all(info[1] for info in variants.values()) and len({info[1] for info in variants.values()}) == 3

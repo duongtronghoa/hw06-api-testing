@@ -8,14 +8,14 @@ This status follows the actual artifacts. See [Remediation Report](REMEDIATION_R
 | Course slides, templates, group selection and Moodle | PENDING_STUDENT_ACTION | Original brief only under materials; manual guide §4 |
 | 119 AI-generated, 15 corrections and 23 extensions | COMPLETED | Case_Reaudit.md; 35 executable AI-generated B cases; workbook |
 | Review every formerly OBSERVED and original source case | COMPLETED | Case_Reaudit.md and Security_Review.md |
-| Safe auth, owner binding and known source findings | COMPLETED_WITH_LIMITATIONS | SEC matrix, A-106/A-107/B-106/B-107, A-036/C-039/C-040 |
+| HTTP auth and owner paths, source-only findings | COMPLETED_WITH_LIMITATIONS | SEC matrix and Source_Defect_Register.md. A/B routine auth and owner paths ran. C administrator positive path ran. Protected-field and C denial controls were reviewed in code. |
 | Original A/B/C/full and Fixed full with student header | COMPLETED | evidence/original-sut and fixed variants; 128 executable cases and 140 requests per full run |
-| Built-in Newman CLI and wrapper exports | COMPLETED | evidence/local/full/Newman_CLI.log, HTML and JSON |
+| Original local and hosted provenance | COMPLETED | Local reports in evidence/original-sut/full. Run 47609311711 artifacts and job log in evidence/original-sut/hosted-47609311711. Identical manifest and case outcomes. |
 | Workbook and Postman import/fixtures | COMPLETED | Cached Excel totals; import checked with Collection SDK; fixture setup via wrapper |
 | Confirmed issues and GitHub update comments | COMPLETED | github-issues.json; github-issue-updates.json; evidence/bugs |
-| Full hosted remediation and scoped demo pair | COMPLETED_WITH_LIMITATIONS | reports/CICD_Report.md; full pass absent |
+| Full Fixed-SUT hosted pass, one failure and restore | COMPLETED_WITH_LIMITATIONS | reports/CICD_Report.md; technical evidence verified; instructor acceptance pending. |
 | Real GUI screenshots | PENDING_STUDENT_ACTION | Manual guide §§1–3 |
 | Actual prototype and diagram | COMPLETED_WITH_LIMITATIONS | Demo lint and semantic review complete; course authorship acceptance pending |
-| Original and remediation interaction records, critique and PDFs | COMPLETED | Ten earlier exchanges preserved plus INT-0011/0012; Markdown/PDF refreshed. |
+| Original and remediation interaction records, critique and PDFs | COMPLETED_WITH_LIMITATIONS | 12 byte-preserved exchanges. Student must supplement any AI history used outside Codex. |
 | Real incremental Git history | COMPLETED | Baseline and phase hashes in remediation report; ZIP git log |
 | ZIP with evaluated status | COMPLETED_WITH_LIMITATIONS | output/SUBMISSION_STATUS.md; NOT_READY_FOR_SUBMISSION |

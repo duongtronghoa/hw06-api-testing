@@ -8,7 +8,7 @@ Each entry runs the same 128 executable cases, 136 Newman requests and 142 Newma
 
 | Hosted run | Workflow commit | Actual reconstructed SUT | PASS / FAIL / OBSERVED / STATIC | Scope and result |
 |---|---|---|---|---|
-| [Original full](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609311711) | `d34e48a5ae3b81d7c324cc619078fac243883434` | `85af3ba875c88283615e22cb108f13e2fccaf0e9` | 62 / 33 / 33 / 14 | Full, red; original evidence |
+| [Original full](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609311711) | `d34e48a5ae3b81d7c324cc619078fac243883434` | `85af3ba875c88283615e22cb108f13e2fccaf0e9` | 62 / 33 / 33 / 14 | Full, red; direct hosted artifact |
 | [Fixed passing](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609314502) | `63fbe1333b76858fafee3b4eb4f6d5a94c934cc2` | `a70ced2220e0df4a1bd9be4fbd6d8015ac6771da` | 92 / 0 / 36 / 14 | Full, green; all applicable business checks passed |
 | [Fixed regression](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609624336) | `1e5858b531975b6fc936f681b3f05721aaead264` | `2fe2088fa278de28058cbacf52ef279beee41f47` | 91 / 1 / 36 / 14 | Full, red; A-101 alone failed |
 | [Fixed restored](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609759902) | `15ca388c7f0673fc6335881de033646c8f7f2c42` | `9f508d4040c83228ba4659e50e95ca69feb479c7` | 92 / 0 / 36 / 14 | Full, green; restored source tree equals passing |
@@ -25,9 +25,12 @@ A preliminary demonstration also affected the HTTP outcome of A-008 without fail
 
 ## Artifacts
 
-- Original: [HTML](../evidence/original-sut/full/Newman_Report.html), [JSON](../evidence/original-sut/full/Newman_Report.json), [native Newman log](../evidence/original-sut/full/Newman_CLI.log), [manifest](../evidence/original-sut/full/Test_Manifest.json).
+- **Hosted Original · 47609311711.** Started 04:40:10.864 UTC on Node.js v24.22.3. [Artifact HTML](../evidence/original-sut/hosted-47609311711/Newman_Report.html), [artifact JSON](../evidence/original-sut/hosted-47609311711/Newman_Report.json), [wrapper event log](../evidence/original-sut/hosted-47609311711/Newman_Console.log), [manifest](../evidence/original-sut/hosted-47609311711/Test_Manifest.json), [Actions job log with Newman output](../evidence/original-sut/hosted-47609311711/GitHub_Actions.log).
+- **Local Original.** Started 04:37:44.982 UTC on Windows and Node.js v25.9.0. [Local HTML](../evidence/original-sut/full/Newman_Report.html), [local JSON](../evidence/original-sut/full/Newman_Report.json), [local native Newman log](../evidence/original-sut/full/Newman_CLI.log), [local manifest](../evidence/original-sut/full/Test_Manifest.json).
 - Fixed passing: [HTML](../evidence/fixed-sut-passing/fixed-passing/full/Newman_Report.html), [JSON](../evidence/fixed-sut-passing/fixed-passing/full/Newman_Report.json), [native Newman log](../evidence/fixed-sut-passing/fixed-passing/full/Newman_CLI.log), [manifest](../evidence/fixed-sut-passing/fixed-passing/full/Test_Manifest.json).
 - Fixed regression: [HTML](../evidence/fixed-sut-failing/fixed-failing/full/Newman_Report.html), [JSON](../evidence/fixed-sut-failing/fixed-failing/full/Newman_Report.json), [native Newman log](../evidence/fixed-sut-failing/fixed-failing/full/Newman_CLI.log), [manifest](../evidence/fixed-sut-failing/fixed-failing/full/Test_Manifest.json).
 - Fixed restored: [HTML](../evidence/fixed-sut-restored/fixed-restored/full/Newman_Report.html), [JSON](../evidence/fixed-sut-restored/fixed-restored/full/Newman_Report.json), [native Newman log](../evidence/fixed-sut-restored/fixed-restored/full/Newman_CLI.log), [manifest](../evidence/fixed-sut-restored/fixed-restored/full/Test_Manifest.json).
 
-All three fixed artifacts carry workflow run metadata. Screenshots remain pending. [Screenshot guide](../HUONG_DAN_BO_SUNG_MINH_CHUNG.md)
+The hosted Original and local Original match on manifest bytes, case statuses, failing IDs, request counts and assertion totals. Timestamps, runtime versions and individual execution records preserve their separate provenance. [Comparison and artifact metadata](../evidence/original-sut/hosted-47609311711/README.md)
+
+All hosted runs carry workflow metadata. Screenshots remain pending. [Screenshot guide](../HUONG_DAN_BO_SUNG_MINH_CHUNG.md)
