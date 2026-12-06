@@ -1,18 +1,35 @@
-# Defensive source review
+# SEC coverage matrix and defensive review
 
-Review scope: the selected routes at upstream commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`.
+Pinned source revision `85af3ba875c88283615e22cb108f13e2fccaf0e9`. References are to the EShop README §9, API specification and the reviewed source in that revision.
 
-| Case | Requirement | Source conclusion |
-|---|---|---|
-| A-035 | FR-04, SEC-02 | Route uses JWT middleware and selects the record by signed-in identity. |
-| A-036 | FR-04, SEC-06 | Writable field enforcement needs remediation. Use an explicit server-side allowlist of the personal profile fields. |
-| B-034 | SEC-02 | Route uses JWT middleware. Normal absence of a token also returned 401. |
-| B-035 | FR-10 / FR-11 | Lookup is scoped to the authenticated owner by the database predicate. |
-| B-036 | SEC-05 | Owned-order lookup and update use bound parameters. |
-| B-037 | FR-10 | Customer guard permits a prohibited state. B-003 confirms the business-rule failure with the ordinary owner fixture. |
-| B-038 | FR-10 | Terminal states have an early return. The update callback should handle write errors before reporting success. |
-| C-039 | FR-12 / SEC-02 | Create route lacks the required JWT gate. Apply authentication before the write. |
-| C-040 | FR-12 / SEC-03 | Create route lacks the required admin guard. Enforce the administrator role on the server before the write. |
-| C-041 | SEC-05 | Insert values use database parameter binding. |
+| Requirement | A · profile | B · cancel | C · create |
+|---|---|---|---|
+| SEC-01 | Setup only | Setup only | Setup only |
+| SEC-02 | Direct, dynamic and source | Direct, dynamic and source | Direct, positive admin path and adverse source finding |
+| SEC-03 | Customer route, N/A | Customer route, N/A | Direct, adverse source finding |
+| SEC-04 | Adjacent UI, adverse source finding | Adjacent UI, adverse source finding | Adjacent UI, scoped source coverage |
+| SEC-05 | Selected write, source | Selected lookup and write, source | Selected insert, source |
+| SEC-06 | Direct, adverse source finding | N/A, no profile write | N/A, no profile write |
+| SEC-07 | N/A, no OTP reset | N/A, no OTP reset | N/A, no OTP reset |
 
-Static findings are design and remediation observations. The Newman suite did not run attacks, role escalation, cross-account access or injection reproduction. SEC-01 and SEC-07 concern credential storage/reset outside the chosen routes' functional scope. SEC-04 is a rendering requirement that needs separate frontend review. These conclusions do not attest to the security of the whole SUT.
+| Requirement | Applies to | Evidence and result | Remaining scope |
+|---|---|---|---|
+| SEC-01 · Password storage | Login fixture setup, outside mutations A/B/C | Normal login supplies the test session. Scope review only. | Fixture login gives no evidence of credential storage; public run evidence omits credential material. |
+| SEC-02 · Valid JWT | All three selected mutation routes | A-034/A-106 and B-013/B-014/B-032/B-106 refuse missing or plainly invalid credentials with unchanged state. A-035/B-034 trace JWT middleware. C-039 detects missing authentication in source. | C-039 remains source-only. Credential lifecycle and additional negative classes are outside these four covered paths. |
+| SEC-03 · Admin role | C, via FR-12 | Normal admin create C-037 proves the supported path. C-040 finds missing administrator guard in source. | No unauthorized write was sent to the known missing guard. |
+| SEC-04 · Escaped UI rendering | Adjacent UI surfaces fed by A/B/C | A-109 and B-108 identify unsafe direct HTML rendering in the reviewed UI components. C-106 confirms product name and description use text interpolation in the reviewed detail component. | Static coverage of named surfaces only. No GUI or injection workload. |
+| SEC-05 · Parameterized queries | Selected write and lookup statements | A-108, B-036 and C-041 find bound values in the selected mutation statements. | Statement-scoped source evidence. |
+| SEC-06 · Immutable profile role | A | A-036 detects missing writable-field enforcement on the selected route. A-106/A-107 protect ordinary fixture state and peer profiles. | Source-only for the known protected-field gap. |
+| SEC-07 · OTP | Password reset outside selected routes | Source contract mapped as out of scope. | Reset-specific entropy, expiry and one-use tests are absent. |
+| FR-04 / FR-10 / FR-11 · Ownership | A/B | A-035/B-035 trace selection by verified account. A-104/A-107 and B-107 use ordinary authorized identity and out-of-band comparison. | Positive isolation evidence covers the exercised owner paths and monitored peers. |
+
+## Reverified source findings
+
+- **A-036 (FR-04/SEC-06).** The selected write is missing a server-enforced allowlist for protected account attributes. Acceptance requires constructing writes only from documented personal fields and using authenticated identity as target. Source reviewed at [backend/server.js L118–135](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/backend/server.js#L118-L135).
+- **C-039 (FR-12/SEC-02).** The selected mutation has no valid-JWT gate in its route handler path. Acceptance requires verified session identity before any product write and early termination on authentication failure. [backend/server.js L167–177](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/backend/server.js#L167-L177)
+- **C-040 (FR-12/SEC-03).** The selected path has no admin decision before its mutation. Acceptance requires an administrator check on the verified identity before persistence. [backend/server.js L167–177](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/backend/server.js#L167-L177)
+- **Selected owner and parameter controls.** Reverified identity and profile targets around L100–135, product insertion around L167–177, and owned-order cancellation and bound statements around L321–343. [Backend source](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/backend/server.js)
+- **B-037/B-038 (FR-10).** The owner path rejects delivered/canceled states before writing and misses the ordinary owner's shipping guard, corroborated by B-003. The update callback does not distinguish a failed database write before emitting success. The latter is a source reliability note; there was no database-fault injection. [Cancellation handler](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/backend/server.js#L321-L343)
+- **Related UI.** Review surface locations are `frontend-web/src/App.jsx:27` (A-109), `frontend-admin/src/App.jsx:801` (B-108) and `frontend-web/src/pages/ProductDetail.jsx:47,52` (C-106). Findings apply to those render paths. [EShop source tree](https://github.com/ttbhanh/eshop-sut/tree/85af3ba875c88283615e22cb108f13e2fccaf0e9)
+
+The invalid credential was a fixed synthetic value used only against A/B after verifying their authentication middleware. The extra customer logged in separately and operated on its own disposable records. Results and control comparisons are in [Newman JSON](../evidence/local/full/Newman_Report.json). The original prompt restrictions in INT-0002–0004 precluded some useful routine controls. INT-0007–0009 distinguish those controls from exploitation and preserve defensive source review for the known gaps. [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
