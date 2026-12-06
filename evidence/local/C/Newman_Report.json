@@ -1,6 +1,6 @@
 {
   "suite": "C",
-  "started": "2026-12-06T04:02:17.474Z",
+  "started": "2026-12-06T04:08:14.744Z",
   "baseUrl": "http://127.0.0.1:3000",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
   "node": "v25.9.0",
@@ -126,7 +126,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 5,
           "before": 6,
           "after": [
             {
@@ -190,7 +190,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 7,
           "after": [
             {
@@ -321,7 +321,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 9,
           "after": [
             {
@@ -467,7 +467,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 4,
           "before": 11,
           "after": [
             {
@@ -609,7 +609,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": 13,
           "after": [
             {
@@ -678,7 +678,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 14,
           "after": [
             {
@@ -813,7 +813,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 16,
           "after": [
             {
@@ -879,7 +879,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 8,
+          "durationMs": 5,
           "before": 17,
           "after": [
             {
@@ -956,7 +956,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 4,
           "before": 18,
           "after": [
             {
@@ -1027,7 +1027,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 5,
           "before": 19,
           "after": [
             {
@@ -1093,7 +1093,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 6,
           "before": 20,
           "after": [
             {
@@ -1304,7 +1304,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 6,
           "before": 23,
           "after": [
             {
@@ -1373,7 +1373,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 4,
           "before": 24,
           "after": [
             {
@@ -1508,7 +1508,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 5,
           "before": 26,
           "after": [
             {
@@ -1577,7 +1577,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 6,
           "before": 27,
           "after": [
             {
@@ -1646,7 +1646,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 6,
           "before": 28,
           "after": [
             {
@@ -1725,7 +1725,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 9,
+          "durationMs": 7,
           "before": 29,
           "after": [
             {
@@ -1797,7 +1797,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 30,
           "after": [
             {
@@ -2008,7 +2008,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": 33,
           "after": [
             {
@@ -2161,7 +2161,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 7,
           "before": 35,
           "after": [
             {
@@ -2240,7 +2240,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 8,
+          "durationMs": 7,
           "before": 36,
           "after": [
             {
@@ -2319,7 +2319,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 37,
           "after": [
             {
@@ -2396,7 +2396,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 31,
+          "durationMs": 6,
           "before": 38,
           "after": [
             {
@@ -2465,7 +2465,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 4,
           "before": 39,
           "after": [
             {
@@ -2621,7 +2621,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 7,
           "before": 42,
           "after": [
             {
@@ -2689,7 +2689,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 8,
+          "durationMs": 7,
           "before": 43,
           "after": [
             {
@@ -2836,7 +2836,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": 44,
           "after": [
             {
@@ -2886,7 +2886,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 9,
           "before": 45,
           "after": [
             {
@@ -2939,7 +2939,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": 46,
           "after": [
             {
@@ -3054,7 +3054,7 @@
           "url": "http://127.0.0.1:3000/api/products",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 8,
           "before": 48,
           "after": [
             {
@@ -3152,7 +3152,7 @@
       "failed": 0
     }
   },
-  "finished": "2026-12-06T04:02:21.881Z",
+  "finished": "2026-12-06T04:08:19.052Z",
   "totals": {
     "PASS": 14,
     "FAIL": 19,

@@ -1,0 +1,424 @@
+﻿newman
+
+HW06 EShop API testing
+
+□ C
+└ C-001 | Product name has exactly 254 ASCII characters
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 22ms]
+  √  HTTP outcome OK
+
+└ C-002 | Product name has exactly 255 ASCII characters
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 5ms]
+  √  HTTP outcome OK
+
+└ C-003 | Product name has exactly 256 ASCII characters
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 6ms]
+  1. HTTP outcome REJECT
+
+└ C-004 | Single-character product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 6ms]
+  √  HTTP outcome OK
+
+└ C-005 | Empty product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  2. HTTP outcome REJECT
+
+└ C-006 | Whitespace-only product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ C-007 | Missing product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 4ms]
+  3. HTTP outcome REJECT
+
+└ C-008 | Null product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  4. HTTP outcome REJECT
+
+└ C-009 | JSON number used as a product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ C-010 | Unicode letters in product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+
+└ C-011 | Zero price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 4ms]
+  5. HTTP outcome REJECT
+
+└ C-012 | Positive integer immediately above zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+
+└ C-013 | Negative integer immediately below zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  6. HTTP outcome REJECT
+
+└ C-014 | Positive fractional price near zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ C-015 | Larger positive whole-unit price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OK
+
+└ C-016 | Valid-looking price expressed as JSON string
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  7. HTTP outcome REJECT
+
+└ C-017 | Boolean price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  8. HTTP outcome REJECT
+
+└ C-018 | Structured price object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  9. HTTP outcome REJECT
+
+└ C-019 | Missing price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 10. HTTP outcome REJECT
+
+└ C-020 | Null price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 4ms]
+ 11. HTTP outcome REJECT
+
+└ C-021 | Associate a product with a different existing category
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OK
+
+└ C-022 | Reject an absent category reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+ 12. HTTP outcome REJECT
+
+└ C-023 | Missing category reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 13. HTTP outcome REJECT
+
+└ C-024 | Null category reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 14. HTTP outcome REJECT
+
+└ C-025 | Alternate JSON string encoding of an existing numeric category
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ C-026 | Fractional category reference absent from category fixtures
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 15. HTTP outcome REJECT
+
+└ C-027 | Omit only description
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+
+└ C-028 | Omit only image URL
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+
+└ C-029 | Supply only the three required fields
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OK
+
+└ C-030 | Explicit null description while providing a URL
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ C-031 | Explicit null image URL while providing a description
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ C-032 | Explicit empty description
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ C-033 | Relative image reference rather than an absolute URL
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ C-034 | Persist all five ordinary product fields together
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+
+└ C-035 | Creation leaves the existing category list unchanged
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 4ms]
+  √  HTTP outcome OK
+
+└ C-036 | Same product name already exists
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ C-037 | Characterize response to a normal successful create
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OK
+  √  Compatibility only: baseline JSON schema
+
+└ C-038 | Characterize validation response with a rejection oracle
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+ 16. HTTP outcome REJECT
+
+└ C-101 | Combine a 255-character name with price one and category three
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OK
+
+└ C-102 | Reject a 256-character name with positive price one
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 9ms]
+ 17. HTTP outcome REJECT
+
+└ C-103 | Reject an empty name and unknown category in the same create
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 18. HTTP outcome REJECT
+
+└ C-104 | Verify category-table integrity during a rejected create
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 19. HTTP outcome REJECT
+
+└ C-105 | Observe multibyte length at the inclusive business limit
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 8ms]
+  √  HTTP outcome OBSERVE
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              43 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              43 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              86 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              44 │              19 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 3.8s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 1.59kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 4ms, max: 22ms, s.d.: 2ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                            [39m
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 01.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-003 | Product name has exactly 256 ASCII characters"                
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 02.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-005 | Empty product name"                                           
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 03.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-007 | Missing product name"                                         
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 04.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-008 | Null product name"                                            
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 05.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-011 | Zero price"                                                   
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 06.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-013 | Negative integer immediately below zero"                      
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 07.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-016 | Valid-looking price expressed as JSON string"                 
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 08.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-017 | Boolean price"                                                
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 09.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-018 | Structured price object"                                      
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 10.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-019 | Missing price"                                                
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 11.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-020 | Null price"                                                   
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 12.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-022 | Reject an absent category reference"                          
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 13.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-023 | Missing category reference"                                   
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 14.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-024 | Null category reference"                                      
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 15.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-026 | Fractional category reference absent from category fixtures"  
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 16.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-038 | Characterize validation response with a rejection oracle"     
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 17.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-102 | Reject a 256-character name with positive price one"          
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 18.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-103 | Reject an empty name and unknown category in the same create" 
+[90m     [39m[90m                [39m[90m                                                                                   [39m
+ 19.  AssertionError  HTTP outcome REJECT                                                               
+                      expected 200 to be within 400..499                                                
+                      at assertion:0 in test-script                                                     
+                      inside "C / C-104 | Verify category-table integrity during a rejected create"     
+C { PASS: 14, FAIL: 19, OBSERVED: 10, STATIC: 4, BLOCKED: 0 }

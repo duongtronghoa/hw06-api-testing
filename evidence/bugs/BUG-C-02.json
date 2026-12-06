@@ -3,7 +3,7 @@
   "caseId": "C-011",
   "suite": "full",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
-  "started": "2026-12-06T04:02:22.347Z",
+  "started": "2026-12-06T04:08:19.532Z",
   "requirement": "FR-15 required positive numeric price; API §3.3",
   "expectation": "REJECT Reject zero and create no product.",
   "observations": [
@@ -13,7 +13,7 @@
       "url": "http://127.0.0.1:3000/api/products",
       "studentId": "23120127",
       "code": 200,
-      "durationMs": 7,
+      "durationMs": 5,
       "before": 15,
       "after": [
         {

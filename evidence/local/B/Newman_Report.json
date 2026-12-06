@@ -1,6 +1,6 @@
 {
   "suite": "B",
-  "started": "2026-12-06T04:02:12.628Z",
+  "started": "2026-12-06T04:08:09.883Z",
   "baseUrl": "http://127.0.0.1:3000",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
   "node": "v25.9.0",
@@ -68,14 +68,14 @@
           "url": "http://127.0.0.1:3000/api/orders/1/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 21,
+          "durationMs": 22,
           "before": {
             "id": 1,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 1,
@@ -83,7 +83,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -143,7 +143,7 @@
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 2,
@@ -151,7 +151,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -204,14 +204,14 @@
           "url": "http://127.0.0.1:3000/api/orders/3/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": {
             "id": 3,
             "user_id": 2,
             "status": "shipping",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 3,
@@ -219,7 +219,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -282,7 +282,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 4,
@@ -290,7 +290,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -343,14 +343,14 @@
           "url": "http://127.0.0.1:3000/api/orders/5/cancel",
           "studentId": "23120127",
           "code": 400,
-          "durationMs": 3,
+          "durationMs": 6,
           "before": {
             "id": 5,
             "user_id": 2,
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 5,
@@ -358,7 +358,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -411,14 +411,14 @@
           "url": "http://127.0.0.1:3000/api/orders/6/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 8,
           "before": {
             "id": 6,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 6,
@@ -426,7 +426,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -450,7 +450,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 6,
@@ -458,7 +458,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -511,14 +511,14 @@
           "url": "http://127.0.0.1:3000/api/orders/7/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 9,
           "before": {
             "id": 7,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 7,
@@ -526,7 +526,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -543,14 +543,14 @@
           "url": "http://127.0.0.1:3000/api/orders/7/cancel",
           "studentId": "23120127",
           "code": 400,
-          "durationMs": 2,
+          "durationMs": 3,
           "before": {
             "id": 7,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 7,
@@ -558,7 +558,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -613,14 +613,14 @@
           "url": "http://127.0.0.1:3000/api/orders/8/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 8,
+          "durationMs": 7,
           "before": {
             "id": 8,
             "user_id": 2,
             "status": "pending",
             "total_amount": 123457,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 8,
@@ -628,7 +628,7 @@
             "status": "canceled",
             "total_amount": 123457,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -683,14 +683,14 @@
           "url": "http://127.0.0.1:3000/api/orders/9/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 4,
           "before": {
             "id": 9,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "92 Nguyen Trai, Quan 5",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 9,
@@ -698,7 +698,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "92 Nguyen Trai, Quan 5",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -755,14 +755,14 @@
           "url": "http://127.0.0.1:3000/api/orders/10/cancel",
           "studentId": "23120127",
           "code": 400,
-          "durationMs": 1,
+          "durationMs": 2,
           "before": {
             "id": 10,
             "user_id": 2,
             "status": "delivered",
             "total_amount": 711231,
             "shipping_address": "18 Fixture Avenue",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 10,
@@ -770,7 +770,7 @@
             "status": "delivered",
             "total_amount": 711231,
             "shipping_address": "18 Fixture Avenue",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -825,14 +825,14 @@
           "url": "http://127.0.0.1:3000/api/orders/11/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 6,
           "before": {
             "id": 11,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "41 Fixture Court",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 11,
@@ -840,7 +840,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "41 Fixture Court",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -898,14 +898,14 @@
           "url": "http://127.0.0.1:3000/api/orders/12/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 4,
           "before": {
             "id": 12,
             "user_id": 2,
             "status": "pending",
             "total_amount": 100503,
             "shipping_address": "52 Fixture Avenue",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 12,
@@ -913,7 +913,7 @@
             "status": "canceled",
             "total_amount": 100503,
             "shipping_address": "52 Fixture Avenue",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -967,14 +967,14 @@
           "url": "http://127.0.0.1:3000/api/orders/14/cancel",
           "studentId": "23120127",
           "code": 401,
-          "durationMs": 1,
+          "durationMs": 2,
           "before": {
             "id": 14,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 14,
@@ -982,7 +982,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1042,7 +1042,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 15,
@@ -1050,7 +1050,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1075,10 +1075,11 @@
       "data": {
         "id": "unknown"
       },
-      "expectation": "REJECT Report that the target cannot be canceled and preserve existing fixture orders.",
+      "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged.",
       "basis": "API §4.6 targets an existing order",
       "kind": "REJECT",
       "source": "INT-0003",
+      "verifyAbsent": true,
       "audit": "VALID",
       "reason": "The controlled absent ID cannot cancel an order; do not infer exact 404 from the appendix.",
       "reviewer": "Student Proxy AI (Codex)",
@@ -1103,14 +1104,14 @@
           "url": "http://127.0.0.1:3000/api/orders/999999999/cancel",
           "studentId": "23120127",
           "code": 404,
-          "durationMs": 3,
+          "durationMs": 1,
           "before": {
             "id": 16,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 16,
@@ -1118,7 +1119,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1127,7 +1128,8 @@
           "responseError": "Order not found",
           "businessChecks": [
             "Persisted contract outcome: REJECT"
-          ]
+          ],
+          "allOrdersUnchanged": true
         }
       ],
       "faults": [],
@@ -1143,10 +1145,11 @@
       "data": {
         "id": 0
       },
-      "expectation": "REJECT Report client-visible failure and preserve seeded orders.",
+      "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged.",
       "basis": "API §4.6 requires an actual order; zero asserted absent in fixture",
       "kind": "REJECT",
       "source": "INT-0003",
+      "verifyAbsent": true,
       "audit": "VALID",
       "reason": "Fixture zero is absent. The rejection follows absence rather than any undocumented numeric grammar.",
       "reviewer": "Student Proxy AI (Codex)",
@@ -1178,7 +1181,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 17,
@@ -1186,7 +1189,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1195,7 +1198,8 @@
           "responseError": "Order not found",
           "businessChecks": [
             "Persisted contract outcome: REJECT"
-          ]
+          ],
+          "allOrdersUnchanged": true
         }
       ],
       "faults": [],
@@ -1244,14 +1248,14 @@
           "url": "http://127.0.0.1:3000/api/orders/018/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": {
             "id": 18,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 18,
@@ -1259,7 +1263,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1320,7 +1324,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 19,
@@ -1328,7 +1332,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1383,14 +1387,14 @@
           "url": "http://127.0.0.1:3000/api/orders/1order/cancel",
           "studentId": "23120127",
           "code": 404,
-          "durationMs": 1,
+          "durationMs": 2,
           "before": {
             "id": 20,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 20,
@@ -1398,7 +1402,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1453,14 +1457,14 @@
           "url": "http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel",
           "studentId": "23120127",
           "code": 404,
-          "durationMs": 3,
+          "durationMs": 2,
           "before": {
             "id": 21,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 21,
@@ -1468,7 +1472,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1530,7 +1534,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 22,
@@ -1538,7 +1542,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1600,7 +1604,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 23,
@@ -1608,7 +1612,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1674,7 +1678,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 24,
@@ -1682,7 +1686,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1744,14 +1748,14 @@
           "url": "http://127.0.0.1:3000/api/orders/25/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 5,
           "before": {
             "id": 25,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 25,
@@ -1759,7 +1763,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1824,7 +1828,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 26,
@@ -1832,7 +1836,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "text/html; charset=utf-8",
           "businessChecks": [
@@ -1886,14 +1890,14 @@
           "url": "http://127.0.0.1:3000/api/orders/27/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 7,
           "before": {
             "id": 27,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 27,
@@ -1901,7 +1905,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -1959,14 +1963,14 @@
           "url": "http://127.0.0.1:3000/api/orders/28/cancel",
           "studentId": "23120127",
           "code": 400,
-          "durationMs": 2,
+          "durationMs": 3,
           "before": {
             "id": 28,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 28,
@@ -1974,7 +1978,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "text/html; charset=utf-8",
           "businessChecks": [
@@ -2032,7 +2036,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 29,
@@ -2040,7 +2044,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2106,7 +2110,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 30,
@@ -2114,7 +2118,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2176,7 +2180,7 @@
             "status": "confirmed",
             "total_amount": 110091,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 31,
@@ -2184,7 +2188,7 @@
             "status": "canceled",
             "total_amount": 110091,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2239,14 +2243,14 @@
           "url": "http://127.0.0.1:3000/api/orders/32/cancel",
           "studentId": "23120127",
           "code": 400,
-          "durationMs": 2,
+          "durationMs": 3,
           "before": {
             "id": 32,
             "user_id": 2,
             "status": "delivered",
             "total_amount": 110092,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 32,
@@ -2254,7 +2258,7 @@
             "status": "delivered",
             "total_amount": 110092,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2316,7 +2320,7 @@
             "status": "confirmed",
             "total_amount": 110093,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 33,
@@ -2324,7 +2328,7 @@
             "status": "confirmed",
             "total_amount": 110093,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2382,14 +2386,14 @@
           "url": "http://127.0.0.1:3000/api/orders/999999999/cancel",
           "studentId": "23120127",
           "code": 404,
-          "durationMs": 2,
+          "durationMs": 1,
           "before": {
             "id": 34,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 110094,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 34,
@@ -2397,7 +2401,7 @@
             "status": "confirmed",
             "total_amount": 110094,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2613,14 +2617,14 @@
           "url": "http://127.0.0.1:3000/api/orders/35/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 8,
           "before": {
             "id": 35,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200123,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 35,
@@ -2628,7 +2632,7 @@
             "status": "canceled",
             "total_amount": 200123,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2675,7 +2679,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 37,
@@ -2683,7 +2687,7 @@
             "status": "delivered",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2732,7 +2736,7 @@
             "status": "confirmed",
             "total_amount": 200123,
             "shipping_address": "Room 12, 91 Fixture Road",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 39,
@@ -2740,7 +2744,7 @@
             "status": "canceled",
             "total_amount": 200123,
             "shipping_address": "Room 12, 91 Fixture Road",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2765,7 +2769,7 @@
             "status": "confirmed",
             "total_amount": 200123,
             "shipping_address": "Room 12, 91 Fixture Road",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 39,
@@ -2773,7 +2777,7 @@
             "status": "canceled",
             "total_amount": 200123,
             "shipping_address": "Room 12, 91 Fixture Road",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2814,14 +2818,14 @@
           "url": "http://127.0.0.1:3000/api/orders/999999999/cancel",
           "studentId": "23120127",
           "code": 404,
-          "durationMs": 2,
+          "durationMs": 3,
           "before": {
             "id": 41,
             "user_id": 2,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 41,
@@ -2829,7 +2833,7 @@
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2879,7 +2883,7 @@
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 43,
@@ -2887,7 +2891,7 @@
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "text/html; charset=utf-8",
           "businessChecks": [
@@ -2921,14 +2925,14 @@
           "url": "http://127.0.0.1:3000/api/orders/44/cancel",
           "studentId": "23120127",
           "code": 403,
-          "durationMs": 1,
+          "durationMs": 2,
           "before": {
             "id": 44,
             "user_id": 2,
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 44,
@@ -2936,7 +2940,7 @@
             "status": "pending",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -2976,14 +2980,14 @@
           "url": "http://127.0.0.1:3000/api/orders/45/cancel",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 8,
           "before": {
             "id": 45,
             "user_id": 3,
             "status": "confirmed",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "after": {
             "id": 45,
@@ -2991,7 +2995,7 @@
             "status": "canceled",
             "total_amount": 200000,
             "shipping_address": "201 Fixture Street",
-            "created_at": "2026-12-06 04:02:12"
+            "created_at": "2026-12-06 04:08:10"
           },
           "contentType": "application/json; charset=utf-8",
           "responseFields": {
@@ -3074,7 +3078,7 @@
       "failed": 0
     }
   },
-  "finished": "2026-12-06T04:02:17.014Z",
+  "finished": "2026-12-06T04:08:14.269Z",
   "totals": {
     "PASS": 32,
     "FAIL": 1,

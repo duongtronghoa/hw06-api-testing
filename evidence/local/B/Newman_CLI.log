@@ -1,0 +1,337 @@
+﻿newman
+
+HW06 EShop API testing
+
+□ B
+└ B-001 | Cancel an owned pending order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1/cancel [200 OK, 308B, 22ms]
+  √  HTTP outcome OK
+
+└ B-002 | Cancel an owned confirmed order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/2/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OK
+
+└ B-003 | Reject owner cancellation once the order is shipping
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/3/cancel [200 OK, 308B, 5ms]
+  1. HTTP outcome REJECT
+
+└ B-004 | Reject cancellation of an owned delivered order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/4/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-005 | Reject cancellation of an already canceled fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/5/cancel [400 Bad Request, 313B, 6ms]
+  √  HTTP outcome REJECT
+
+└ B-006 phase 1 | Repeat cancellation after a pending order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/6/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OK
+
+└ B-006 phase 2 | Repeat cancellation after a pending order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/6/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-007 phase 1 | Repeat cancellation after a confirmed order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/7/cancel [200 OK, 308B, 9ms]
+  √  HTTP outcome OK
+
+└ B-007 phase 2 | Repeat cancellation after a confirmed order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/7/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-008 | Preserve the total during a successful cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/8/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OK
+
+└ B-009 | Preserve the destination during a successful cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/9/cancel [200 OK, 308B, 4ms]
+  √  HTTP outcome OK
+
+└ B-010 | Preserve delivered order data on rejected cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/10/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-011 | Keep the canceled order record after cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/11/cancel [200 OK, 308B, 6ms]
+  √  HTTP outcome OK
+
+└ B-012 | A later fixture remains independent of the selected fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/12/cancel [200 OK, 308B, 4ms]
+  √  HTTP outcome OK
+
+└ B-013 | No Authorization header for an eligible owned fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/14/cancel [401 Unauthorized, 301B, 2ms]
+  √  HTTP outcome AUTH
+
+└ B-014 | No Authorization header for a delivered fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/15/cancel [401 Unauthorized, 301B, 2ms]
+  √  HTTP outcome AUTH
+
+└ B-015 | Known-absent order reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 1ms]
+  √  HTTP outcome REJECT
+
+└ B-016 | Zero ID with a verified absent fixture reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/0/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-017 | Leading-zero spelling of the fixture ID
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/018/cancel [200 OK, 308B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ B-018 | Alphabetic order identifier
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/order/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-019 | Mixed digit and letter order identifier
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1order/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-020 | Digit string beyond ordinary integer precision
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-021 | Exponent-looking order identifier syntax
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/2e3/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-022 | Digit string at JavaScript safe-integer boundary
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/9007199254740991/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-023 | Explicit empty object on an eligible order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/24/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ B-024 | Nonempty harmless object on an eligible order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/25/cancel [200 OK, 308B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ B-025 | Root JSON null
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/26/cancel [400 Bad Request, 1.54kB, 3ms]
+  √  HTTP outcome OBSERVE
+
+└ B-026 | Root JSON array
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/27/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ B-027 | Root JSON scalar string
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/28/cancel [400 Bad Request, 1.57kB, 3ms]
+  √  HTTP outcome OBSERVE
+
+└ B-028 | Empty JSON object on a delivered order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/29/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-029 | Harmless annotation on a canceled order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/30/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-030 | Record success response independently of state readback
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/31/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OK
+  √  Compatibility only: baseline JSON schema
+
+└ B-031 | Record the business-rule error envelope independently of state readback
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/32/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+  √  Compatibility only: baseline JSON schema
+
+└ B-032 | Record authentication error structure
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/33/cancel [401 Unauthorized, 301B, 2ms]
+  √  HTTP outcome AUTH
+  √  Compatibility only: baseline JSON schema
+
+└ B-033 | Record response shape for a missing fixture without relying on message text
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 1ms]
+  √  HTTP outcome REJECT
+  √  Compatibility only: baseline JSON schema
+
+└ B-101 | Cancel a confirmed order while a second pending order remains untouched
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/35/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OK
+
+└ B-102 | Keep an independent pending order unchanged when a delivered order is rejected
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/37/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-103 phase 1 | Verify the same order data across both confirmed cancel attempts
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/39/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OK
+
+└ B-103 phase 2 | Verify the same order data across both confirmed cancel attempts
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/39/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-104 | Reject an absent identifier with a live control order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-105 | Observe cancel with an explicit Boolean false body
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/43/cancel [400 Bad Request, 1.55kB, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ B-106 | Invalid credential rejected for an eligible order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/44/cancel [403 Forbidden, 295B, 2ms]
+  √  HTTP outcome AUTH
+
+└ B-107 | Second signed-in customer cancels their own confirmed order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/45/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OK
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              43 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              43 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              86 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              47 │               1 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 3.8s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 5.14kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 1ms, max: 22ms, s.d.: 3ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                    [39m
+[90m    [39m[90m                [39m[90m                                                                           [39m
+ 1.  AssertionError  HTTP outcome REJECT                                                       
+                     expected 200 to be within 400..499                                        
+                     at assertion:0 in test-script                                             
+                     inside "B / B-003 | Reject owner cancellation once the order is shipping" 
+B { PASS: 32, FAIL: 1, OBSERVED: 7, STATIC: 6, BLOCKED: 0 }
