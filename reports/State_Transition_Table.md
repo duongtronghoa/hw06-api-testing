@@ -14,6 +14,7 @@ Source: pinned FR-04, FR-10, FR-11, FR-15 and API §§2.2, 3.3, 4.6, 6.2. Fixtur
 | Terminal order | Missing credential | Refused, unchanged | B-014 PASS |
 | No order exists for supplied ID | Cancel | Reject, existing rows unchanged | B-015/B-016/B-018–B-022/B-033/B-104 PASS. B-018–B-022 and B-033 compare the full seeded order projection. |
 | Owned eligible order | Ambiguous ID spelling or request representation | Accept and cancel one order, or reject and preserve state | B-017/B-023–B-027/B-105 OBSERVED, with persistence assertions |
+| Owned order · history before/after | Cancel and read exact fixture ID | Confirmed becomes canceled; delivered stays delivered after refusal. Verify date and total as well as DB. | B-039/B-040 PASS on Original and Fixed. |
 | Profile · authenticated | Ordinary self-edit | Intended record updated, identity and monitored peers retained | A-032/A-033/A-037/A-104/A-107 PASS |
 | Profile · valid stored phone | Accepted representation with invalid populated value | Persisted phone conforms to FR-04 | A-009/A-012/A-013 FAIL; A-014/A-015/A-026 clearing remains observational |
 | Product · absent | Valid admin create | One new persisted product | C-034/C-035/C-037/C-101 PASS |

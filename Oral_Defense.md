@@ -8,6 +8,6 @@
 6. **Ownership thử thế nào?** A-107/B-107 dùng session hợp lệ thứ hai trên chính bản ghi của họ. Runner so sánh một bản ghi của chủ khác. A-036/C-039/C-040 được rà nguồn phòng thủ.
 7. **C-016/C-017 false positive không?** FR-15 đặt kiểu số dương ở ràng buộc đầu vào. Wire JSON string/boolean khác số, kể cả khi SQLite đã chuyển thành số. Cần có quy định normalize nếu chấp nhận numeric string.
 8. **Tách business schema ra sao?** B-030–033 và C-037 kiểm tra outcome/dữ liệu thật. Shape chính xác chỉ là compatibility, C-037 còn kiểm tra ID trả về có trùng row mới.
-9. **Ghi nhận header và outcome?** 126 ca HTTP, 130 request Newman và bốn setup, mỗi request có student ID. Native CLI có 30 HTTP assertion failures, wrapper có 33 ca fail do ba persistence failures bổ sung.
-10. **AI và CI có gì kiểm chứng được?** Sáu lượt gốc + bốn follow-up, bốn ma trận, năm issue thật. CI smoke có xanh và đúng một fail chủ đích. Full CI fail từ các expected nghiệp vụ chưa đổi.
+9. **Ghi nhận header và outcome?** 128 ca HTTP, 136 request Newman và bốn setup, mỗi request có student ID. Native CLI có 30 HTTP assertion failures, wrapper có 33 ca fail do ba persistence failures bổ sung.
+10. **AI và CI có gì kiểm chứng được?** Mười lượt trước cộng hai lượt mới, bốn ma trận, năm issue thật. Fixed CI full có 0 fail, rồi chỉ A-101 fail và lượt khôi phục 0 fail. Original vẫn có 33 fail; phương án Fixed chờ môn chấp nhận.
 11. **Skill chạy được phần nào?** Packet từ spec, Codex sinh năm design candidates và Python kiểm schema/lặp. Test executor là runner Newman riêng. [Báo cáo](reports/Main_Report.md) · [Audit](ai-audit/AI_Audit_Report.md)

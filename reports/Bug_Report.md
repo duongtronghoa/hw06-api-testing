@@ -109,3 +109,79 @@ Related cases: C-022, C-023, C-024, C-026, C-103, C-104.
 A-009, A-012 and A-013 joined BUG-A-01 after adding the populated-phone postcondition. A-014, A-015 and A-026 document clearing or omission without assuming exact semantics. C-016 and C-017 remain grouped under BUG-C-02 because FR-15 applies to the wire input. A coercion policy could change the numeric-string oracle if the course or API contract documents it.
 
 Read-only control discrepancies from the selected source paths are documented in Security Review. This report and its public Issues contain the dynamically verified business defects.
+
+## Fixed SUT verification, with Original SUT evidence preserved
+
+The pinned Original still reproduced all 33 failing business cases. The five existing Issues remain evidence about that revision. The separately patched SUT was used to verify fixes only. [Fix ledger](Fixed_SUT_Fixes.md) · [Static Review](Static_Case_Review.md)
+
+Representative original HTTP requests and complete recorded JSON envelopes are below. Tokens are redacted. Request paths use the fixture order ID allocated in that run.
+
+### BUG-A-01 · A-001
+
+PUT http://127.0.0.1:3000/api/users/me  
+X-Student-Id: 23120127 · Authorization: redacted  
+JSON body: {"name":"HW06 Fixture","phone":"091234567","shipping_address":"101 Test Street"}
+
+HTTP 200 · `{"message": "Profile updated"}`.
+
+Fixture: Log in as the seeded ordinary user on a disposable local EShop. Start with a profile whose phone is valid.
+
+Severity Medium because this defect compromises stored contact details. Priority High because it violates FR-04; API §2.2.
+
+[Original trace](../evidence/original-sut/full/Newman_Report.html#A-001) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · screenshot pending.
+
+### BUG-B-01 · B-003
+
+PUT http://127.0.0.1:3000/api/orders/3/cancel  
+X-Student-Id: 23120127 · Authorization: redacted  
+JSON body: (omitted)
+
+HTTP 200 · `{"message": "Order canceled successfully"}`.
+
+Fixture: Use an owned order in shipping on the disposable fixture server.
+
+Severity High because this defect compromises fulfillment state. Priority High because it violates FR-10 owner state guard; API §4.6.
+
+[Original trace](../evidence/original-sut/full/Newman_Report.html#B-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · screenshot pending.
+
+### BUG-C-01 · C-003
+
+POST http://127.0.0.1:3000/api/products  
+X-Student-Id: 23120127 · Authorization: redacted  
+JSON body: {"name":"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC","price":100000,"description":"Fictional QA product","imageUrl":"https://example.com/product.png","category_id":1}
+
+HTTP 200 · `{"message": "Product created", "id": 8}`.
+
+Fixture: Use the ordinary seeded administrator and an existing category in disposable EShop.
+
+Severity Medium because this defect compromises catalog data integrity. Priority High because it violates FR-15 name presence and length; API §3.3.
+
+[Original trace](../evidence/original-sut/full/Newman_Report.html#C-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · screenshot pending.
+
+### BUG-C-02 · C-011
+
+POST http://127.0.0.1:3000/api/products  
+X-Student-Id: 23120127 · Authorization: redacted  
+JSON body: {"name":"Zero Price Fixture","price":0,"description":"Fictional QA product","imageUrl":"https://example.com/product.png","category_id":1}
+
+HTTP 200 · `{"message": "Product created", "id": 16}`.
+
+Fixture: Use the ordinary seeded administrator and an existing category in disposable EShop.
+
+Severity High because this defect compromises catalog data integrity. Priority High because it violates FR-15 required positive numeric price; API §3.3.
+
+[Original trace](../evidence/original-sut/full/Newman_Report.html#C-011) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · screenshot pending.
+
+### BUG-C-03 · C-022
+
+POST http://127.0.0.1:3000/api/products  
+X-Student-Id: 23120127 · Authorization: redacted  
+JSON body: {"name":"Absent Category Fixture","price":100000,"description":"Fictional QA product","imageUrl":"https://example.com/product.png","category_id":999999999}
+
+HTTP 200 · `{"message": "Product created", "id": 27}`.
+
+Fixture: Use the ordinary seeded administrator. Verify category 999999999 is absent from disposable EShop.
+
+Severity Medium because this defect compromises catalog data integrity. Priority High because it violates FR-15 existing category requirement; API §3.3.
+
+[Original trace](../evidence/original-sut/full/Newman_Report.html#C-022) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · screenshot pending.

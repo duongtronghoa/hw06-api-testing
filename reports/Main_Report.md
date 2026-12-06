@@ -1,7 +1,7 @@
 # HW06 · EShop API Testing
 
 **Dương Trọng Hòa · 23120127**  
-**Independent remediation · 6 December 2026 · Asia/Saigon**
+**Independent remediation and separate fixed-SUT CI · 6 December 2026 · Asia/Saigon**
 
 ## 1. Assignment and approach
 
@@ -9,7 +9,7 @@ The selected endpoints are A `PUT /api/users/me`, B `PUT /api/orders/:id/cancel`
 
 The course material supplied here contains the assignment, no separate lecture slides or AI templates. The primary contract is the EShop API specification and FR/SEC requirements. The ISTQB syllabus informs partitioning and state-transition design. [Pinned API specification](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/api_specification.md) · [Pinned EShop requirements](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/README.md) · [ISTQB CTFL v4.0.1 §4.2](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)
 
-Two Codex agents collaborated. The assistant generated the original cases and discussed four narrower follow-ups. The Student Proxy AI performed independent review, execution, extensions and packaging. All 117 original cases and six original exchanges were preserved. The student stated that AI substitution is permitted. The supplied handout still specifies student review and a self-drawn diagram; authorship of the AI-created diagram is explicit, and formal course acceptance remains unverified.
+Two Codex agents collaborated. The assistant generated the original cases and discussed four narrower follow-ups, then added and reviewed two targeted owner-history cases before the final suite freeze. The Student Proxy AI performed independent review, execution, extensions and packaging. All 117 previously generated cases and ten earlier interactions were preserved. The student stated that AI substitution is permitted. The supplied handout still specifies student review and a self-drawn diagram; authorship of the AI-created diagram is explicit, and formal course acceptance remains unverified.
 
 ## 2. API A · Profile update
 
@@ -19,7 +19,7 @@ Two Codex agents collaborated. The assistant generated the original cases and di
 
 **State, identity and schema.** A-033 verifies both phases of a repeated write. A-104/A-107 check normal owner updates with independent peer comparison. A-034 and A-106 check absent and plainly invalid authentication. A-106 returned 403 and both monitored profiles stayed unchanged. A-107 used a separately logged-in customer and changed only that customer's profile. A-035, A-036 and A-108 cover source identity binding, the protected-field control and bound SQL. A-036 remains an adverse source finding. A-037 checks all three persisted values and the independent compatibility schema.
 
-**Execution result.** A has 38 originals and nine extensions. Newman executed 43 HTTP cases. There were 14 pass, 13 fail and 16 observational outcomes with applicable invariant checks. Four static cases were reviewed. The 13 failures belong to BUG-A-01. [API A results](../evidence/local/A/Newman_Report.html) · [Issue #1](https://github.com/duongtronghoa/hw06-api-testing/issues/1)
+**Execution result.** A has 38 originals and nine extensions. Newman executed 43 HTTP cases. There were 14 pass, 13 fail and 16 observational outcomes with applicable invariant checks. Four static cases were reviewed. The 13 failures belong to BUG-A-01. [API A results](../evidence/original-sut/A/Newman_Report.html) · [Issue #1](https://github.com/duongtronghoa/hw06-api-testing/issues/1)
 
 ## 3. API B · Cancel order
 
@@ -29,7 +29,7 @@ Two Codex agents collaborated. The assistant generated the original cases and di
 
 **Security and compatibility.** B-013/B-014/B-032 check absent authentication. B-106 tests a plainly invalid credential against the existing JWT gate. B-107 signs in independently as the second customer, cancels that customer's confirmed order and verifies a different owner's pending control remains unchanged. B-034–B-036 provide source evidence of JWT, owner scoping and bound values. This demonstrates positive owner isolation in the exercised path. B-030 through B-033 now require business success or refusal and appropriate persisted state. Their exact JSON shapes remain compatibility checks.
 
-**Execution result.** B has 38 originals and eight extensions. Newman executed 40 HTTP cases: 32 pass, one fail and seven observational outcomes. Six source cases were reviewed. In B-003 an ordinary owner received HTTP 200 and the shipping order became canceled, contradicting FR-10. [API B results](../evidence/local/B/Newman_Report.html) · [Issue #2](https://github.com/duongtronghoa/hw06-api-testing/issues/2)
+**Final owner-history coverage and result.** B-039 and B-040 correlate the exact ID, status, total and order date through actual authenticated history GETs before and after cancellation, with independent SQLite readback. B has 40 AI-generated cases, including 35 HTTP cases and five source reviews. With eight extensions, Newman executed 42 HTTP cases: 34 pass, one fail and seven observational outcomes. Six source cases were reviewed across all B designs. In B-003 an ordinary owner received HTTP 200 and the shipping order became canceled, contradicting FR-10. [API B results](../evidence/original-sut/B/Newman_Report.html) · [Issue #2](https://github.com/duongtronghoa/hw06-api-testing/issues/2)
 
 ## 4. API C · Product creation
 
@@ -39,29 +39,39 @@ Two Codex agents collaborated. The assistant generated the original cases and di
 
 **Security and compatibility.** Routine create tests use the seeded administrator. C-039 and C-040 independently trace the missing JWT/admin controls as source findings. No unauthorized mutation was run against the known gaps. C-041 checks parameter binding, and C-106 scopes rendering review to the product detail view. C-037 verifies exactly one new row and all supplied values. The returned integer ID matched the readback ID during the run; that optional correlation is classified as compatibility.
 
-**Execution result.** C has 41 originals and six extensions. Newman executed 43 HTTP cases: 14 pass, 19 fail and ten observational outcomes. Four source cases were reviewed. The three confirmed business defects cover name, price and category. [API C results](../evidence/local/C/Newman_Report.html) · [Issues #3–#5](https://github.com/duongtronghoa/hw06-api-testing/issues)
+**Execution result.** C has 41 originals and six extensions. Newman executed 43 HTTP cases: 14 pass, 19 fail and ten observational outcomes. Four source cases were reviewed. The three confirmed business defects cover name, price and category. [API C results](../evidence/original-sut/C/Newman_Report.html) · [Issues #3–#5](https://github.com/duongtronghoa/hw06-api-testing/issues)
 
 ## 5. Reconciliation and deployment evidence
 
 | API | Original | Added | HTTP | Pass | Fail | Observed | Static | Business defects |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A | 38 | 9 | 43 | 14 | 13 | 16 | 4 | 1 |
-| B | 38 | 8 | 40 | 32 | 1 | 7 | 6 | 1 |
+| B | 40 | 8 | 42 | 34 | 1 | 7 | 6 | 1 |
 | C | 41 | 6 | 43 | 14 | 19 | 10 | 4 | 3 |
-| Total | 117 | 23 | 126 | 60 | 33 | 33 | 14 | 5 |
+| Total | 119 | 23 | 128 | 62 | 33 | 33 | 14 | 5 |
 
-The design review has 102 VALID, 15 INCOMPLETE with corrections, and zero INVALID. It tracks each verdict independently from the SUT outcome. Of the 47 formerly OBSERVED cases, 11 now pass explicit checks, three fail a persisted business postcondition and 33 retain observations with applicable checks. Every one of the original 30 failures is still present. The three newly detected failures are manifestations of the existing phone defect. The four matrices and the extension analysis are separate linked documents. [Case reaudit](Case_Reaudit.md) · [Domain partitions](Domain_Partition_Table.md) · [State transitions](State_Transition_Table.md) · [SEC matrix](Security_Review.md) · [Response schema](Response_Schema_Analysis.md) · [Extension causes](Extension_Causes.md)
+The design review has 104 VALID, 15 INCOMPLETE with corrections, and zero INVALID. It tracks each verdict independently from the SUT outcome. Of the 47 formerly OBSERVED cases, 11 now pass explicit checks, three fail a persisted business postcondition and 33 retain observations with applicable checks. Every one of the original 30 failures is still present. The three newly detected failures are manifestations of the existing phone defect. The four matrices and the extension analysis are separate linked documents. [Case reaudit](Case_Reaudit.md) · [Domain partitions](Domain_Partition_Table.md) · [State transitions](State_Transition_Table.md) · [SEC matrix](Security_Review.md) · [Response schema](Response_Schema_Analysis.md) · [Extension causes](Extension_Causes.md)
 
-The isolated runner launches Express/SQLite on `127.0.0.1:3000` from unmodified backend files and starts a new disposable fixture DB per run. All 130 Newman requests and four setup requests carried `X-Student-Id: 23120127`. Four cases used two phases. Newman recorded 136 built-in assertions, with 30 HTTP assertion failures. The three additional failures come from independent SQLite phone invariants. There were no infrastructure failures, blocked cases or schema compatibility failures. The native CLI log shows Newman reporter output; the HTML, JSON and event log are wrapper exports with added failure, fixture and identity evidence and without tokens. [Native Newman CLI log](../evidence/local/full/Newman_CLI.log) · [Wrapper report](../evidence/local/full/Newman_Report.html)
+The isolated runner launches Express/SQLite on `127.0.0.1:3000` from unmodified backend files and starts a new disposable fixture DB per run. All 136 Newman requests and four setup requests carried `X-Student-Id: 23120127`. Four cases used two stages. The two history cases each used three. Newman recorded 142 built-in assertions, with 30 HTTP assertion failures. The three additional failures come from independent SQLite phone invariants. There were no infrastructure failures, blocked cases or schema compatibility failures. The native CLI log shows Newman reporter output; the HTML, JSON and event log are wrapper exports with added failure, fixture and identity evidence and without tokens. [Native Newman CLI log](../evidence/original-sut/full/Newman_CLI.log) · [Wrapper report](../evidence/original-sut/full/Newman_Report.html)
 
-The historical CI demonstrations still show 3/3 pass and exactly one controlled failure out of three smoke cases. The hosted full remediation suite reproduces 60 pass, 33 fail, 33 observed and 14 static. The full-scope passing requirement is still unmet at the pinned SUT. [CI/CD and exact commits](CICD_Report.md)
+## 6. Separate Fixed SUT and full-scope CI
 
-## 6. Skill, evidence and remaining submission gates
+The Original SUT remains the basis for the evaluated results and bug reports. The student's selected Fixed SUT is reconstructed from the same upstream plus tracked patches in a separate checkout. The fixes enforce populated phone format, owner cancellation transitions and product name, price and category validation. The defensive scope also covers profile writable fields, authentication and administrator checks for create-product, two named text rendering surfaces and an adjacent admin order transition. [Root causes, commits and verification](Fixed_SUT_Fixes.md) · [Pinned-source conclusions](Static_Case_Review.md)
+
+| Fixed CI run | Executable cases | PASS / FAIL / OBSERVED | Business result |
+|---|---|---|---|
+| Passing | 128 | 92 / 0 / 36 | All applicable business checks passed |
+| Single regression | 128 | 91 / 1 / 36 | A-101 failed when a second leading ASCII zero was rejected |
+| Restored | 128 | 92 / 0 / 36 | Passing source tree recovered |
+
+All four variants share an identical suite manifest. Fixed green runs retain OBSERVED for unspecified behavior while passing every applicable business assertion. On fixed, A-009/A-012/A-013 now pass their conditional invariant and are recorded as observations. The final controlled change affects only A-101's recorded response and failure verdict. Its workflow returns failure and publishes artifacts. A separate commit restores the source. Course acceptance of this technical full-scope demonstration remains pending. [CI/CD commits, run links and logs](CICD_Report.md)
+
+## 7. Skill, evidence and remaining submission gates
 
 The prototype extracts safe Markdown contract sections, generates candidates with Codex and validates output structure and uniqueness using Python. The actual five-candidate demo was revalidated, including the 255-character case. The skill supports design review; the Newman harness supplies fixture setup and execution separately. [Agent Skill and demo](../agent-skill/README.md)
 
-The ZIP remains NOT_READY_FOR_SUBMISSION. Postman Console, Actions screenshots and the attached issue screenshots need student interaction. Course-specific slides, group selection uniqueness, Moodle deadline and acceptance of the AI diagram remain unverified. The student authorized continuing by CLI without Computer Use. [Manual evidence guide](../HUONG_DAN_BO_SUNG_MINH_CHUNG.md) · [Final status](../FINAL_STATUS.md)
+The ZIP remains NOT_READY_FOR_SUBMISSION. Postman Console, Actions screenshots and the attached issue screenshots need student interaction. Course-specific slides, group selection uniqueness, Moodle deadline acceptance of the AI diagram, and acceptance of the Fixed SUT evidence remain unverified. The student authorized continuing by CLI without Computer Use. [Manual evidence guide](../HUONG_DAN_BO_SUNG_MINH_CHUNG.md) · [Final status](../FINAL_STATUS.md)
 
-## 7. AI audit appendix
+## 8. AI audit appendix
 
 I use AI tools for domain analysis, coverage review, test generation, test implementation, execution support and documentation. The audit preserves original and remediation exchanges, their exact prompts and answers, review decisions and evidence. [AI Audit Report](../ai-audit/AI_Audit_Report.md) · [AI Critique](../ai-audit/AI_Critique.md) · [Independent remediation findings](../REMEDIATION_REPORT.md)

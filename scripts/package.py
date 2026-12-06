@@ -14,7 +14,7 @@ REQUIRED = [
     "README.md", "FINAL_STATUS.md", "HUONG_DAN_BO_SUNG_MINH_CHUNG.md",
     "reports/Main_Report.md", "reports/Main_Report.pdf", "reports/CICD_Report.md",
     "reports/Bug_Report.md", "reports/Postman_Features.md", "reports/HW06_Test_Cases.xlsx",
-    "postman/HW06.postman_collection.json", "evidence/local/full/Newman_Report.html",
+    "postman/HW06.postman_collection.json", "evidence/original-sut/full/Newman_Report.html",
     "evidence/github-issues.json", "evidence/ci/passing/run.json", "evidence/ci/failing/run.json",
     "agent-skill/Generator_Diagram.md", "agent-skill/Pseudocode.md",
     "ai-audit/AI_Audit_Report.md", "ai-audit/AI_Audit_Report.pdf",
@@ -23,8 +23,12 @@ REQUIRED = [
     "reports/Domain_Partition_Table.md", "reports/State_Transition_Table.md",
     "reports/Security_Review.md", "reports/Response_Schema_Analysis.md",
     "reports/Extension_Causes.md",
-    "evidence/local/full/Newman_CLI.log",
+    "evidence/original-sut/full/Newman_CLI.log", "evidence/original-sut/full/Test_Manifest.json",
+    "evidence/original-sut/run.json", "reports/Fixed_SUT_Fixes.md", "reports/Static_Case_Review.md",
+    "fixed-sut/series.json",
 ]
+FIXED_STAGES = {"passing": ("success", set()), "failing": ("failure", {"A-101"}),
+                "restored": ("success", set())}
 SCREENSHOTS = [
     "postman-console.png", "actions-passing.png", "actions-failing.png",
     "bug-a-01.png", "bug-b-01.png", "bug-c-01.png", "bug-c-02.png", "bug-c-03.png",
@@ -89,22 +93,58 @@ def screenshot(path):
     return False
 
 
-def ci_evidence(folder, conclusion):
-    run = read_json(f"evidence/ci/{folder}/run.json")
-    report = read_json(f"evidence/ci/{folder}/Newman_Report.json")
+def verify_fixed_ci(stage, baseline_manifest):
+    conclusion, expected_failures = FIXED_STAGES[stage]
+    root = f"evidence/fixed-sut-{stage}"
+    archive = f"{root}/fixed-{stage}/full"
+    run = read_json(f"{root}/run.json")
+    report = read_json(f"{archive}/Newman_Report.json")
+    manifest = read_json(f"{archive}/Test_Manifest.json")
     steps = [step for job in run.get("jobs", []) for step in job.get("steps", [])]
     suite_result = any(step.get("name", "").startswith("Execute ") and step.get("conclusion") == conclusion for step in steps)
     artifact_uploaded = any(step.get("name", "").startswith("Upload ") and step.get("conclusion") == "success" for step in steps)
-    usable = (
+    artifacts = all(artifact(f"{archive}/{name}") for name in
+                    ("Newman_Report.html", "Newman_Report.json", "Newman_CLI.log", "Test_Manifest.json"))
+    cases = report.get("cases", {})
+    expected = {row["id"]: row for row in baseline_manifest.get("cases", [])}
+    expected_sut = read_json("fixed-sut/series.json").get("stages", {}).get(stage)
+    counts = {status: sum(case.get("status") == status for case in cases.values())
+              for status in ("PASS", "FAIL", "OBSERVED", "STATIC", "BLOCKED")}
+    coverage = set(cases) == set(expected) and bool(cases) and all(
+        case.get("kind") == expected[key]["kind"]
+        and len(case.get("requests", [])) == expected[key]["requestCount"]
+        and case.get("status") == (
+            "STATIC" if expected[key]["kind"] == "STATIC" else
+            "FAIL" if key in expected_failures else "OBSERVED" if expected[key]["kind"] == "OBSERVE" else "PASS"
+        )
+        and (expected[key]["kind"] == "STATIC" or case.get("businessStatus") ==
+             ("FAIL" if key in expected_failures else "PASS"))
+        for key, case in cases.items()
+    )
+    headers = list(report.get("steps", [])) + [request for case in cases.values() for request in case.get("requests", [])]
+    usable = bool(
         run.get("conclusion") == conclusion
+        and run.get("headBranch") == "sut-fixed-ci"
         and re.fullmatch(r"[a-f0-9]{40}", run.get("headSha", ""))
         and str(run.get("url", "")).startswith("https://github.com/duongtronghoa/hw06-api-testing/actions/runs/")
         and suite_result
         and artifact_uploaded
-        and report
+        and artifacts
+        and manifest == baseline_manifest
+        and report.get("suiteSha256") == manifest.get("sha256")
+        and report.get("suite") == "full"
+        and report.get("sutVariant") == stage
+        and bool(expected_sut) and report.get("sutCommit") == expected_sut
+        and coverage
+        and report.get("totals") == counts
+        and report.get("compatibilityFailures") == 0
+        and report.get("newman", {}).get("requests", {}).get("total") ==
+            sum(row["requestCount"] for row in expected.values())
+        and all(row.get("studentId") == "23120127" and str(row.get("url", "")).startswith("http://127.0.0.1:3000/")
+                for row in headers)
         and report.get("infrastructure") == []
     )
-    return report if usable else {}
+    return usable, run.get("headSha"), report.get("totals", {})
 
 
 def evaluate():
@@ -112,7 +152,9 @@ def evaluate():
     missing = [path for path in REQUIRED if not artifact(path)]
     gates.append(("Submission artifacts", not missing, ", ".join(missing) or "Required files and basic format checks verified"))
 
-    local = read_json("evidence/local/full/Newman_Report.json")
+    local = read_json("evidence/original-sut/full/Newman_Report.json")
+    baseline_manifest = read_json("evidence/original-sut/full/Test_Manifest.json")
+    prior = read_json("evidence/local/full/Newman_Report.json")
     cases = local.get("cases", {})
     planned = {
         case["id"]: case.get("kind")
@@ -121,7 +163,13 @@ def evaluate():
         if isinstance(case, dict) and isinstance(case.get("id"), str)
     }
     executed = {key for key, case in cases.items() if case.get("kind") != "STATIC"}
-    local_ok = bool(executed) and local.get("suite") == "full" and local.get("infrastructure") == [] and (
+    local_ok = (bool(executed) and local.get("suite") == baseline_manifest.get("scope") == "full"
+                and bool(baseline_manifest.get("sha256")) and local.get("suiteSha256") == baseline_manifest["sha256"]
+                and local.get("sutVariant") == "original" and local.get("sutCommit") ==
+                    read_json("fixed-sut/series.json").get("upstreamCommit")
+                and local.get("infrastructure") == []
+                and all(cases.get(key, {}).get("status") == "FAIL" for key, case in prior.get("cases", {}).items()
+                        if case.get("status") == "FAIL")) and (
         {key: case.get("kind") for key, case in cases.items()} == planned
     ) and all(
         cases[key].get("requests") and cases[key].get("status") in {"PASS", "FAIL", "OBSERVED"}
@@ -134,19 +182,11 @@ def evaluate():
     )
     gates.append(("Full local Newman execution and student header", headers_ok, f"{len(executed)} planned HTTP cases, {len(reqs)} recorded requests"))
 
-    full = ci_evidence("full-remediation", "success")
-    full_cases = full.get("cases", {})
-    full_http = {key for key, case in full_cases.items() if case.get("kind") != "STATIC"}
-    full_ok = local_ok and executed == full_http and full.get("suite") == "full" and full.get("sutCommit") == local.get("sutCommit") and all(
-        full_cases[key].get("status") == "PASS" and full_cases[key].get("requests") for key in full_http
-    )
-    gates.append(("Full-scope all-passing GitHub Actions run", full_ok,
-                  "Full-scope success verified" if full_ok else "Full-scope passing proof is absent; scoped smoke runs cannot satisfy this gate"))
-    single = ci_evidence("failing", "failure")
-    single_cases = single.get("cases", {})
-    one_fail = (sum(row.get("status") == "FAIL" for row in single_cases.values()) == 1
-                and all(row.get("status") in {"FAIL", "PASS"} and row.get("requests") for row in single_cases.values()))
-    gates.append(("GitHub Actions run with exactly one failed case", one_fail, "Historical controlled CI evidence and case counts"))
+    variants = {stage: verify_fixed_ci(stage, baseline_manifest) for stage in FIXED_STAGES}
+    distinct = all(info[1] for info in variants.values()) and len({info[1] for info in variants.values()}) == 3
+    for stage, (verified, commit, totals) in variants.items():
+        gates.append((f"Full fixed-SUT CI {stage}", bool(local_ok and verified and distinct),
+                      f"Hosted {commit or 'pending'}; {totals}. OBSERVED remains separately classified"))
 
     repository = read_json("evidence/github-repo.json")
     issues = read_json("evidence/github-issues.json")
@@ -171,6 +211,11 @@ def evaluate():
     course = review.get("course", {})
     if not isinstance(course, dict):
         course = {}
+    approval = "ai-audit/local/Instructor_Fixed_SUT_CI_Permission.pdf"
+    approved = (review_identity and course.get("fixedSutCiApproved") is True and artifact(approval)
+                and course.get("fixedSutCiApprovalSha256") == sha256(ROOT / approval))
+    gates.append(("Course acceptance of separate fixed-SUT CI", approved,
+                  "Student-selected approach; requires course confirmation and the preserved approval source"))
     lecture_note = course.get("lectureReview")
     lecture_ok = (review_identity and lecture_note is not None and isinstance(lecture_note, str)
                   and len(lecture_note.strip()) >= 40)
@@ -198,8 +243,13 @@ def main():
     gates = evaluate()
     ready = all(passed for _, passed, _ in gates)
     status = "READY_FOR_SUBMISSION" if ready else "NOT_READY_FOR_SUBMISSION"
+    refs = ["HEAD"]
+    for ref in ("refs/remotes/origin/sut-fixed-ci", "refs/heads/sut-fixed-ci"):
+        if subprocess.run(["git", "show-ref", "--verify", "--quiet", ref], cwd=ROOT).returncode == 0:
+            refs.append(ref)
+            break
     log = subprocess.check_output(
-        ["git", "log", "--date=iso-strict", "--pretty=format:%H%x09%ad%x09%an%x09%s"],
+        ["git", "log", "--topo-order", "--date=iso-strict", "--pretty=format:%H%x09%ad%x09%an%x09%s", *refs],
         cwd=ROOT,
     )
     (ROOT / "git_commit_log.txt").write_bytes(log + b"\n")

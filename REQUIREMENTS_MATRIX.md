@@ -4,21 +4,21 @@
 |---|---|---|---|---|
 | R01 | pp. 3–4 | One API per pool; group selection unique | A/B/C routes and FRs verified. Group roster unavailable. | PENDING_STUDENT_ACTION |
 | R02 | p. 4 | Relevant lectures | Course slides absent. Actual standard and SUT sources documented. | BLOCKED |
-| R03 | p. 4 | Guided 35+ per API and techniques | 38/38/41 original; domain/state covered, defensive SEC and compatibility-only schema | COMPLETED_WITH_LIMITATIONS |
-| R04 | p. 4 | Independent review/corrections | 117 checked, 102 VALID, 15 INCOMPLETE corrected, 0 INVALID. Review by Student Proxy AI, attribution recorded. | COMPLETED_WITH_LIMITATIONS |
+| R03 | p. 4 | Guided 35+ executable designs per API and techniques | 38/40/41 AI-generated designs; 36/35/38 HTTP. Domain and state covered, security scope defensive and response shapes compatibility-only. | COMPLETED_WITH_LIMITATIONS |
+| R04 | p. 4 | Independent review/corrections | 119 checked, 104 VALID, 15 INCOMPLETE corrected, 0 INVALID. Student Proxy AI attribution retained. | COMPLETED_WITH_LIMITATIONS |
 | R05 | p. 4 | At least five independent extension cases/API | 9/8/6 with prompt/coverage gap analysis; AI authorship declared | COMPLETED_WITH_LIMITATIONS |
-| R06 | pp. 4, 6–7 | HTTP tests, student header and Newman | 126 HTTP cases, 130 Newman + 4 setup requests, built-in CLI and wrapper exports | COMPLETED |
+| R06 | pp. 4, 6–7 | HTTP tests, student header and Newman | 128 HTTP cases, 136 Newman + 4 setup requests per full run; native CLI and wrapper exports. | COMPLETED |
 | R07 | pp. 5, 7 | List actual features | Postman_Features.md and SDK import check | COMPLETED |
 | R08 | pp. 5, 7 | Bugs, live issue reports and screenshots | Five business defects, five links/comments verified. Screenshots pending. | COMPLETED_WITH_LIMITATIONS |
-| R09 | pp. 5, 7 | Full passing and one-failure CI evidence | The full suite reproduces 33 fail. Historical one-failure demo is scoped smoke. | BLOCKED |
+| R09 | pp. 5, 7 | Full passing and one-failure CI evidence | Same 128-case manifest, two Fixed green runs with 0 fail; final regression A-101 alone. Original retains 33 failures. | TECHNICALLY_VERIFIED_COURSE_ACCEPTANCE_PENDING |
 | R10 | p. 6 | Student ID Postman screenshot | Exact instructions, filename and local command provided. | PENDING_STUDENT_ACTION |
 | R11 | pp. 5, 7 | Hosted screenshots | Exact runs, labels and filenames provided. | PENDING_STUDENT_ACTION |
 | R12 | pp. 5, 7 | Screenshots attached to issues | Full trace links exist. Student attaches screenshots and captures issue pages. | PENDING_STUDENT_ACTION |
 | R13 | pp. 5–7 | Self-drawn diagram and pseudocode | Skill/demo/pseudocode verified, AI diagram attribution explicit. Formal course exception absent. | PENDING_STUDENT_ACTION |
-| R14 | pp. 6–7 | Complete audit and 200–300-word critique | Six preserved + four new interactions, 244 words, Markdown/PDF. No outside-session transcript provided. | COMPLETED_WITH_LIMITATIONS |
+| R14 | pp. 6–7 | Audit and 200–300-word critique | Ten prior interactions preserved plus INT-0011/0012; critique and audit Markdown/PDF. No off-session transcript supplied. | COMPLETED_WITH_LIMITATIONS |
 | R15 | pp. 6–7 | Real Git history and text log | Original hashes preserved; remediation commits and actual generated log. | COMPLETED |
 | R16 | pp. 7–8 | Main report, public repo, Excel and grade | Verified live repo, refreshed PDFs/workbook, 78 provisional. | COMPLETED |
-| R17 | pp. 7–8 | Submission-ready package | Dynamic packaging gates produce NOT_READY_FOR_SUBMISSION. | BLOCKED |
+| R17 | pp. 7–8 | Submission-ready package | Technical CI gates pass; official acceptance, GUI capture and student review remain pending. | BLOCKED |
 
 | Optional or external | Status | File |
 |---|---|---|

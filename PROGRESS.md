@@ -16,3 +16,9 @@ All dates below are 6 December 2026, Asia/Saigon.
 - Continued the same sub-agent through INT-0007–0010. Preserved six historical interactions and reviewed the two original A/B timestamps referenced by INT-0005.
 - Added four safe HTTP checks and four scoped source reviews. Re-executed A, B, C, full, and smoke with native Newman output. Preserved all 30 failures plus three business-invariant failures previously hidden by OBSERVE.
 - Verified the remediated hosted full/smoke outcomes and added fresh evidence comments to all five business issues. Synchronized the workbook, collection, tables, package verification and reports.
+
+## Separate fixed-SUT CI
+
+- Added B-039 and B-040 before the common suite freeze. Original A/B/C/full reran; all 33 failures remain archived.
+- Reconstructed separate fixed revisions and ran hosted full passing, one-error regression and restored. A trial A-008 side effect was recorded, then the final change was narrowed to A-101 only.
+- Verified public repository and five issue URLs anonymously through REST. Updated source review, workbook, PDFs, CLI captures and package gates; course acceptance and GUI proof remain open.

@@ -6,3 +6,5 @@
 - The Node runner uses Newman programmatically for the generated collection and the built-in Newman CLI reporter for stdout. It independently prepares and reads the fixture DB, counts case results, redacts secrets, and exports HTML, JSON and a compact event log.
 - Requests are generated from case JSON ahead of the run. The Postman Desktop Collection Runner with CSV/JSON iterations, cloud monitors and mock servers were not exercised. The `fixtureOrderId` fallback exists only for a targeted manual example; it cannot reproduce the seeded full run by itself.
 - Hosted Actions artifacts and the local wrapper evidence use the same case IDs. The student guide uses one safe A request to capture the original Postman Console requirement.
+
+In the final shared suite, the SDK parses 136 request items. B-039/B-040 each include two ordinary owner history GETs around cancellation. Original and Fixed reports share the exact suite manifest. The separate source checkout is a runner input.

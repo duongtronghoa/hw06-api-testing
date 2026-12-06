@@ -5,12 +5,20 @@ import { SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 
 const { requestBody } = await import(pathToFileURL(resolve('scripts/build-collection.mjs')).href);
 const read = async file => JSON.parse((await fs.readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
-const report = await read('evidence/local/full/Newman_Report.json');
+const report = await read('evidence/original-sut/full/Newman_Report.json');
+const sourceCases = await read('design/remediation/static-review.json');
+const sourceById = new Map(sourceCases.map(test => [test.id, test]));
+const stages = ['passing', 'failing', 'restored'];
+const ci = await Promise.all(stages.map(async stage => ({
+  stage,
+  run: await read('evidence/fixed-sut-' + stage + '/run.json'),
+  report: await read('evidence/fixed-sut-' + stage + '/fixed-' + stage + '/full/Newman_Report.json'),
+})));
 const bugs = await read('design/bugs.json');
 const issueLinks = await read('evidence/github-issues.json');
 const apis = ['A', 'B', 'C'];
 const wb = Workbook.create();
-const names = ['Test Summary', 'Coverage', 'Bugs',
+const names = ['Test Summary', 'Fixed CI', 'Static Review', 'Coverage', 'Bugs',
   ...apis.flatMap(api => [api + ' Final', api + ' Original', api + ' Audit'])];
 const sheets = Object.fromEntries(names.map(name => [name, wb.worksheets.add(name)]));
 const widths = (...columns) => columns;
@@ -55,11 +63,12 @@ for (const api of apis) {
     ['Case', 'Technique', 'Scenario', 'Source', 'Audit', 'Outcome', 'Method', 'Endpoint / fixture URL',
       'Headers', 'Fixture / before', 'Exact JSON body', 'Steps', 'Expected HTTP', 'Expected behavior', 'Actual HTTP',
       'Actual evidence', 'Response time ms', 'Business bugs', 'Evidence', 'Requirement',
-      'Persisted checks', 'Compatibility check', 'Fixture / after'],
+      'Persisted checks', 'Compatibility check', 'Fixture / after', 'Fixed passing', 'Regression demo', 'Restored'],
     list.map(test => {
       const reqs = test.requests;
       const url = reqs.map(req => req.url).join('\n');
       const parent = test.kind === 'STATIC';
+      const source = sourceById.get(test.id);
       return [test.id, test.technique, test.title, test.source, test.audit, test.status,
         reqs[0]?.method || '—', url || 'Source inspection', parent ? '—' : 'X-Student-Id: 23120127\n' +
           (test.operation === 'anonymous' ? 'No Authorization' : test.credential === 'invalid' ? 'Synthetic invalid fixture' :
@@ -70,16 +79,18 @@ for (const api of apis) {
           'Restore isolated fixture, send ' + reqs.length + ' request(s), capture persisted state.',
         { OK:'2xx', REJECT:'4xx', AUTH:'401 or 403', OBSERVE:'Observation', STATIC:'Source inspection' }[test.kind],
         test.expectation, reqs.map(req=>req.code).join(' → '),
-        test.faults.join('\n') || reqs.map(req => (req.responseMessage || req.responseError || '') +
+        (source ? source.originalVerdict + ': ' + source.originalFinding : '') ||
+          test.faults.join('\n') || reqs.map(req => (req.responseMessage || req.responseError || '') +
           ' | ' + (req.contentType || '') + '\nObserved fields: ' + JSON.stringify(req.responseFields || {})).join('\n'),
         reqs.length ? reqs.reduce((total,req)=>total+req.durationMs,0) : null,
         bugs.filter(b => b.cases.includes(test.id)).map(b => b.id).join(', '),
-        parent ? 'reports/Security_Review.md' : 'evidence/local/full/Newman_Report.html#' + test.id,
+        parent ? 'reports/Static_Case_Review.md' : 'evidence/original-sut/full/Newman_Report.html#' + test.id,
         test.basis, [...new Set(reqs.flatMap(req => req.businessChecks ?? []))].join('; '),
         test.compatibilityFaults?.join('; ') || (reqs.some(req => req.responseMatchesCreatedId === true) ?
           'Returned product ID matches persisted row' : reqs.length ? 'See captured response shape' : '—'),
-        reqs.map(req => 'Phase ' + req.phase + ': ' + JSON.stringify(req.after)).join('\n')];
-    }), widths(13,19,41,22,16,15,10,43,27,43,44,43,17,53,13,54,16,23,48,43,45,42,50), 64);
+        reqs.map(req => 'Phase ' + req.phase + ': ' + JSON.stringify(req.after)).join('\n'),
+        ...ci.map(variant => variant.report.cases[test.id].status)];
+    }), widths(13,19,41,22,16,15,10,43,27,43,44,43,17,53,13,54,16,23,48,43,45,42,50,16,16,16), 64);
   for (const [index, test] of list.entries()) final.getRange('F' + (index + 2)).format.fill = statuses[test.status];
   write(api + ' Original', ['Case','Interaction','Technique','Scenario','Operation','Original input','Original expectation','Basis'],
     original.map(row => {
@@ -116,12 +127,30 @@ summary.getRange('C5:P5').formulas = [Array.from({length:14},(_,i) => '=SUM(' + 
 summary.getRange('A5:P5').format.fill = '#D3E6F2';
 summary.getRange('A5:P5').format.font = { bold:true, color:'#183755' };
 summary.getRange('A7:B10').values = [
-  ['Run host','http://127.0.0.1:3000'],
+  ['Run host','Original SUT · http://127.0.0.1:3000'],
   ['Observed','Input policy is open; applicable persisted invariants were checked.'],
   ['Static','Defensive source-review cases.'],
   ['Authors','Codex Student Proxy AI and AI Testing Assistant.'],
 ];
 summary.getRange('B7:B10').format.wrapText = false;
+
+write('Fixed CI', ['SUT variant', 'SUT commit', 'Workflow commit', 'Hosted run', 'HTTP cases',
+  'PASS', 'FAIL', 'OBSERVED', 'STATIC', 'Native assertions', 'Suite SHA-256'],
+[
+  ['Original', report.sutCommit, 'd34e48a5ae3b81d7c324cc619078fac243883434',
+    'https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609311711',
+    Object.values(report.cases).filter(test => test.requests.length).length, report.totals.PASS, report.totals.FAIL,
+    report.totals.OBSERVED, report.totals.STATIC, report.newman.assertions.total, report.suiteSha256],
+  ...ci.map(({stage, run, report: fixed}) => [stage, fixed.sutCommit, run.headSha, run.url,
+    Object.values(fixed.cases).filter(test => test.requests.length).length, fixed.totals.PASS, fixed.totals.FAIL,
+    fixed.totals.OBSERVED, fixed.totals.STATIC, fixed.newman.assertions.total, fixed.suiteSha256]),
+], widths(15,45,45,56,13,11,11,14,11,19,45), 48);
+
+write('Static Review', ['Case', 'Requirement', 'Original location', 'Original verdict', 'Original observation',
+  'Fixed location', 'Fixed verdict', 'Fixed observation', 'Related case / finding'],
+sourceCases.map(row => [row.id, row.requirement, row.originalLocation, row.originalVerdict, row.originalFinding,
+  row.fixedLocation, row.fixedVerdict, row.fixedFinding, row.evidence]),
+widths(14,23,36,19,55,36,19,55,37), 48);
 
 write('Coverage', ['Pool','Technique','Designs','Cases','Evidence basis'],
   apis.flatMap(api => {

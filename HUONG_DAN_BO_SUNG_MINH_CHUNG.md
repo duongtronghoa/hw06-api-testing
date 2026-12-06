@@ -18,15 +18,15 @@ Newman và GitHub Actions đã có log thật. Đề vẫn yêu cầu ảnh từ
 6. Dùng Snipping Tool chụp vùng có cả dòng console và request `PUT http://127.0.0.1:3000/api/users/me`. Lưu thành `evidence/screenshots/postman-console.png`. Chọn khung để URL và MSSV đọc được và tránh lộ dữ liệu workspace khác.
 7. Bấm Ctrl+C trong PowerShell để dừng backend thử nghiệm.
 
-## 2. Hai GitHub Actions runs
+## 2. Hai full-suite GitHub Actions runs trên Fixed SUT
 
-1. Mở [run pass](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603594223). Chụp tên workflow **EShop Newman smoke**, trạng thái **Success** và commit `b319cd8`. Nếu cần số ca, mở job **test**, bước **Execute Newman and verify persisted state**. Log có 3 pass, 0 fail.
-2. Mở [run fail](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603623220). Chụp tên workflow, trạng thái **Failure**, commit `7971090` và bước Newman nếu vừa khung. Log có 2 pass, 1 fail ở A-002.
-3. Lưu lần lượt thành `evidence/screenshots/actions-passing.png` và `evidence/screenshots/actions-failing.png`. Hai run là smoke. [Run full sau remediation](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47606810007) ghi 33 ca fail. Nếu chụp thêm run này để giải thích blocker, đặt tên `actions-full-remediation.png` để tránh nhầm phạm vi.
+1. Mở [Fixed full passing](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609314502). Chụp workflow **EShop fixed SUT full contract suite**, branch **sut-fixed-ci**, trạng thái **Success** và commit `63fbe13`. Mở job **fixed-contract**, bước **Execute full fixed-SUT contract suite**, để thấy **92 pass, 0 fail, 36 observed**. Lưu `evidence/screenshots/actions-passing.png`.
+2. Mở [Fixed full regression](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609624336). Chụp tên workflow, trạng thái **Failure**, commit `1e5858b` và bước test có **91 pass, 1 fail, 36 observed**, với **A-101** là ca fail duy nhất. Lưu `evidence/screenshots/actions-failing.png`.
+3. Nếu cần thêm ảnh khôi phục, chụp [Fixed full restored](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609759902) ở commit `15ca388`, lưu `actions-fixed-restored.png`. Nếu cần ảnh tái hiện lỗi, chụp [Original full](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609311711) và đặt tên `actions-original-full.png`. Original có 33 fail thật, không dùng ảnh đó làm minh chứng một regression cố ý.
 
 ## 3. Ảnh cho năm GitHub Issues
 
-1. Mở [Newman report HTML](evidence/local/full/Newman_Report.html) cục bộ. Dùng Ctrl+F tìm ID. Chụp expected, HTTP actual và phần Before/After liên quan. Nếu dữ liệu dài, ưu tiên để thấy ID, status và dòng xác nhận row đã được tạo.
+1. Mở [Newman report HTML của Original SUT](evidence/original-sut/full/Newman_Report.html) cục bộ. Dùng Ctrl+F tìm ID. Chụp expected, HTTP actual và phần Before/After liên quan. Nếu dữ liệu dài, ưu tiên để thấy ID, status và dòng xác nhận row đã được tạo.
 2. Mở issue tương ứng. Dán/kéo ảnh vào mô tả issue hoặc viết comment mới và bấm **Save** hoặc **Comment**.
 3. Sau khi ảnh hiển thị, chụp vùng có số hoặc tiêu đề issue cùng tệp đính kèm. Lưu cả hai ảnh trong `evidence/screenshots/`.
 
@@ -43,13 +43,14 @@ Newman và GitHub Actions đã có log thật. Đề vẫn yêu cầu ảnh từ
 1. Mở đúng học phần và mục HW06 trên Moodle. Đối chiếu hạn nộp, định dạng ZIP, slide API Testing và AI Templates. Ghi rõ tên tài liệu và nội dung thực sự đã đọc.
 2. So với danh sách của nhóm để xác nhận tổ hợp API không trùng. Lưu ghi chú có nguồn đối chiếu.
 3. Đề gốc yêu cầu Human Review, Extend và sơ đồ tự vẽ. Nếu có thông báo chính thức cho phép AI thay thế các phần này, lưu bản được phép đính kèm thành `ai-audit/local/Instructor_AI_Permission.pdf`. Nếu đề vẫn áp dụng yêu cầu tự vẽ, tự thiết kế và thay sơ đồ bằng bản do bạn thực hiện.
-4. Kiểm tra mục CI với lớp. Full suite hiện vẫn đỏ trên SUT gốc. Hỏi giảng viên về SUT đã sửa được phép dùng hoặc cách nộp chứng cứ thay thế. Giữ nguyên business oracle khi thực thi lại.
+4. Hỏi giảng viên có chấp nhận cách giữ Original để báo lỗi và dùng Fixed SUT riêng cho hai minh chứng CI full-scope hay không. Gửi hai liên kết full passing/failing và giải thích 36 ca OBSERVED vẫn được chạy và đều đạt bất biến nghiệp vụ. Nếu có chấp nhận chính thức, lưu nguồn được phép chia sẻ thành `ai-audit/local/Instructor_Fixed_SUT_CI_Permission.pdf`.
 
 ## 5. Làm mới tài liệu và ZIP
 
 - Kiểm tra 13 ảnh chụp thật theo danh sách, bảo đảm chữ đọc được và không có token.
 - Cập nhật các mục ảnh còn chờ trong `FINAL_STATUS.md`, `REQUIREMENTS_MATRIX.md`, `CHECKLIST.md` và các báo cáo trong `reports/`. Giữ ghi chú về kết quả suite đầy đủ.
 - Khi đã tự mở từng ảnh để kiểm tra đúng nội dung, lấy SHA-256 bằng `Get-FileHash -Algorithm SHA256 .\evidence\screenshots\*.png` và tạo `ai-audit/local/readiness-review.json`. Ghi `reviewedBy` là `Dương Trọng Hòa (23120127)`, `screenshots` là object ánh xạ từng tên file sang SHA-256 chữ thường. Trong object `course`, ghi `lectureReview` với tên tài liệu và ghi chú thật, `groupSelectionUnique` sau khi xác nhận, `diagramHash` là SHA-256 chữ thường của `agent-skill/Generator_Diagram.md`, và `diagramAuthor` là `student` hoặc `course-exception` theo thực tế. Chỉ đặt `finalReview: true` sau khi bạn đọc bản cuối. Gate CI đọc bằng chứng hosted riêng và vẫn chặn nếu thiếu full passing.
+- Khi có chấp nhận chính thức cho Fixed SUT, ghi `course.fixedSutCiApproved: true` và `course.fixedSutCiApprovalSha256` bằng SHA-256 chữ thường của đúng file PDF nêu trên. Quyết định của sinh viên chọn phương án này chưa phải xác nhận của giảng viên.
 - Chạy các lệnh sau trong bản checkout Git. Nếu đang ở thư mục giải nén không có `.git`, clone [repo công khai](https://github.com/duongtronghoa/hw06-api-testing), rồi chép ảnh, các bản Markdown đã cập nhật và `ai-audit/local/` từ thư mục bài làm sang bản clone. Gói cập nhật sẽ nằm trong `output/`.
 
    ```powershell

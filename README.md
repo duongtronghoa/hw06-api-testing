@@ -1,8 +1,7 @@
 # HW06 AI API Testing · EShop
 
 Dương Trọng Hòa · 23120127
-Student Proxy AI and AI Testing Assistant: OpenAI Codex.
-[Public GitHub repository](https://github.com/duongtronghoa/hw06-api-testing)
+[Public repository](https://github.com/duongtronghoa/hw06-api-testing) · [Main report](reports/Main_Report.md) · [CI/CD](reports/CICD_Report.md)
 
 | Pool | Requirement | Endpoint |
 |---|---|---|
@@ -10,9 +9,9 @@ Student Proxy AI and AI Testing Assistant: OpenAI Codex.
 | B | FR-10 Cancel Order | `PUT /api/orders/:id/cancel` |
 | C | FR-15 Create Product | `POST /api/products` |
 
-## Execution
+## Run locally
 
-Run from the repo root with Git and Node.js 24 or newer. If `.sut` exists, skip the clone and verify the pinned commit.
+Use Git and Node.js 24 or newer. Reuse a pinned clean `.sut` if it exists. The final suite creates isolated databases and owns loopback port 3000 during execution.
 
 ```powershell
 git clone https://github.com/ttbhanh/eshop-sut.git .sut
@@ -22,34 +21,41 @@ npm ci
 node scripts/compile-cases.mjs
 npm run build
 npm test
-npm run demo
 ```
 
-`npm test` uses the disposable local fixture and returns exit code 1 for confirmed failures. `npm run demo` verifies the three smoke cases. Both own loopback port 3000 while running. The exported collection is importable in Postman. Full execution depends on the Newman wrapper for identity setup, B fixture IDs, seed snapshots and persistence assertions. See [the capture guide](HUONG_DAN_BO_SUNG_MINH_CHUNG.md) for an independent GUI sample.
+The original suite returns exit code 1 for verified failures. The importable Postman collection depends on the runner for the full seeded suite. For the fixed demonstration, run:
 
-## Results
+```powershell
+node scripts/materialize-fixed-sut.mjs passing
+npm ci --prefix .sut-fixed/backend
+node scripts/run-newman.mjs full --fixed passing
+```
 
-| Pool | Original | Added | HTTP | Pass | Fail | Observed | Static | Bugs |
+Repeat the materialize and run commands with `failing` or `restored`. A separate staged checkout verifies the exact fixed source SHA and leaves `.sut` intact. Native output can be captured from stdout; enriched reports and the manifest appear in `output/execution`.
+
+## Original SUT results
+
+| Pool | AI-generated | Extensions | HTTP | Pass | Fail | Observed | Static | Bugs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A | 38 | 9 | 43 | 14 | 13 | 16 | 4 | 1 |
-| B | 38 | 8 | 40 | 32 | 1 | 7 | 6 | 1 |
+| B | 40 | 8 | 42 | 34 | 1 | 7 | 6 | 1 |
 | C | 41 | 6 | 43 | 14 | 19 | 10 | 4 | 3 |
-| Total | 117 | 23 | 126 | 60 | 33 | 33 | 14 | 5 |
+| Total | 119 | 23 | 128 | 62 | 33 | 33 | 14 | 5 |
 
-All 30 original failures recurred. A-009/A-012/A-013 now fail a previously missing persisted-phone invariant. OBSERVED denotes unspecified input policy with applicable assertions executed. Four repeated stages yield 130 Newman requests and four setup requests. Static rows are source reviews. [Native log](evidence/local/full/Newman_CLI.log) · [Enriched report](evidence/local/full/Newman_Report.html)
+All 33 established failures are preserved. B-039/B-040 add real history reads on the customer's own fixture and bring the B pool to 35 AI-generated HTTP cases. The final run records 136 Newman requests and four setup requests with the student header. [Original results](evidence/original-sut/full/Newman_Report.html) · [Bug reports](reports/Bug_Report.md) · [Case workbook](reports/HW06_Test_Cases.xlsx)
 
-- [Main report](reports/Main_Report.md), [Excel](reports/HW06_Test_Cases.xlsx), [postman collection](postman/HW06.postman_collection.json) and [case reaudit](reports/Case_Reaudit.md).
-- [AI audit](ai-audit/AI_Audit_Report.md), [critique](ai-audit/AI_Critique.md) and [Agent Skill](agent-skill/README.md).
-- [Passing demo](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603594223), [one-failure demo](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603623220), [remediated full run](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47606810007) and [business issues](https://github.com/duongtronghoa/hw06-api-testing/issues).
+## Fixed SUT CI
+
+The separate learner-owned branch supplies a fixed SUT for regression evidence. Exact scope and manifest match all four stages. [Full pass, 92 PASS / 0 FAIL / 36 OBSERVED](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609314502) · [Exactly one full-suite failure, A-101](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609624336) · [Restored full pass](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609759902). Observations retain their classification. [Source fixes and verification](reports/Fixed_SUT_Fixes.md)
 
 ## Provisional self-assessment
 
-| Criterion | Maximum | Proposed | Evidence and remaining deductions |
+| Criterion | Maximum | Proposed | Basis and pending items |
 |---|---:|---:|---|
-| API A | 30 | 23 | Full design and execution pipeline, one corroborated issue. The protected-write gap has source evidence and the required GUI images are pending. |
-| API B | 30 | 24 | Explicit state guard and seeded full-projection checks, dynamic identity controls, one corroborated issue. Hosted all-pass and GUI evidence remain open. |
-| API C | 30 | 23 | Domain boundaries, independent inserts, three corroborated issues. Authentication and administrator guard findings are source-only, and issue images remain open. |
-| Agent Skill | 10 | 8 | The executable design prototype and five-case demo are verified. The supplied handout's authorship condition for the diagram is unresolved. |
-| **Total** | **100** | **78** | Provisional score used in the archive filename. |
+| API A | 30 | 23 | Complete design and execution pipeline, one corroborated issue and a separate protected-field source finding. GUI capture pending. |
+| API B | 30 | 24 | 35 AI-generated HTTP cases, explicit state guards and history reads, independent projections and one corroborated issue. GUI and course acceptance pending. |
+| API C | 30 | 23 | Domain checks and three corroborated business issues. Authentication and role findings retain source evidence scope. GUI capture pending. |
+| Agent Skill | 10 | 8 | Design prototype and five-case demo verified. Diagram authorship acceptance pending. |
+| **Total** | **100** | **78** | Estimate used in the ZIP filename; remaining academic gates stay open. |
 
-This is an estimate using the 30/30/30/10 rubric. Missing required evidence can affect eligibility to grade. The package is **NOT_READY_FOR_SUBMISSION**. [Final status](FINAL_STATUS.md) · [Remediation report](REMEDIATION_REPORT.md)
+**NOT_READY_FOR_SUBMISSION.** Instructor acceptance of this fixed-SUT approach is pending. [Status](FINAL_STATUS.md) · [Manual screenshots](HUONG_DAN_BO_SUNG_MINH_CHUNG.md) · [AI audit](ai-audit/AI_Audit_Report.md) · [Remediation trail](REMEDIATION_REPORT.md)

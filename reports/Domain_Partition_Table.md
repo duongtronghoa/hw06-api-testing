@@ -1,6 +1,6 @@
 # Domain partition table
 
-Source: pinned EShop FR-04, FR-10, FR-15 and API §§2.2, 4.6 and 3.3. Outcomes use the remediated [Newman run](../evidence/local/full/Newman_Report.json).
+Source: pinned EShop FR-04, FR-10, FR-15 and API §§2.2, 4.6 and 3.3. Outcomes use the final Original [Newman run](../evidence/original-sut/full/Newman_Report.json).
 
 **Explicit.** FR-04 requires the initial zero and 10–11 digits for a populated phone. FR-10 specifies eligible transitions. FR-15 sets the name limit, required fields, positive numeric price on input and membership in the category list.
 

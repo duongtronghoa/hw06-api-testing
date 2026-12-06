@@ -102,3 +102,11 @@ OpenAPI và video là tùy chọn, chưa thực hiện. Ôn vấn đáp đã c�
 - [Full CI sau remediation, 33 fail thật](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47606810007) · [Smoke sau remediation, 3/3 pass](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47606809971)
 - [Historical scoped pass](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603594223) · [Historical exactly-one fail](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603623220)
 - [GitHub issues và bình luận cập nhật](evidence/github-issue-updates.json) · [Hướng dẫn minh chứng GUI](HUONG_DAN_BO_SUNG_MINH_CHUNG.md) · [Bản trạng thái tiếng Việt](FINAL_STATUS.md).
+
+## Bổ sung theo checklist 078 và quyết định Fixed SUT
+
+- **Giữ lịch sử.** Evidence cũ, Issues và raw AI Audit được giữ nguyên. Commit `d34e48a` lưu lượt Original mới riêng. Repository và Issues #1–#5 trả HTTP 200 qua API công khai không credential. [Kiểm tra công khai](evidence/original-sut/public-availability.json)
+- **Hoàn thiện bộ test gốc.** INT-0011 đề xuất B-039/B-040. Commit `f01d9da` đóng băng 142 thiết kế, 128 ca HTTP và đủ 35 ca B HTTP do AI sinh. Tách 14 review source, ghi nguồn, dòng, kết luận và test liên quan trong [Static Review](reports/Static_Case_Review.md) và Excel. C OBSERVED kiểm tra giới hạn tên đã lưu. Quy tắc clear/omit, whitespace và precision vẫn được ghi rõ là chưa định nghĩa.
+- **Chẩn đoán và bản vá.** Commit `a85f9f1` tạo patch series dựng Fixed SUT từ một checkout riêng. Sửa năm lỗi HTTP và sáu nhóm phát hiện phòng thủ đã rà. [Nguyên nhân và từng commit SUT](reports/Fixed_SUT_Fixes.md)
+- **Chứng cứ full thật.** Passing `63fbe13` có 0 fail. Trial `99b8e23` có một verdict FAIL và còn làm đổi HTTP của A-008. INT-0012 phát hiện điểm này, nên giữ trial và thu hẹp tại `1e5858b` để chỉ A-101 đổi response và fail. `15ca388` khôi phục tree passing. [Run links và manifest](reports/CICD_Report.md)
+- **Đóng gói.** Main Report, Excel và summary giữ kết quả Original 62 PASS / 33 FAIL / 33 OBSERVED. Ba lượt Fixed có khu vực evidence riêng. Gate kỹ thuật full CI đã qua, nhưng chấp nhận của môn, ảnh GUI và xác nhận sinh viên còn thiếu. [Trạng thái mới](FINAL_STATUS.md)
