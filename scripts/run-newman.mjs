@@ -2,8 +2,8 @@ import { copyFile, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promis
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { execFileSync, spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { once } from 'node:events';
 import { isDeepStrictEqual } from 'node:util';
@@ -11,21 +11,40 @@ import newman from 'newman';
 import { baseline, makeCollection, readCases, requestBody } from './build-collection.mjs';
 
 const apis = ['A', 'B', 'C'];
-const sutCommit = '85af3ba875c88283615e22cb108f13e2fccaf0e9';
+const upstreamCommit = '85af3ba875c88283615e22cb108f13e2fccaf0e9';
 const baseUrl = 'http://127.0.0.1:3000';
 const studentIdHeader = { 'X-Student-Id': '23120127' };
 const otherProfilesSql = 'SELECT id,name,phone,shipping_address,email,role FROM users WHERE id!=? ORDER BY id';
 const suite = process.argv[2] || 'full';
 if (![...apis, 'full', 'demo'].includes(suite)) throw new Error('Unknown suite ' + suite);
-const output = join('output', 'execution', suite);
+const fixed = process.argv[3] === '--fixed';
+if (process.argv[3] && !fixed) throw new Error('Unknown SUT option ' + process.argv[3]);
+const variant = fixed ? process.argv[4] || readFileSync('fixed-sut/active-stage.txt', 'utf8').trim() : 'original';
+const sutDirectory = fixed ? '.sut-fixed' : '.sut';
+const sutCommit = execFileSync('git', ['-C', sutDirectory, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const expectedCommit = fixed ? JSON.parse(readFileSync('fixed-sut/series.json', 'utf8')).stages[variant] : upstreamCommit;
+if (sutCommit !== expectedCommit) throw new Error('Wrong SUT revision for ' + variant + ': ' + sutCommit);
+execFileSync('git', ['-C', sutDirectory, 'diff', '--quiet', 'HEAD', '--']);
+const output = fixed ? join('output', 'execution', 'fixed-' + variant, suite) : join('output', 'execution', suite);
 await mkdir(output, { recursive: true });
 const all = (apis.includes(suite) ? [suite] : apis).flatMap(readCases);
 const config = JSON.parse(readFileSync('cases/demo.json', 'utf8'));
 const tests = suite === 'demo' ? all.filter(test => config.ids.includes(test.id)) : all;
 if (!tests.length || (suite === 'demo' && tests.length !== config.ids.length)) throw new Error('Missing cases');
+const requestedStages = test => test.kind === 'STATIC' ? 0 :
+  { repeat: 2, 'history-cancel': 3 }[test.operation] ?? 1;
+const testCollection = makeCollection(tests, suite === 'demo' && config.injectFailure);
+const suiteManifest = {
+  scope: suite,
+  sha256: createHash('sha256').update(JSON.stringify({ tests, collection: testCollection,
+    runner: ['scripts/run-newman.mjs', 'scripts/loopback.cjs'].map(file =>
+      readFileSync(file, 'utf8').replaceAll('\r\n', '\n')) })).digest('hex'),
+  cases: tests.map(test => ({ id: test.id, kind: test.kind, requestCount: requestedStages(test) })),
+};
 
 const report = {
-  suite, started: new Date().toISOString(), baseUrl, sutCommit, node: process.version,
+  suite, started: new Date().toISOString(), baseUrl, sutCommit, upstreamCommit,
+  sutVariant: variant, suiteSha256: suiteManifest.sha256, node: process.version,
   steps: [], cases: {}, infrastructure: [],
 };
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -70,8 +89,8 @@ async function login(email) {
 
 const wait = milliseconds => new Promise(done => setTimeout(done, milliseconds));
 async function prepare() {
-  for (const file of ['server.js', 'database.js']) await copyFile(join('.sut', 'backend', file), join(tmp, file));
-  await symlink(resolve('.sut/backend/node_modules'), join(tmp, 'node_modules'), 'junction');
+  for (const file of ['server.js', 'database.js']) await copyFile(join(sutDirectory, 'backend', file), join(tmp, file));
+  await symlink(resolve(sutDirectory, 'backend', 'node_modules'), join(tmp, 'node_modules'), 'junction');
   child = spawn(process.execPath, ['--require', resolve('scripts/loopback.cjs'), join(tmp, 'server.js')],
     { cwd: tmp, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
   child.stderr.resume();
@@ -185,7 +204,7 @@ function facts(test, code, before, after) {
     if (after.length !== 1) return { verified: verification, failures: ['Accepted create did not create exactly one product'] };
     const existingCategory = db.prepare('SELECT 1 FROM categories WHERE id=?').get(row.category_id);
     const failures = [];
-    if (typeof row.name !== 'string' || row.name.length === 0 || typeof row.price !== 'number' ||
+    if (typeof row.name !== 'string' || row.name.length === 0 || [...row.name].length > 255 || typeof row.price !== 'number' ||
         !Number.isFinite(row.price) || row.price <= 0 || !existingCategory) {
       failures.push('Accepted create stored invalid required product fields');
     }
@@ -217,15 +236,42 @@ function persisted(test, before, after) {
     ? [] : ['Created product count or fields differ from expected'];
 }
 
-function shape(response) {
-  let body;
-  try { body = response.json(); } catch {}
+function shape(response, body) {
+  const responseFields = Array.isArray(body) ? { root: 'array' } :
+    body && typeof body === 'object' ? Object.fromEntries(Object.entries(body).map(([key, value]) =>
+      [key, value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value])) : undefined;
+  const responseBody = body && typeof body === 'object' && !Array.isArray(body) ? Object.fromEntries(
+    Object.entries(body).filter(([key, value]) => ['message', 'error', 'id'].includes(key) &&
+      (typeof value === 'string' || typeof value === 'number')),
+  ) : undefined;
   return {
     contentType: response.headers.get('Content-Type'),
-    responseFields: body && Object.fromEntries(Object.entries(body).map(([key, value]) =>
-      [key, value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value])),
+    responseFields, responseBody,
     responseMessage: typeof body?.message === 'string' ? body.message : undefined,
     responseError: typeof body?.error === 'string' ? body.error : undefined,
+  };
+}
+
+function historyFacts(test, phase, before, actual, body) {
+  const list = Array.isArray(body) ? body : body?.orders;
+  const matches = (Array.isArray(list) ? list : []).filter(
+    row => row && String(row.id) === String(before.id),
+  );
+  const expected = { ...before, status: phase === 3 && test.kind === 'OK' ? 'canceled' : before.status };
+  const order = matches.length === 1 ? matches[0] : null;
+  const fields = ['id', 'status', 'total_amount', 'created_at'];
+  const orderDate = value => typeof value === 'string' ? Date.parse(
+    value.includes('T') ? value : value.replace(' ', 'T') + 'Z',
+  ) : NaN;
+  const projectionMatches = order && String(order.id) === String(expected.id) &&
+    order.status === expected.status && Number(order.total_amount) === expected.total_amount &&
+    orderDate(order.created_at) === orderDate(expected.created_at);
+  return {
+    verified: ['Owner history returns exactly one matching ID with expected status, total and date',
+      'History lookup preserves the independent order row'],
+    failures: [...(projectionMatches ? [] : ['Owner history projection differs from expected']),
+      ...(isDeepStrictEqual({ ...actual }, expected) ? [] : ['SQLite order differs after history read'])],
+    projection: order && Object.fromEntries(fields.map(field => [field, order[field]])),
   };
 }
 
@@ -234,7 +280,7 @@ async function run() {
   const ownerFor = test => test.actor === 'peer' ? peer : user;
   const lookup = new Map(tests.map(test => [test.id, test]));
   const fixtures = new Map();
-  const collection = makeCollection(tests, suite === 'demo' && config.injectFailure);
+  const collection = structuredClone(testCollection);
   for (const row of collection.item.find(folder => folder.name === 'B')?.item ?? []) {
     const id = row.name.split(' ')[0];
     if (!fixtures.has(id)) {
@@ -295,15 +341,19 @@ async function run() {
       }
       const phase = phaseFor(args.item.name);
       const actual = capture(test, ownerFor(test), fixture, false);
-      const path = test.api === 'B' ? '/api/orders/' + fixture.routeId + '/cancel' : args.request.url.getPath();
+      const path = args.request.url.getPath();
       const sentId = args.request.headers.get('X-Student-Id');
+      let body;
+      try { body = args.response.json(); } catch {}
       const request = { phase, method: args.request.method, url: baseUrl + path, studentId: sentId,
         code: args.response.code, durationMs: args.response.responseTime, before: fixture.before, after: actual,
-        ...shape(args.response) };
+        requestBody: args.request.body?.raw, ...shape(args.response, body) };
       result.requests.push(request);
       if (sentId !== '23120127') result.faults.push('Missing student ID header');
-      const oracle = facts(test, request.code, fixture.before, actual);
+      const oracle = test.operation === 'history-cancel' && phase !== 2
+        ? historyFacts(test, phase, fixture.before, actual, body) : facts(test, request.code, fixture.before, actual);
       request.businessChecks = oracle.verified;
+      if (oracle.projection) request.ownerHistory = oracle.projection;
       result.faults.push(...oracle.failures);
       if (fixture.allOrders) {
         const current = db.prepare('SELECT id,user_id,status,total_amount,shipping_address FROM orders ORDER BY id').all();
@@ -349,8 +399,9 @@ async function run() {
   });
   for (const row of Object.values(report.cases)) {
     if (!row.requests.length) continue;
-    if (row.requests.length !== (row.operation === 'repeat' ? 2 : 1)) row.faults.push('Missing HTTP stage');
+    if (row.requests.length !== requestedStages(row)) row.faults.push('Missing HTTP stage');
     row.status = row.faults.length ? 'FAIL' : row.kind === 'OBSERVE' ? 'OBSERVED' : 'PASS';
+    row.businessStatus = row.faults.length ? 'FAIL' : 'PASS';
   }
 }
 
@@ -373,9 +424,10 @@ const rows = Object.values(report.cases);
 report.totals = Object.fromEntries(['PASS','FAIL','OBSERVED','STATIC','BLOCKED'].map(status =>
   [status, rows.filter(row => row.status === status).length]));
 report.compatibilityFailures = rows.filter(row => row.compatibilityFaults.length).length;
+await writeFile(join(output, 'Test_Manifest.json'), JSON.stringify(suiteManifest, null, 2) + '\n');
 await writeFile(join(output, 'Newman_Report.json'), JSON.stringify(report, null, 2) + '\n');
 const log = [
-  'EShop ' + sutCommit + ' | ' + baseUrl + ' | ' + report.started,
+  'EShop ' + variant + ' ' + sutCommit + ' | ' + baseUrl + ' | ' + report.started + ' | suite ' + suiteManifest.sha256,
   ...report.steps.map(step => step.method + ' ' + step.url + ' HTTP ' + step.status + ' X-Student-Id: ' + step.studentId),
   ...rows.flatMap(row => [
     ...row.requests.map(req => row.id + ' ' + req.method + ' ' + req.url + ' HTTP ' + req.code + ' X-Student-Id: ' + req.studentId),
@@ -390,6 +442,7 @@ const htmlRows = rows.map(row => {
     ' (' + req.durationMs + ' ms)\n' + (req.responseMessage || req.responseError || '') +
     '\nBefore: ' + JSON.stringify(req.before) + '\nAfter: ' + JSON.stringify(req.after) +
     '\nBusiness checks: ' + (req.businessChecks ?? []).join('; ') +
+    (req.ownerHistory ? '\nHistory projection: ' + JSON.stringify(req.ownerHistory) : '') +
     '\nResponse fields: ' + JSON.stringify(req.responseFields || {})).join('\n\n');
   return '<tr id="' + escape(row.id) + '"><td>' + escape(row.id) + '</td><td>' + escape(row.title) +
     '</td><td>' + escape(row.expectation) + '</td><td><b class="' + row.status + '">' + row.status +
@@ -402,7 +455,8 @@ const style = 'body{font:15px system-ui;color:#10263b;margin:2rem}table{border-c
 await writeFile(join(output, 'Newman_Report.html'), '<!doctype html><html lang="en"><meta charset="UTF-8">' +
   '<title>EShop Newman report</title><style>' + style + '</style><body><h1>EShop Newman report</h1><p>' +
   escape(suite + ' | ' + baseUrl + ' | ' + report.started + ' | X-Student-Id: 23120127') +
-  '</p><p>Upstream: ' + sutCommit + '</p><p>' + escape(JSON.stringify(report.totals)) +
+  '</p><p>SUT: ' + escape(variant) + ' · ' + sutCommit + ' · suite ' + suiteManifest.sha256 +
+  '</p><p>' + escape(JSON.stringify(report.totals)) +
   '</p><p>' + escape(report.infrastructure.join(' | ')) +
   '</p><table><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Newman and persisted result</th></tr></thead><tbody>' +
   htmlRows + '</tbody></table></body></html>');

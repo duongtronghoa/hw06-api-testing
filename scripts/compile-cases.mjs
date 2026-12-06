@@ -30,6 +30,13 @@ for (const api of apis) {
     if (!kinds.includes(result.kind)) throw new Error('Unknown outcome ' + id + ': ' + result.kind);
     return result;
   });
+  if (api === 'B') {
+    const history = JSON.parse(readFileSync('design/remediation/B-history-ai.json', 'utf8'));
+    for (const spec of history) {
+      const original = { ...spec, api, source: 'INT-0011' };
+      rows.push({ ...original, audit: 'VALID', original, reviewer: 'Student Proxy AI (Codex)' });
+    }
+  }
   const added = JSON.parse(readFileSync('design/' + api + '-extensions.json', 'utf8'));
   for (const [index, row] of added.entries()) {
     const id = api + '-' + (101 + index);
@@ -41,5 +48,6 @@ for (const api of apis) {
   }
   if (new Set(rows.map(row => row.title)).size !== rows.length) throw new Error('Duplicate title in ' + api);
   writeFileSync('cases/' + api + '.json', JSON.stringify(rows, null, 2) + '\n');
-  console.log(api, table.length, 'original +', added.length + followUp[api].length, 'extensions');
+  console.log(api, rows.filter(row => row.original).length, 'AI-generated +',
+    added.length + followUp[api].length, 'extensions');
 }

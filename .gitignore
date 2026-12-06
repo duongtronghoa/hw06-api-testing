@@ -1,4 +1,5 @@
 .sut/
+.sut-fixed/
 .runtime/
 node_modules/
 output/

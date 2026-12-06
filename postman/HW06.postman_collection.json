@@ -3607,6 +3607,246 @@
           }
         },
         {
+          "name": "B-039 phase 1 | Accepted cancellation remains visible in owner history",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders",
+            "description": "FR-10; FR-11; API §§4.4 and 4.6. Match the exact confirmed fixture in owner history; cancel it, independently verify the SQLite transition, then find the same record as canceled with its original total and order date."
+          }
+        },
+        {
+          "name": "B-039 phase 2 | Accepted cancellation remains visible in owner history",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
+            "description": "FR-10; FR-11; API §§4.4 and 4.6. Match the exact confirmed fixture in owner history; cancel it, independently verify the SQLite transition, then find the same record as canceled with its original total and order date."
+          }
+        },
+        {
+          "name": "B-039 phase 3 | Accepted cancellation remains visible in owner history",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders",
+            "description": "FR-10; FR-11; API §§4.4 and 4.6. Match the exact confirmed fixture in owner history; cancel it, independently verify the SQLite transition, then find the same record as canceled with its original total and order date."
+          }
+        },
+        {
+          "name": "B-040 phase 1 | Terminal refusal preserves the delivered order in owner history",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders",
+            "description": "FR-10 final state; FR-11; API §§4.4 and 4.6. Match the exact delivered fixture in owner history, reject cancellation, verify unchanged SQLite fields, and compare the same delivered order, total and order date in fresh owner history."
+          }
+        },
+        {
+          "name": "B-040 phase 2 | Terminal refusal preserves the delivered order in owner history",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome REJECT', () => {pm.expect(code).to.be.within(400, 499);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
+            "description": "FR-10 final state; FR-11; API §§4.4 and 4.6. Match the exact delivered fixture in owner history, reject cancellation, verify unchanged SQLite fields, and compare the same delivered order, total and order date in fresh owner history."
+          }
+        },
+        {
+          "name": "B-040 phase 3 | Terminal refusal preserves the delivered order in owner history",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.get('fixtureOrderId');",
+                  "if (row !== undefined) pm.variables.set('fixtureOrderId', row);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test('HTTP outcome OK', () => {pm.expect(code).to.be.within(200, 299);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "23120127"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders",
+            "description": "FR-10 final state; FR-11; API §§4.4 and 4.6. Match the exact delivered fixture in owner history, reject cancellation, verify unchanged SQLite fields, and compare the same delivered order, total and order date in fresh owner history."
+          }
+        },
+        {
           "name": "B-101 | Cancel a confirmed order while a second pending order remains untouched",
           "event": [
             {

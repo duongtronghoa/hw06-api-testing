@@ -1,0 +1,24 @@
+[
+  {
+    "id": "B-039",
+    "technique": "Authorized history and state integration",
+    "title": "Accepted cancellation remains visible in owner history",
+    "operation": "history-cancel",
+    "data": { "state": "confirmed", "amount": 217391 },
+    "kind": "OK",
+    "expectation": "Match the exact confirmed fixture in owner history; cancel it, independently verify the SQLite transition, then find the same record as canceled with its original total and order date.",
+    "basis": "FR-10; FR-11; API §§4.4 and 4.6",
+    "reason": "INT-0011 adds the actual history HTTP projection before and after a confirmed cancellation. B-011 checks only the retained SQLite order."
+  },
+  {
+    "id": "B-040",
+    "technique": "Terminal state and authorized history integration",
+    "title": "Terminal refusal preserves the delivered order in owner history",
+    "operation": "history-cancel",
+    "data": { "state": "delivered", "amount": 217492 },
+    "kind": "REJECT",
+    "expectation": "Match the exact delivered fixture in owner history, reject cancellation, verify unchanged SQLite fields, and compare the same delivered order, total and order date in fresh owner history.",
+    "basis": "FR-10 final state; FR-11; API §§4.4 and 4.6",
+    "reason": "INT-0011 adds a before/after HTTP projection after refusal. B-004 checks the refusal and persisted order only."
+  }
+]

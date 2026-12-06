@@ -68,7 +68,8 @@ export function makeCollection(tests, injectFailure = false) {
   const requestItem = (test, expected, segment) => {
     const name = test.id + (segment ? ' phase ' + segment : '') + ' | ' + test.title;
     const header = [{ key: 'X-Student-Id', value: '23120127' }];
-    const body = requestBody(test);
+    const historyRead = test.operation === 'history-cancel' && segment !== 2;
+    const body = historyRead ? undefined : requestBody(test);
     if (body !== undefined) header.push({ key: 'Content-Type', value: 'application/json' });
     if (test.operation !== 'anonymous') {
       const actor = test.api === 'C' ? 'adminToken' : test.actor === 'peer' ? 'peerToken' : 'userToken';
@@ -83,9 +84,9 @@ export function makeCollection(tests, injectFailure = false) {
           exec: assertionScript(test, expected, injectFailure && test.api === 'A' && segment !== 2) } },
       ],
       request: {
-        method: test.api === 'C' ? 'POST' : 'PUT',
+        method: historyRead ? 'GET' : test.api === 'C' ? 'POST' : 'PUT',
         header,
-        url: '{{baseUrl}}' + paths[test.api],
+        url: '{{baseUrl}}' + (historyRead ? '/api/orders/my-orders' : paths[test.api]),
         description: test.basis + '. ' + test.expectation,
         ...(body === undefined ? {} : { body: { mode: 'raw', raw: JSON.stringify(body) } }),
       },
@@ -102,6 +103,9 @@ export function makeCollection(tests, injectFailure = false) {
     item: ['A', 'B', 'C'].map(api => ({
       name: api,
       item: tests.filter(test => test.api === api && test.kind !== 'STATIC').flatMap(test => {
+        if (test.operation === 'history-cancel') {
+          return [requestItem(test, 'OK', 1), requestItem(test, test.kind, 2), requestItem(test, 'OK', 3)];
+        }
         if (test.operation !== 'repeat') return [requestItem(test, test.kind)];
         return [requestItem(test, 'OK', 1), requestItem(test, test.api === 'B' ? 'REJECT' : test.kind, 2)];
       }),
