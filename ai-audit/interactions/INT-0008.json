@@ -1,0 +1,21 @@
+{
+  "id": "INT-0008",
+  "sentAt": "2026-12-06T03:56:26.113Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "oracle challenge",
+  "api": "A/B/C",
+  "purpose": "Test candidate classifications against recorded side effects",
+  "prompt": "raw/INT-0008.prompt.txt",
+  "output": "raw/INT-0008.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:56:26+07:00",
+  "outputSavedLocal": "2026-12-06T10:57:46+07:00",
+  "review": "Checked all recorded snapshots and the FR-15 input heading. A-009/012/013 persisted malformed populated phones. A-014/015/026 do not settle clear/omit semantics. RFC 8259 supports the distinct C-016/017 wire types. Six baseline schemas describe compatibility.",
+  "decision": "Require business outcomes for A-037, B-030–033 and C-037. Keep both price cases as two manifestations of BUG-C-02. Document the numeric-string counterargument.",
+  "followup": "INT-0009",
+  "deliverable": "design/remediation/oracles.json",
+  "verification": "Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence."
+}

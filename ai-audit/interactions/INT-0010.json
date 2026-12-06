@@ -1,0 +1,21 @@
+{
+  "id": "INT-0010",
+  "sentAt": "2026-12-06T04:07:33.339Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "partition and fixture follow-up",
+  "api": "A/B/C",
+  "purpose": "Verify scope of absent-reference persistence evidence and input partitions",
+  "prompt": "raw/INT-0010.prompt.txt",
+  "output": "raw/INT-0010.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T11:07:33+07:00",
+  "outputSavedLocal": "2026-12-06T11:08:20+07:00",
+  "review": "Compared B-015/016 target-only readback with the earlier B-018/020/022 full projection. Confirmed why the snapshot must be taken after all B fixtures are materialized and immediately before request execution.",
+  "decision": "Apply verified absence and full projection to B-015/016 as well. Keep lexical examples, input business requirements and unresolved normalization distinct.",
+  "followup": null,
+  "deliverable": "reports/Domain_Partition_Table.md and evidence/local/B/Newman_Report.json",
+  "verification": "Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence."
+}

@@ -8,3 +8,5 @@ python agent-skill/scripts/contract.py validate agent-skill/examples/product-can
 ```
 
 The demo output is a small design sample. The full operational suite and its independent audit live in `cases/` and `design/`. The optional YouTube demonstration is not included.
+
+[Independent five-candidate review](examples/product-review.md) records the demonstrated techniques and the limits of the JSON linter.

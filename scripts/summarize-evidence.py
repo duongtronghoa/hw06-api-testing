@@ -1,25 +1,34 @@
 """Create the public audit index and bug report from original artifacts."""
 import json
 import re
+import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 AUDIT = Path("ai-audit")
 TZ = timezone(timedelta(hours=7))
-REVIEWS = [
-    ("Verified the rule hierarchy and display examples against API §§2.2, 3.3 and 4.6 and FR-04/10/12/15.",
-     "Use state changes and business constraints for verdicts. Exact responses remain observations.", "INT-0002"),
-    ("Read all 38 A cases; verified literal boundaries. A-031 and A-033 needed wording and phase-specific readback.",
-     "Accept 36 originals and apply 2 corrections; extend separately.", "INT-0005"),
-    ("Read all 38 B cases. B-011 claimed a history HTTP check without an HTTP read. B-012 lacked the promised control fixture.",
-     "Accept 36 originals and apply 2 corrections. Use the explicit FR-10 rule for B-003.", "INT-0005"),
-    ("Read all 41 C cases. Checked literal name lengths. C-021, C-035 and C-036 originally lacked fully supported fixtures or checks.",
-     "Accept 38 originals and apply 3 corrections. Use readback to distinguish successful insertion from a response-only anomaly.", "INT-0006"),
-    ("Verified both confirmed examples against Newman, persisted snapshots and the actual CI results.",
-     "Report two separate smoke demos and the genuine red full run. Keep all original oracles.", None),
-    ("Ran the shipped validator on five real candidates. Confirmed one literal 255-character name and two conservative oracle labels.",
-     "Preserve the original, extracted JSON and validator output. Keep this skill sample independent of suite totals.", None),
-]
+REVIEWS = {
+    "INT-0007": ("Compared SEC-01–07 and FR-04/10/11/12 with the three route registrations, write logic and the UI surfaces. "
+                 "The assistant distinguished authenticated success from enforcement.",
+                 "Add positive identity binding and safe credential-denial coverage. Keep known gaps source-only.",
+                 "INT-0008", "reports/Security_Review.md"),
+    "INT-0008": ("Checked all recorded snapshots and the FR-15 input heading. A-009/012/013 persisted malformed populated "
+                 "phones. A-014/015/026 do not settle clear/omit semantics. RFC 8259 supports the distinct C-016/017 wire "
+                 "types. Six baseline schemas describe compatibility.",
+                 "Require business outcomes for A-037, B-030–033 and C-037. Keep both price cases as two manifestations "
+                 "of BUG-C-02. Document the numeric-string counterargument.",
+                 "INT-0009", "design/remediation/oracles.json"),
+    "INT-0009": ("A-106/B-106 returned 403 without changes. A-107/B-107 returned 200 with independently unchanged control "
+                 "rows. C-037 returned an integer that matched the new row ID. Reviewed A-036/C-039/C-040 on pinned source.",
+                 "Adopt the scoped case wording and out-of-band comparisons. Document that safe runs establish neither "
+                 "adversarial ownership enforcement nor known missing guards.",
+                 "INT-0010", "evidence/local/full/Newman_Report.json"),
+    "INT-0010": ("Compared B-015/016 target-only readback with the earlier B-018/020/022 full projection. Confirmed why the "
+                 "snapshot must be taken after all B fixtures are materialized and immediately before request execution.",
+                 "Apply verified absence and full projection to B-015/016 as well. Keep lexical examples, input business "
+                 "requirements and unresolved normalization distinct.",
+                 None, "reports/Domain_Partition_Table.md and evidence/local/B/Newman_Report.json"),
+}
 
 
 def get_json(path):
@@ -43,38 +52,40 @@ def audit():
         "self-drawn wording; authorship is attributed to the Student Proxy AI. The student later prohibited Computer Use. "
         "Postman Desktop was opened earlier, before that instruction, and no GUI evidence was captured. All "
         "subsequent recorded evidence was produced from source, CLI execution or downloaded server artifacts.", "",
+        "Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 "
+        "are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.", "",
+        "INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, "
+        "preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. "
+        "These timestamps distinguish execution, later commit time and full-suite execution.", "",
         "The local archive also contains the supplied master prompt and student directions from this session. "
         "No prior external AI session was available for audit. Original messages and outputs recorded here contain "
         "no reusable credentials. No hidden reasoning was collected.", "",
     ]
     index = []
-    for n, path in enumerate(sorted((AUDIT / "interactions").glob("INT-*.json"))):
+    for path in sorted((AUDIT / "interactions").glob("INT-*.json")):
         record = get_json(path)
-        review, decision, followup = REVIEWS[n]
         prompt = (AUDIT / record["prompt"]).read_text(encoding="utf-8-sig").rstrip()
         output_path = AUDIT / record["output"]
         output = output_path.read_text(encoding="utf-8-sig").rstrip()
-        record.update(
-            model="OpenAI Codex; exact runtime model not exposed",
-            timeLocal=datetime.fromisoformat(record["sentAt"]).astimezone(TZ).isoformat(timespec="seconds"),
-            outputSavedLocal=datetime.fromtimestamp(output_path.stat().st_mtime, TZ).isoformat(timespec="seconds"),
-            review=review,
-            decision=decision,
-            verification="Pinned API spec and functional requirements; design audit records and actual evidence where applicable.",
-            followup=followup,
-            deliverable=["Knowledge_Notes.md", "cases/A.json", "cases/B.json", "cases/C.json",
-                         "reports/Bug_Report.md and reports/CICD_Report.md", "agent-skill/examples/"][n],
-        )
-        put(path, json.dumps(record, ensure_ascii=False, indent=2))
+        if "review" not in record:
+            review, decision, followup, deliverable = REVIEWS[record["id"]]
+            record.update(
+                model="OpenAI Codex; exact runtime model not exposed",
+                timeLocal=datetime.fromisoformat(record["sentAt"]).astimezone(TZ).isoformat(timespec="seconds"),
+                outputSavedLocal=datetime.fromtimestamp(output_path.stat().st_mtime, TZ).isoformat(timespec="seconds"),
+                review=review, decision=decision, followup=followup, deliverable=deliverable,
+                verification="Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.",
+            )
+            put(path, json.dumps(record, ensure_ascii=False, indent=2))
         index.append(record)
         out += [f"## {record['id']} · {record['phase'].title()} · API {record['api']}", "",
                 f"Sent {record['timeLocal']} · output saved {record['outputSavedLocal']}. "
                 f"{record['sender']} to {record['receiver']} via {record['tool']}.", "",
                 record["purpose"], "", "### Original prompt", "", "\x60\x60\x60text", prompt, "\x60\x60\x60", "",
                 "### Original output", "", output, "", "### Independent review and verification", "",
-                review, "", decision, "",
+                record["review"], "", record["decision"], "",
                 f"Verification: {record['verification']}", "",
-                f"Follow-up: {followup or 'None'}.", "",
+                f"Follow-up: {record.get('followup') or 'None'}.", "",
                 f"Deliverable: {record['deliverable']}", ""]
     put(AUDIT / "interaction_index.json", json.dumps(index, ensure_ascii=False, indent=2))
     put(AUDIT / "AI_Audit_Report.md", "\n".join(out))
@@ -83,11 +94,12 @@ def audit():
 def bugs():
     rows = get_json(Path("design/bugs.json"))
     links = get_json(Path("evidence/github-issues.json"))
+    updates = get_json(Path("evidence/github-issue-updates.json"))
+    full = get_json(Path("evidence/local/full/Newman_Report.json"))
     out = ["# Bug Report", "", "Five business defects were reproduced with ordinary accounts in the disposable "
            "EShop fixture. Each response and before/after trace comes from Newman and the independent local SQLite "
-           "snapshot. This report groups 30 failed cases by the verified business rules.", "",
-           "Environment: Windows, Node.js 25.9.0, 127.0.0.1:3000, EShop commit "
-           "85af3ba875c88283615e22cb108f13e2fccaf0e9.", ""]
+           f"snapshot. This report groups {full['totals']['FAIL']} failed cases by the verified business rules.", "",
+           f"Environment: Windows, Node.js {full['node']}, {full['baseUrl']}, EShop commit {full['sutCommit']}.", ""]
     for row in rows:
         key = row["id"]
         evidence = get_json(Path("evidence/bugs") / (key + ".json"))
@@ -99,9 +111,16 @@ def bugs():
                 f"Severity {row['severity']}. Priority {row['priority']}. "
                 f"Case outcomes independently reproduced in per-API and full local runs and the hosted full run.", "",
                 "Related cases: " + ", ".join(row["cases"]) + ".", "",
-                f"[GitHub Issue]({links[key]}) · [Newman trace](../evidence/bugs/{key}.json) · "
+                f"[GitHub Issue]({links[key]}) · [Remediation comment]({updates[key]}) · "
+                f"[Newman trace](../evidence/bugs/{key}.json) · "
                 f"[Full run row](../evidence/local/full/Newman_Report.html#{row['caseId']}). "
                 "Screenshot pending.", ""]
+    out += ["## Reaudit notes", "", "A-009, A-012 and A-013 joined BUG-A-01 after adding the populated-phone "
+            "postcondition. A-014, A-015 and A-026 document clearing or omission without assuming exact semantics. "
+            "C-016 and C-017 remain grouped under BUG-C-02 because FR-15 applies to the wire input. "
+            "A coercion policy could change the numeric-string oracle if the course or API contract documents it.", "",
+            "Read-only control discrepancies from the selected source paths are documented in Security Review. "
+            "This report and its public Issues contain the dynamically verified business defects.", ""]
     put(Path("reports/Bug_Report.md"), "\n".join(out))
 
 
@@ -113,7 +132,63 @@ def sample():
     put(Path("agent-skill/examples/product-candidates.json"), result.group(1))
 
 
+def reaudit():
+    baseline = "5dc94921cd0cf1ba3473cf9b24c41a574dd5c1ae"
+    name = "evidence/local/full/Newman_Report.json"
+    old = json.loads(subprocess.check_output(["git", "show", f"{baseline}:{name}"]))["cases"]
+    new = get_json(Path(name))["cases"]
+    original = [key for key, case in old.items() if case.get("original")]
+    observed = [key for key, case in old.items() if case["status"] == "OBSERVED"]
+    if len(original) != 117 or len(observed) != 47 or not set(old).issubset(new):
+        raise ValueError("Baseline and remediation case IDs do not reconcile")
+
+    def cell(value):
+        return str(value).replace("|", "/").replace("\n", " ")
+
+    def summary(case):
+        codes = " / ".join(str(row["code"]) for row in case["requests"])
+        return case["status"] + (f" · {codes}" if codes else "")
+
+    def row(cells):
+        return "| " + " | ".join(map(cell, cells)) + " |"
+
+    out = [
+        "# Case-by-case independent reaudit", "",
+        f"Baseline commit: `{baseline}`. The 117 original cases remain attributable to INT-0002–0004. "
+        "This second pass compares each original purpose and contract reference with actual HTTP and persistence handling. "
+        "The audit verdict labels the case design. The execution status labels the SUT evidence.", "",
+        "Contract sources: [pinned API specification](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/api_specification.md) "
+        "and [functional/security requirements](https://github.com/ttbhanh/eshop-sut/blob/85af3ba875c88283615e22cb108f13e2fccaf0e9/README.md).", "",
+        "## 117 originals", "",
+        "| Case | Source requirement | Design verdict before → after | Runtime before → after | Independent review |",
+        "|---|---|---|---|---|",
+    ]
+    for key in original:
+        prev, now = old[key], new[key]
+        out.append(row([
+            f"[{key}](../evidence/local/full/Newman_Report.html#{key})", now["basis"],
+            f"{prev['audit']} → {now['audit']}", f"{summary(prev)} → {summary(now)}", now["reason"],
+        ]))
+    out.extend(["", "## All 47 formerly OBSERVED cases", "",
+                "The former OBSERVE branch accepted all status codes and exempted the row from persisted business checks. "
+                "The table lists the actual new checks. The exact response and ambiguous input policy remain observational.", "",
+                "| Case | Source requirement | Runtime before → after | Remediated assertion evidence |",
+                "|---|---|---|---|"])
+    for key in observed:
+        prev, now = old[key], new[key]
+        req = now["requests"][0]
+        evidence = "; ".join(req.get("businessChecks", []))
+        if req.get("allOrdersUnchanged"):
+            evidence += "; all seeded order projections unchanged"
+        if now["faults"]:
+            evidence += "; " + "; ".join(now["faults"])
+        out.append(row([f"[{key}](../evidence/local/full/Newman_Report.html#{key})", now["basis"],
+                        f"{summary(prev)} → {summary(now)}", evidence]))
+    put(Path("reports/Case_Reaudit.md"), "\n".join(out))
+
+
 if __name__ == "__main__":
     audit()
     bugs()
     sample()
+    reaudit()

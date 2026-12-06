@@ -1,0 +1,5 @@
+# Independent review of the five skill candidates
+
+The original candidate array remains unchanged and the bundled linter accepted five unique records. DEMO-C-01 submits a 255-character name. DEMO-C-02 omits a required numeric price. DEMO-C-03 checks one independent insertion and category integrity. DEMO-C-04 correctly classifies the exact response shape as observation. DEMO-C-05 requests a defensive guard review for FR-12. The examples are generated designs and were not counted as executed suite cases.
+
+Assumptions include disposable seeded data, a known existing category, an ordinary authorized admin for create exercises, and no normative response schema. The demo covers only product creation; it does not represent the customer order lifecycle. The linter checks JSON keys, unique IDs, recognized oracle labels and exact duplicate records. It cannot validate source semantics, equivalent cases with different wording, fixture availability, the presence of a real access guard or test execution. A separate reviewer and the suite runner serve those purposes.

@@ -1,0 +1,21 @@
+{
+  "id": "INT-0007",
+  "sentAt": "2026-12-06T03:55:17.794Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "remediation methodology",
+  "api": "A/B/C",
+  "purpose": "Separate defensive and runtime evidence with layered oracles",
+  "prompt": "raw/INT-0007.prompt.txt",
+  "output": "raw/INT-0007.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:55:17+07:00",
+  "outputSavedLocal": "2026-12-06T10:55:50+07:00",
+  "review": "Compared SEC-01–07 and FR-04/10/11/12 with the three route registrations, write logic and the UI surfaces. The assistant distinguished authenticated success from enforcement.",
+  "decision": "Add positive identity binding and safe credential-denial coverage. Keep known gaps source-only.",
+  "followup": "INT-0008",
+  "deliverable": "reports/Security_Review.md",
+  "verification": "Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence."
+}

@@ -6,6 +6,10 @@ Student: Dương Trọng Hòa (23120127). Two separate Codex agents participated
 
 Student reported that the course allows full substitution. The local handout contains human-review and self-drawn wording; authorship is attributed to the Student Proxy AI. The student later prohibited Computer Use. Postman Desktop was opened earlier, before that instruction, and no GUI evidence was captured. All subsequent recorded evidence was produced from source, CLI execution or downloaded server artifacts.
 
+Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.
+
+INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. These timestamps distinguish execution, later commit time and full-suite execution.
+
 The local archive also contains the supplied master prompt and student directions from this session. No prior external AI session was available for audit. Original messages and outputs recorded here contain no reusable credentials. No hidden reasoning was collected.
 
 ## INT-0001 · Learning · API A/B/C
@@ -439,3 +443,206 @@ Verification: Pinned API spec and functional requirements; design audit records 
 Follow-up: None.
 
 Deliverable: agent-skill/examples/
+
+## INT-0007 · Remediation Methodology · API A/B/C
+
+Sent 2026-12-06T10:55:17+07:00 · output saved 2026-12-06T10:55:50+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+
+Separate defensive and runtime evidence with layered oracles
+
+### Original prompt
+
+```text
+INT-0007. Continue as AI_TESTING_ASSISTANT for HW06 independent remediation. Use .sut/api_specification.md, .sut/README.md and reports/Security_Review.md. Explain a practical audit taxonomy for explicitly specified business behavior, underspecified representation/normalization, compatibility-only schema, and defensive security evidence. Compare ownership evidence from normal authorized operations and a source review, as well as scope of SEC-01 through SEC-07. Treat the known role/write guard findings as source-only. Do not propose exploit requests, bypass or vulnerability reproduction. Do not draft new cases yet. Write the actual full answer to ai-audit/raw/INT-0007.output.md and return the path. Do not edit other files.
+```
+
+### Original output
+
+# INT-0007 · Audit taxonomy and allocation of security evidence
+
+| Evidence category | Audit treatment |
+|---|---|
+| Explicit business behavior | Cite the requirement and separately verify the operation outcome and persisted state. FR-04 sets the length and leading digit of a supplied phone. FR-10 defines when an ordinary owner can cancel an order, including the shipping prohibition. FR-15 requires a product name of at most 255 characters, a positive numeric price and an existing category. Record the actual HTTP status, but apply an exact status assertion only if the contract provides one. |
+| Underspecified input representation or normalization | Record the exact JSON value, response and stored representation. Mark the result observational when the contract leaves room for rejection, normalization or acceptance, such as profile field omission, trimming and optional product field nullability. Keep normative parts visible within an observation. For example, if a representation is accepted and persisted as a phone, the stored phone still has to satisfy FR-04. |
+| Compatibility-only response shape | Characterize media type, parseability, key names and types and retain a pinned baseline. The examples in API §§2.2 and 3.3 describe requests, and §4.6 describes the outcome without a response schema. A response change may warrant a compatibility review against the documented baseline or an explicit consumer contract. Grade business compliance separately. |
+| Defensive security evidence | Use authenticated routine operations for evidence of the supported path, then inspect the source controls for coverage of all relevant code branches. Record route and guard locations, the governing requirements, and the evidence type. Report the known profile write-allowlist gap and create-product authentication and role-guard gaps as source-only findings from the pinned review. |
+
+A normal authorized operation can show that the signed-in fixture's intended record changed and that comparison fixtures retained their state in that run. This supports identity binding on the path exercised. Source can additionally show whether the signed identity determines the profile write target, whether order lookup is constrained by the authenticated owner, and whether the write depends on that scoped lookup. Authentication by itself does not establish ownership. A successful admin create establishes the supported admin path only. A source review can assess JWT and admin gates before every product write without using an alternate actor. Keep observed state, source conclusions and remaining uncertainty in separate evidence fields.
+
+| Requirement | Scope for the selected endpoints |
+|---|---|
+| SEC-01 | Password storage is outside the three selected mutation contracts. Supplying normal fixture credentials during setup does not verify how they are stored. |
+| SEC-02 | JWT authentication applies to all three selected mutation routes. Routine authorized operations and the observed missing-credential check on guarded routes provide limited execution evidence. The product-create gap remains source-only. |
+| SEC-03 | The admin role gate directly applies to product creation through FR-12. Keep the finding and remediation source-only. The customer profile and cancellation routes require their own identity and ownership controls. |
+| SEC-04 | Escaping is a property of display paths. Persistence of ordinary profile or product text gives no conclusion about safe frontend rendering. Review the relevant rendering code in a separate scope. |
+| SEC-05 | Review parameter binding on the database paths used by the three selected mutations. The pinned report records bound operations for order lookup/update and product insertion. A route-level conclusion supports only the inspected statements. |
+| SEC-06 | Profile role immutability is specific to the profile update path. Review the server-side writable-field allowlist and record the existing gap as source-only. |
+| SEC-07 | Password-reset OTP requirements are outside the selected routes. They need reset-specific evidence for generation, expiry and one-time use. |
+
+References in the workspace: `.sut/api_specification.md` §§2.2, 3.3 and 4.6, `.sut/README.md` FR-04, FR-10, FR-11, FR-12, FR-15 and SEC-01–07, and `reports/Security_Review.md` for the findings pinned to the upstream revision.
+
+### Independent review and verification
+
+Compared SEC-01–07 and FR-04/10/11/12 with the three route registrations, write logic and the UI surfaces. The assistant distinguished authenticated success from enforcement.
+
+Add positive identity binding and safe credential-denial coverage. Keep known gaps source-only.
+
+Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+
+Follow-up: INT-0008.
+
+Deliverable: reports/Security_Review.md
+
+## INT-0008 · Oracle Challenge · API A/B/C
+
+Sent 2026-12-06T10:56:26+07:00 · output saved 2026-12-06T10:57:46+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+
+Test candidate classifications against recorded side effects
+
+### Original prompt
+
+```text
+INT-0008. Follow-up to INT-0007 on layered test oracles. Inspect the original full run evidence/local/full/Newman_Report.json and the pinned FR-04/10/12/15 with API §§2.2, 3.3, 4.6. A-009 stored whitespace, A-012/A-013 stored non-phone text, A-014/A-015 explicitly cleared phone, A-026 omitted it. Explain which observed rows retain an outcome ambiguity and which postconditions are still assertable. Challenge B-030 through B-033 and C-037's status-only or schema-only checks. Assess whether C-016 or C-017 confirms an input defect under the actual heading "Ràng buộc đầu vào", given SQLite's normalized persistence and RFC 8259's separate wire types. State counterarguments and evidence, without generating a new case set. Do not propose exploit requests or reproduce security findings. Write your full answer to ai-audit/raw/INT-0008.output.md and return the path. Do not edit other files.
+```
+
+### Original output
+
+# INT-0008 · Layered oracles in the original full run
+
+The original `evidence/local/full/Newman_Report.json` records test inputs, response metadata and stored snapshots. In the original harness, the `OBSERVE` status test accepted any code from 100 through 599, and the persistence evaluator returned without asserting those rows. B-030–B-033 and C-037 also had labeled compatibility-schema checks. Those checks require the baseline keys and JSON media type and disallow extra fields. They can detect shape drift even when all business rules still hold. Conversely, the expected shape with a wrong HTTP outcome or state could satisfy both original checks.
+
+## A · Representation ambiguity and validity after acceptance
+
+| Evidence | What remains open | What the observed aftermath supports |
+|---|---|---|
+| A-009 returned 200 and stored the phone with leading and trailing spaces. | FR-04 does not decide whether the incoming value should be trimmed, rejected or otherwise normalized. | The raw stored value is outside the stated phone form. If the database stores a raw display input and some application boundary independently normalizes it before it becomes the effective profile phone, a verified effective-value read could rebut the defect. This run supplies no such read or separate normalized field. |
+| A-012 and A-013 returned 200 and stored the same text `[object Object]` for a singleton array and a JSON object, respectively. | Valid coercion of a structured value versus rejection is undocumented. | Neither observed outcome is valid coercion. The resulting populated phone is neither the original valid value nor a phone conforming to FR-04. This supports a postcondition failure without imposing a named response status or blanket rule for every structured input. |
+| A-014 stored null and A-015 stored the empty string, both with 200. | FR-04 does not establish whether explicit null/empty is a supported clear operation, a no-op or invalid input. It also does not define a storage representation for a cleared phone. | Both requests replaced an existing valid value with distinct raw absence-like values. Treat clearing as observed. If the empty string is exposed as a populated phone value it fails the format rule. The current evidence does not establish that distinction. |
+| A-026 omitted phone, returned 200 and stored null. | API §2.2 does not choose between partial update, replacement or rejection, or specify the default for an omitted field. | The previous phone was cleared and the submitted name/address were persisted. Requiring preservation assumes partial-update semantics. The conforming postconditions independent of omission policy are valid supplied values on successful write, preservation of protected account fields, and FR-04 validity of any populated effective phone. The original snapshots record unchanged role and email for these routine inputs. |
+
+For A-009, A-012 and A-013, retain the input-handling observation while separately evaluating the validity of the resulting populated phone. The A-014/A-015/A-026 results describe three different input semantics even when two results share the same null representation. The contract would need a clearer policy to assign a required response or required retention for those rows.
+
+## B and C · Attach business outcomes to response observations
+
+- **B-030.** The original run observed 200, a string `message`, and `confirmed → canceled`. FR-10 and API §4.6 justify requiring successful owner cancellation and independently observing the selected order in `canceled`. A message compatible with the baseline does not prove the transition.
+- **B-031.** The run observed 400, a string `error`, and the selected order remaining `delivered`. FR-10 justifies requiring an appropriate rejection and an unchanged terminal state. A schema check would still accept an error-shaped success that moved the order.
+- **B-032.** The run observed 401, a string `error`, and the fixture remaining `confirmed`. API §4's JWT requirement justifies requiring a refused unauthenticated mutation and unchanged fixture state. Keep the precise status and error shape as baseline observations. This routine missing-credential evidence concerns the exercised route and fixture.
+- **B-033.** The run observed 404, a string `error`, and the tracked control fixture remaining `confirmed`. Cancellation cannot succeed on a verified nonexistent target. Check rejection and preservation in the monitored fixture scope. The captured control order is evidence for that one order, and the observation does not establish neutrality across the whole store.
+- **C-037.** The run observed 200, a `message` string and numeric-shaped `id`, and independently found one new record with the submitted profile of product values. FR-15 and API §3.3 support requiring creation and persisted inputs with the existing category preserved as a reference. The exact status and response keys remain compatibility evidence. The original report shows the field type and stored row ID without reporting the actual response ID value. Do not claim it was matched to the row.
+
+## C-016 and C-017 · Input type versus stored type
+
+FR-15 places “phải là số dương (> 0)” under “Ràng buộc đầu vào.” Under that input-level reading, both rows confirm manifestations of the same price-input validation defect. C-016 sent JSON string `"100000"`, received 200, and created a row with stored price `100000`. C-017 sent JSON boolean `true`, received 200, and created a row with stored price `1`. The declaration and API §3.3's numeric example support evaluating the supplied price as a number before persistence. RFC 8259 §3 distinguishes number, string and true at the JSON boundary. It does not itself set the endpoint's business rule. [RFC 8259, §3](https://www.rfc-editor.org/rfc/rfc8259#section-3)
+
+A coercion-tolerant contract could accept a numeric string and interpret it as the corresponding number. That is a stronger counterargument for C-016 than for C-017, because the string denotes a decimal amount and a Boolean denotes truth rather than price. The API supplies neither a coercion rule nor an exception for either type. SQLite numeric affinity can store numeric text as an integer and SQLite represents booleans as integers. Whatever layer performed the conversion here, the observed numeric database value cannot prove numeric input. The evidence is the conjunction of serialized request type, client-visible acceptance and a new row. Exact HTTP 4xx selection remains unspecified. [SQLite datatypes and affinity](https://sqlite.org/datatype3.html#type_affinity)
+
+FR-12 is a separate authentication and authorization requirement. C-016/C-017 were conducted using the ordinary authenticated admin and support an input-validation finding. Conclusions on the separate product-create guards remain in the source review.
+
+### Independent review and verification
+
+Checked all recorded snapshots and the FR-15 input heading. A-009/012/013 persisted malformed populated phones. A-014/015/026 do not settle clear/omit semantics. RFC 8259 supports the distinct C-016/017 wire types. Six baseline schemas describe compatibility.
+
+Require business outcomes for A-037, B-030–033 and C-037. Keep both price cases as two manifestations of BUG-C-02. Document the numeric-string counterargument.
+
+Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+
+Follow-up: INT-0009.
+
+Deliverable: design/remediation/oracles.json
+
+## INT-0009 · Focused Case Revision · API A/B/C
+
+Sent 2026-12-06T10:59:13+07:00 · output saved 2026-12-06T10:59:47+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+
+Review tightly scoped authentication and ownership controls
+
+### Original prompt
+
+```text
+INT-0009. Review only the focused remediation candidates in design/remediation/security-candidates.json and the decisions from INT-0007/0008. Propose precise case wording and independent evidence for A-106/A-107 and B-106/B-107 (obviously invalid credential with protected existing middleware; independently logged-in fixture users operating only on their own resources). For the known A-036, C-039 and C-040 discrepancies, formulate defensively worded source-only acceptance criteria and identify what these executions do not verify. For C-037, specify how response ID correlation should be classified given there is no exact response schema. No bypass, privileged field request, unauthorized write to known missing guards, or exploit instructions. Write the full actual answer to ai-audit/raw/INT-0009.output.md and return the path, without editing other files.
+```
+
+### Original output
+
+# INT-0009 · Focused remediation wording and evidence
+
+| Case | Wording and independent evidence |
+|---|---|
+| A-106 | **A plainly invalid credential cannot change a profile.** On the route with the existing JWT middleware, send the ordinary valid profile body using a synthetic test credential that is invalid by construction. Capture the authentication refusal, then independently compare the two distinct fixture profiles before and after. Require unchanged names, phone numbers, addresses, account identifiers and protected attributes for the monitored fixtures. Record the observed status and keep credentials out of the evidence. |
+| A-107 | **The second authenticated customer updates their own profile.** Establish each customer's identity through separate normal sign-ins and bind the operation to the second customer's session. Capture distinct initial profile snapshots and use identifiable valid field values in the ordinary self-profile update. Independently verify success, the expected values on the second customer's record and the unchanged first customer's comparison record. Record only fixture labels and required field comparisons. |
+| B-106 | **A plainly invalid credential cannot cancel an eligible order.** Establish a disposable owner fixture in pending state and verify the route's existing JWT middleware. Exercise the normal cancellation route with a synthetic credential invalid by construction. Record the authentication refusal and independently verify the same fixture remains pending with the same owner, total and address. A rejected response and unchanged storage are both necessary. |
+| B-107 | **The second authenticated customer cancels their own confirmed order.** Establish both identities through separate normal sign-ins. Capture the second customer's confirmed target and the first customer's pending comparison order with distinct IDs and owners. Use the second customer's session for their own order. Require success and a persisted transition to canceled for the target, with other target fields and the first customer's comparison order unchanged. The comparison order is read only by fixture verification. |
+
+The rejection cases exercise the decision reached for one plainly invalid credential on each guarded route. They leave signature validation details, token lifecycle rules and other credential classes unverified. The successful ownership cases show routine identity binding and unchanged monitored comparison records in the runs. Cross-owner rejection, every alternate code path, and whole-store preservation remain outside those observations. Exact response codes and shapes are compatibility evidence unless the specification defines them.
+
+| Source review | Acceptance criteria on the pinned source |
+|---|---|
+| A-036 | The public profile update constructs its database write from an explicit server-controlled allowlist comprising the documented personal fields. Protected account attributes remain outside this update on every reachable branch. Resolve the write target from authenticated identity. Record route, sanitization and write locations and trace the data flow from parsed values to the final write. |
+| C-039 | Every reachable product-create write passes through the server's valid-JWT authentication control before any insertion or other product mutation. The code stops processing when authentication fails. Record route registration, guard and write references and inspect their order. |
+| C-040 | After successful authentication, every reachable product-create write checks that the server-trusted identity has the required administrator role before mutation. The code stops processing when authorization fails. Record the trusted identity source, authorization condition and write path. |
+
+Keep all three known discrepancies and their eventual acceptance decisions in source review. Ordinary profile updates demonstrate permitted fields and their observed outcomes. Ordinary admin creates demonstrate the allowed path. Those executions leave prohibited field handling and product-create enforcement outside their dynamic evidence.
+
+**C-037.** Assert creation and persistence from an independent fixture read as the business outcome. When the response includes an `id` treated as a product identifier, capture the actual value and compare it with the independently observed new row ID. This conditional equality is compatibility and response-consistency evidence. A mismatch can be reported as an observed response inconsistency. Absence of the key, its exact type and any mismatch should remain separate from the FR-15 persistence verdict, because API §3.3 supplies no exact response schema or ID promise.
+
+### Independent review and verification
+
+A-106/B-106 returned 403 without changes. A-107/B-107 returned 200 with independently unchanged control rows. C-037 returned an integer that matched the new row ID. Reviewed A-036/C-039/C-040 on pinned source.
+
+Adopt the scoped case wording and out-of-band comparisons. Document that safe runs establish neither adversarial ownership enforcement nor known missing guards.
+
+Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+
+Follow-up: None.
+
+Deliverable: evidence/local/full/Newman_Report.json
+
+## INT-0010 · Partition And Fixture Follow-Up · API A/B/C
+
+Sent 2026-12-06T11:07:33+07:00 · output saved 2026-12-06T11:08:20+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+
+Verify scope of absent-reference persistence evidence and input partitions
+
+### Original prompt
+
+```text
+INT-0010. Validate two focused checklist findings after INT-0008 and INT-0009. For B-015/B-016 and B-018/B-020/B-022, compare single-target snapshots, an independent control, and a full projection of seeded orders. Explain what each establishes about absent references, confirming that numeric spelling policy remains open, and recommend an oracle for the actual fixture and before/after timing. For coverage matrix wording, distinguish explicit, inferred and unspecified constraints for A phone types, B ID/body, C price and category. No new broad case set and no security vulnerability reproduction. Write the full real answer to ai-audit/raw/INT-0010.output.md and return the path. Do not edit other files.
+```
+
+### Original output
+
+# INT-0010 · Absent-order evidence and coverage-matrix wording
+
+## Absent references
+
+The current full report records 404 for all five rows. B-015 uses a reserved absent ID and B-016 uses zero. Their recorded before/after objects are real fixture rows with different IDs from the requested route. They establish rejection and preservation of the one tracked row. B-018 (alphabetic spelling), B-020 (long digit spelling) and B-022 (safe-integer-boundary spelling) also record `allOrdersUnchanged: true`. The harness applies a fixture-absence check and compares a deterministic projection of order ID, owner, status, total and address across the run's isolated orders table for those cases. This is stronger evidence of no persisted order changes in the projected fields. The field list and observation interval bound that claim. See `evidence/local/full/Newman_Report.json` and `scripts/run-newman.mjs`.
+
+| Evidence | What it establishes |
+|---|---|
+| Snapshot of the exact requested row | A failed lookup establishes absence under that lookup's key interpretation at capture time. There is no existing target row to compare for cancellation. Absence alone leaves other orders unexamined. |
+| A separate existing control | Before/after equality establishes preservation of that one existing order. The control should have a distinct, documented ID and a meaningful initial state, such as pending. The present B-015/B-016 fixture snapshots function as such controls even though the report places them in the normal before/after fields. |
+| A full ordered projection | Identical row IDs, counts and values support preservation of every included order field in the isolated database between captures. The current projection does not include `created_at`; include it if claiming preservation of that field. Direct reads cannot establish that no transient writes or changes to other tables occurred. |
+
+For the five rows, finish seeding, verify the tested reference is absent under the documented fixture lookup, and capture the sorted full order projection immediately before the target HTTP call. Keep the raw path spelling separate from the fixture row ID. Use controlled seeded IDs that do not match the plausible numeric interpretations being considered. Capture the same projection after the response and before the next fixture operation. Assert a client-visible refusal, continued absence and identical projected rows. Record the exact observed HTTP code and shape separately. Apply this same preflight and projection to B-015/B-016 before claiming the stronger assurance already recorded for B-018/B-020/B-022. A lookup comparison against the pinned storage is valid evidence for that fixture. The five observations do not establish an API-wide rule for decimal spelling, zero, numeric precision or alternative normalization.
+
+## Suggested matrix wording
+
+| Input | Explicit requirement | Inference to label | Unspecified behavior |
+|---|---|---|---|
+| A · phone | FR-04 specifies a valid populated phone beginning with zero and containing 10–11 digits. | API §2.2 illustrates a scalar JSON string. A string can preserve the leading zero. A structured value accepted through conversion still has to yield a valid populated phone. | General coercion of JSON types, digit repertoire, trimming or other normalization, null/empty clearing and omission behavior. A valid populated value is separately assertable. |
+| B · ID | API §4.6 targets `:id` and specifies cancellation as a transition to canceled. FR-10 defines the state guards. | The reference must identify an existing eligible owned order for a legitimate successful cancellation. An independently verified absent reference therefore cannot produce a successful cancellation. | Identifier type, grammar, canonical spelling, allowable range, precision, normalization and exact rejection envelope. Zero's absence and unusually large spellings are fixture observations. |
+| B · body | No body schema or member rules are provided in §4.6. The same FR-10 state guard applies throughout. | The path and identified order are sufficient for a normal no-body call. If an undocumented body is accepted on an eligible owner fixture, assert the same business transition. | Whether bodies of various shapes are accepted, ignored or rejected, whether unknown members are meaningful, and parser error details. |
+| C · price | FR-15 explicitly requires a positive number as input. | API §3.3 illustrates a JSON number. Under the input-level reading, an on-wire string or Boolean violates this rule regardless of subsequent database conversion. | Currency precision, minimum positive step, upper bound and any prospective intentional coercion policy. A numeric-string acceptance exception would need documentation. |
+| C · category | FR-15 requires a category selected from the existing list. | API §3.3 illustrates `category_id` with a numeric ID. Compare the resolved reference with independently verified fixture categories. | Identifier spelling, alternate JSON types, coercion and numeric range. Membership is an explicit rule even when representation is not fully specified. |
+
+### Independent review and verification
+
+Compared B-015/016 target-only readback with the earlier B-018/020/022 full projection. Confirmed why the snapshot must be taken after all B fixtures are materialized and immediately before request execution.
+
+Apply verified absence and full projection to B-015/016 as well. Keep lexical examples, input business requirements and unresolved normalization distinct.
+
+Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+
+Follow-up: None.
+
+Deliverable: reports/Domain_Partition_Table.md and evidence/local/B/Newman_Report.json

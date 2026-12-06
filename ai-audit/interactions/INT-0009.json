@@ -1,0 +1,21 @@
+{
+  "id": "INT-0009",
+  "sentAt": "2026-12-06T03:59:13.737Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "focused case revision",
+  "api": "A/B/C",
+  "purpose": "Review tightly scoped authentication and ownership controls",
+  "prompt": "raw/INT-0009.prompt.txt",
+  "output": "raw/INT-0009.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:59:13+07:00",
+  "outputSavedLocal": "2026-12-06T10:59:47+07:00",
+  "review": "A-106/B-106 returned 403 without changes. A-107/B-107 returned 200 with independently unchanged control rows. C-037 returned an integer that matched the new row ID. Reviewed A-036/C-039/C-040 on pinned source.",
+  "decision": "Adopt the scoped case wording and out-of-band comparisons. Document that safe runs establish neither adversarial ownership enforcement nor known missing guards.",
+  "followup": null,
+  "deliverable": "evidence/local/full/Newman_Report.json",
+  "verification": "Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence."
+}
