@@ -55,8 +55,10 @@ Verified the rule hierarchy and display examples against API §§2.2, 3.3 and 4.
 
 Use state changes and business constraints for verdicts. Exact responses remain observations.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.  
-Follow-up: INT-0002.  
+Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+
+Follow-up: INT-0002.
+
 Deliverable: Knowledge_Notes.md
 
 ## INT-0002 · Case Generation · API A
@@ -125,8 +127,10 @@ Read all 38 A cases; verified literal boundaries. A-031 and A-033 needed wording
 
 Accept 36 originals and apply 2 corrections; extend separately.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.  
-Follow-up: INT-0005.  
+Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+
+Follow-up: INT-0005.
+
 Deliverable: cases/A.json
 
 ## INT-0003 · Case Generation · API B
@@ -195,8 +199,10 @@ Read all 38 B cases. B-011 claimed a history HTTP check without an HTTP read. B-
 
 Accept 36 originals and apply 2 corrections. Use the explicit FR-10 rule for B-003.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.  
-Follow-up: INT-0005.  
+Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+
+Follow-up: INT-0005.
+
 Deliverable: cases/B.json
 
 ## INT-0004 · Case Generation · API C
@@ -268,8 +274,10 @@ Read all 41 C cases. Checked literal name lengths. C-021, C-035 and C-036 origin
 
 Accept 38 originals and apply 3 corrections. Use readback to distinguish successful insertion from a response-only anomaly.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.  
-Follow-up: INT-0006.  
+Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+
+Follow-up: INT-0006.
+
 Deliverable: cases/C.json
 
 ## INT-0005 · Review Follow-Up · API A/B
@@ -300,8 +308,10 @@ Verified both confirmed examples against Newman, persisted snapshots and the act
 
 Report two separate smoke demos and the genuine red full run. Keep all original oracles.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.  
-Follow-up: None.  
+Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+
+Follow-up: None.
+
 Deliverable: reports/Bug_Report.md and reports/CICD_Report.md
 
 ## INT-0006 · Skill Demo · API C
@@ -424,6 +434,8 @@ Ran the shipped validator on five real candidates. Confirmed one literal 255-cha
 
 Preserve the original, extracted JSON and validator output. Keep this skill sample independent of suite totals.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.  
-Follow-up: None.  
+Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+
+Follow-up: None.
+
 Deliverable: agent-skill/examples/

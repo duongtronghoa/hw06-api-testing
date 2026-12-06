@@ -1,0 +1,105 @@
+# Bug Report
+
+Five business defects were reproduced with ordinary accounts in the disposable EShop fixture. Each response and before/after trace comes from Newman and the independent local SQLite snapshot. This report groups 30 failed cases by the verified business rules.
+
+Environment: Windows, Node.js 25.9.0, 127.0.0.1:3000, EShop commit 85af3ba875c88283615e22cb108f13e2fccaf0e9.
+
+## BUG-A-01 · Profile update accepts and persists a phone outside the documented format
+
+Requirement: FR-04; API §2.2.
+
+Precondition: Log in as the seeded ordinary user on a disposable local EShop. Start with a profile whose phone is valid.
+
+Procedure: Open the profile update operation with ordinary credentials. Submit valid profile fields with the phone `091234567` and compare the persisted phone with the baseline.
+
+Representative request: PUT http://127.0.0.1:3000/api/users/me. Case: A-001.
+
+Expected: Reject a phone with nine digits and preserve the saved profile.
+
+Actual: HTTP 200 and SQLite shows the exact nine-digit phone in the updated profile.
+
+Severity Medium. Priority High. Case outcomes independently reproduced in per-API and full local runs and the hosted full run.
+
+Related cases: A-001, A-004, A-005, A-006, A-007, A-010, A-011, A-038, A-103, A-105.
+
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · [Newman trace](../evidence/bugs/BUG-A-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#A-001). Screenshot pending.
+
+## BUG-B-01 · Order cancellation allows the owner to cancel an order in shipping
+
+Requirement: FR-10 owner state guard; API §4.6.
+
+Precondition: Use an owned order in shipping on the disposable fixture server.
+
+Procedure: As the ordinary owner, use the normal cancel operation for the fixture order and review the persisted order status.
+
+Representative request: PUT http://127.0.0.1:3000/api/orders/3/cancel. Case: B-003.
+
+Expected: An ordinary owner's shipping order remains in shipping and the API reports a business error.
+
+Actual: HTTP 200 and the owner's order changes from shipping to canceled.
+
+Severity High. Priority High. Case outcomes independently reproduced in per-API and full local runs and the hosted full run.
+
+Related cases: B-003.
+
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · [Newman trace](../evidence/bugs/BUG-B-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#B-003). Screenshot pending.
+
+## BUG-C-01 · Product creation persists names outside the required name domain
+
+Requirement: FR-15 name presence and length; API §3.3.
+
+Precondition: Use the ordinary seeded administrator and an existing category in disposable EShop.
+
+Procedure: Create a product with a 256-character name, a valid positive price, and an existing category. Check whether a row was inserted.
+
+Representative request: POST http://127.0.0.1:3000/api/products. Case: C-003.
+
+Expected: Reject names longer than 255 characters and missing or empty required names. No row is inserted.
+
+Actual: HTTP 200 and the newly created row holds the submitted 256-character name. Missing, null, and empty names are also persisted in separate cases.
+
+Severity Medium. Priority High. Case outcomes independently reproduced in per-API and full local runs and the hosted full run.
+
+Related cases: C-003, C-005, C-007, C-008, C-102, C-103.
+
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · [Newman trace](../evidence/bugs/BUG-C-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-003). Screenshot pending.
+
+## BUG-C-02 · Product creation persists nonpositive, missing, or mistyped prices
+
+Requirement: FR-15 required positive numeric price; API §3.3.
+
+Precondition: Use the ordinary seeded administrator and an existing category in disposable EShop.
+
+Procedure: Create a product with ordinary valid fields and numeric price `0`. Check the resulting row count and price.
+
+Representative request: POST http://127.0.0.1:3000/api/products. Case: C-011.
+
+Expected: Reject zero, negative, or missing/non-numeric prices and leave the product inventory unchanged.
+
+Actual: HTTP 200 and a new product row with price zero. Other invalid price classes are recorded separately.
+
+Severity High. Priority High. Case outcomes independently reproduced in per-API and full local runs and the hosted full run.
+
+Related cases: C-011, C-013, C-016, C-017, C-018, C-019, C-020, C-038.
+
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · [Newman trace](../evidence/bugs/BUG-C-02.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-011). Screenshot pending.
+
+## BUG-C-03 · Product creation persists absent or missing category references
+
+Requirement: FR-15 existing category requirement; API §3.3.
+
+Precondition: Use the ordinary seeded administrator. Verify category 999999999 is absent from disposable EShop.
+
+Procedure: Create a product with ordinary valid name and price and category `999999999`. Check whether the resulting row references a category from the seeded list.
+
+Representative request: POST http://127.0.0.1:3000/api/products. Case: C-022.
+
+Expected: Reject category references absent from the current category list, with no orphan product row.
+
+Actual: HTTP 200 and SQLite shows a new product referring to the known absent category `999999999`.
+
+Severity Medium. Priority High. Case outcomes independently reproduced in per-API and full local runs and the hosted full run.
+
+Related cases: C-022, C-023, C-024, C-026, C-103, C-104.
+
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · [Newman trace](../evidence/bugs/BUG-C-03.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-022). Screenshot pending.

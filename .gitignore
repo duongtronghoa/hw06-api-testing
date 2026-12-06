@@ -8,3 +8,5 @@ output/
 *.sqlite-*
 ai-audit/local/
 materials/*.pdf
+*.inspect.ndjson
+git_commit_log.txt
