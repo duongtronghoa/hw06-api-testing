@@ -1,0 +1,3563 @@
+{
+  "suite": "B",
+  "started": "2026-12-06T04:37:34.264Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "upstreamCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "sutVariant": "original",
+  "suiteSha256": "4baa238cf958abec74f44edec733f24ea4f29158129fa9f82ff60706ee03f527",
+  "node": "v25.9.0",
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/categories",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    }
+  ],
+  "cases": {
+    "B-001": {
+      "id": "B-001",
+      "api": "B",
+      "technique": "State",
+      "title": "Cancel an owned pending order",
+      "operation": "cancel",
+      "data": {
+        "state": "pending"
+      },
+      "expectation": "OK Report success and set the same order to canceled.",
+      "basis": "FR-10 pending to canceled transition; API §4.6",
+      "kind": "OK",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Pending to canceled is explicit for an ordinary owner; verify the single target.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-001",
+        "api": "B",
+        "technique": "State",
+        "title": "Cancel an owned pending order",
+        "operation": "cancel",
+        "data": {
+          "state": "pending"
+        },
+        "expectation": "OK Report success and set the same order to canceled.",
+        "basis": "FR-10 pending to canceled transition; API §4.6",
+        "kind": "OK",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/1/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 24,
+          "before": {
+            "id": 1,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 1,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-002": {
+      "id": "B-002",
+      "api": "B",
+      "technique": "State",
+      "title": "Cancel an owned confirmed order",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed"
+      },
+      "expectation": "OK Report success and set the same order to canceled.",
+      "basis": "FR-10 confirmed to canceled transition; API §4.6",
+      "kind": "OK",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Confirmed to canceled is explicit for an ordinary owner; verify the single target.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-002",
+        "api": "B",
+        "technique": "State",
+        "title": "Cancel an owned confirmed order",
+        "operation": "cancel",
+        "data": {
+          "state": "confirmed"
+        },
+        "expectation": "OK Report success and set the same order to canceled.",
+        "basis": "FR-10 confirmed to canceled transition; API §4.6",
+        "kind": "OK",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/2/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 7,
+          "before": {
+            "id": 2,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 2,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-003": {
+      "id": "B-003",
+      "api": "B",
+      "technique": "State",
+      "title": "Reject owner cancellation once the order is shipping",
+      "operation": "cancel",
+      "data": {
+        "state": "shipping"
+      },
+      "expectation": "REJECT Report an appropriate error and leave the order shipping.",
+      "basis": "FR-10 explicit shipping guard for the ordinary owner",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "FR-10 expressly bars an ordinary owner from canceling a shipping order. Preserve the failing oracle.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-003",
+        "api": "B",
+        "technique": "State",
+        "title": "Reject owner cancellation once the order is shipping",
+        "operation": "cancel",
+        "data": {
+          "state": "shipping"
+        },
+        "expectation": "REJECT Report an appropriate error and leave the order shipping.",
+        "basis": "FR-10 explicit shipping guard for the ordinary owner",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/3/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "id": 3,
+            "user_id": 2,
+            "status": "shipping",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 3,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Unexpected order state or other order fields changed",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "B-004": {
+      "id": "B-004",
+      "api": "B",
+      "technique": "State",
+      "title": "Reject cancellation of an owned delivered order",
+      "operation": "cancel",
+      "data": {
+        "state": "delivered"
+      },
+      "expectation": "REJECT Report an appropriate error and leave the order delivered.",
+      "basis": "FR-10 delivered terminal state",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Delivered is terminal, so rejection and an unchanged snapshot are business requirements.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-004",
+        "api": "B",
+        "technique": "State",
+        "title": "Reject cancellation of an owned delivered order",
+        "operation": "cancel",
+        "data": {
+          "state": "delivered"
+        },
+        "expectation": "REJECT Report an appropriate error and leave the order delivered.",
+        "basis": "FR-10 delivered terminal state",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/4/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 3,
+          "before": {
+            "id": 4,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 4,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-005": {
+      "id": "B-005",
+      "api": "B",
+      "technique": "State",
+      "title": "Reject cancellation of an already canceled fixture",
+      "operation": "cancel",
+      "data": {
+        "state": "canceled"
+      },
+      "expectation": "REJECT Report an appropriate error and preserve the canceled state.",
+      "basis": "FR-10 terminal state and invalid-transition rule",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Already canceled is terminal. Reject the new transition without writing.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-005",
+        "api": "B",
+        "technique": "State",
+        "title": "Reject cancellation of an already canceled fixture",
+        "operation": "cancel",
+        "data": {
+          "state": "canceled"
+        },
+        "expectation": "REJECT Report an appropriate error and preserve the canceled state.",
+        "basis": "FR-10 terminal state and invalid-transition rule",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/5/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 3,
+          "before": {
+            "id": 5,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 5,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-006": {
+      "id": "B-006",
+      "api": "B",
+      "technique": "State Sequence",
+      "title": "Repeat cancellation after a pending order is canceled",
+      "operation": "repeat",
+      "data": {
+        "state": "pending"
+      },
+      "expectation": "REJECT First request succeeds and reaches canceled; second reports an appropriate invalid-transition error and leaves canceled.",
+      "basis": "FR-10 pending to terminal canceled, then invalid repeat",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "First pending cancellation succeeds, second fails, both snapshots must be canceled; stable material fields remain.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-006",
+        "api": "B",
+        "technique": "State Sequence",
+        "title": "Repeat cancellation after a pending order is canceled",
+        "operation": "repeat",
+        "data": {
+          "state": "pending"
+        },
+        "expectation": "REJECT First request succeeds and reaches canceled; second reports an appropriate invalid-transition error and leaves canceled.",
+        "basis": "FR-10 pending to terminal canceled, then invalid repeat",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/6/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "id": 6,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 6,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        },
+        {
+          "phase": 2,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/6/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 2,
+          "before": {
+            "id": 6,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 6,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-007": {
+      "id": "B-007",
+      "api": "B",
+      "technique": "State Sequence",
+      "title": "Repeat cancellation after a confirmed order is canceled",
+      "operation": "repeat",
+      "data": {
+        "state": "confirmed"
+      },
+      "expectation": "REJECT First request succeeds and reaches canceled; second reports an appropriate invalid-transition error and leaves canceled.",
+      "basis": "FR-10 confirmed to terminal canceled, then invalid repeat",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Confirmed variant covers distinct starting state and repeat behavior, with independent phase assertions.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-007",
+        "api": "B",
+        "technique": "State Sequence",
+        "title": "Repeat cancellation after a confirmed order is canceled",
+        "operation": "repeat",
+        "data": {
+          "state": "confirmed"
+        },
+        "expectation": "REJECT First request succeeds and reaches canceled; second reports an appropriate invalid-transition error and leaves canceled.",
+        "basis": "FR-10 confirmed to terminal canceled, then invalid repeat",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/7/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "id": 7,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 7,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        },
+        {
+          "phase": 2,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/7/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 2,
+          "before": {
+            "id": 7,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 7,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-008": {
+      "id": "B-008",
+      "api": "B",
+      "technique": "State Persistence",
+      "title": "Preserve the total during a successful cancellation",
+      "operation": "cancel",
+      "data": {
+        "state": "pending",
+        "amount": 123457
+      },
+      "expectation": "OK Report success and read back canceled with the same distinctive total and order ID.",
+      "basis": "API §4.6 describes a status change; FR-11 history retains order total",
+      "kind": "OK",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Cancellation targets status; total and the order identity remain unchanged.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-008",
+        "api": "B",
+        "technique": "State Persistence",
+        "title": "Preserve the total during a successful cancellation",
+        "operation": "cancel",
+        "data": {
+          "state": "pending",
+          "amount": 123457
+        },
+        "expectation": "OK Report success and read back canceled with the same distinctive total and order ID.",
+        "basis": "API §4.6 describes a status change; FR-11 history retains order total",
+        "kind": "OK",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/8/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 7,
+          "before": {
+            "id": 8,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 123457,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 8,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 123457,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-009": {
+      "id": "B-009",
+      "api": "B",
+      "technique": "State Persistence",
+      "title": "Preserve the destination during a successful cancellation",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed",
+        "address": "92 Nguyen Trai, Quan 5"
+      },
+      "expectation": "OK Report success and read back canceled with the original shipping address.",
+      "basis": "API §4.6 describes a status change; API §4.3 defines persisted shipping address",
+      "kind": "OK",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Cancellation targets status; an existing delivery address should not change in this fixture.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-009",
+        "api": "B",
+        "technique": "State Persistence",
+        "title": "Preserve the destination during a successful cancellation",
+        "operation": "cancel",
+        "data": {
+          "state": "confirmed",
+          "address": "92 Nguyen Trai, Quan 5"
+        },
+        "expectation": "OK Report success and read back canceled with the original shipping address.",
+        "basis": "API §4.6 describes a status change; API §4.3 defines persisted shipping address",
+        "kind": "OK",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/9/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "id": 9,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "92 Nguyen Trai, Quan 5",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 9,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "92 Nguyen Trai, Quan 5",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-010": {
+      "id": "B-010",
+      "api": "B",
+      "technique": "State Persistence",
+      "title": "Preserve delivered order data on rejected cancellation",
+      "operation": "cancel",
+      "data": {
+        "state": "delivered",
+        "amount": 711231,
+        "address": "18 Fixture Avenue"
+      },
+      "expectation": "REJECT Report an appropriate error and preserve the prior state, total and address.",
+      "basis": "FR-10 terminal-state rejection; API §§4.3 and 4.6",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Delivered rejection must preserve status and order values, not merely return a client status.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-010",
+        "api": "B",
+        "technique": "State Persistence",
+        "title": "Preserve delivered order data on rejected cancellation",
+        "operation": "cancel",
+        "data": {
+          "state": "delivered",
+          "amount": 711231,
+          "address": "18 Fixture Avenue"
+        },
+        "expectation": "REJECT Report an appropriate error and preserve the prior state, total and address.",
+        "basis": "FR-10 terminal-state rejection; API §§4.3 and 4.6",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/10/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 2,
+          "before": {
+            "id": 10,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 711231,
+            "shipping_address": "18 Fixture Avenue",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 10,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 711231,
+            "shipping_address": "18 Fixture Avenue",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-011": {
+      "id": "B-011",
+      "api": "B",
+      "technique": "State Persistence",
+      "title": "Keep the canceled order record after cancellation",
+      "operation": "cancel",
+      "data": {
+        "state": "pending",
+        "address": "41 Fixture Court"
+      },
+      "expectation": "OK Verify the same order record still exists with unchanged order properties and status canceled. History API visibility is outside this case.",
+      "basis": "FR-11 confirms order history reports statuses; API §§4.4 and 4.6",
+      "kind": "OK",
+      "source": "INT-0003",
+      "audit": "INCOMPLETE",
+      "reason": "The first audit narrowed unsupported owner-history HTTP verification to the stored record inspected by this runner.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-011",
+        "api": "B",
+        "technique": "State Persistence",
+        "title": "Keep a canceled order in the owner's order records",
+        "operation": "cancel",
+        "data": {
+          "state": "pending",
+          "address": "41 Fixture Court"
+        },
+        "expectation": "OK Verify the same order remains visible in the owner's history as canceled.",
+        "basis": "FR-11 confirms order history reports statuses; API §§4.4 and 4.6",
+        "kind": "OK",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/11/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "id": 11,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "41 Fixture Court",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 11,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "41 Fixture Court",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-012": {
+      "id": "B-012",
+      "api": "B",
+      "technique": "State Isolation",
+      "title": "A later fixture remains independent of the selected fixture",
+      "operation": "cancel",
+      "data": {
+        "state": "pending",
+        "amount": 100503,
+        "address": "52 Fixture Avenue"
+      },
+      "expectation": "OK Create an independent pending order for the same fixture owner. The selected order is canceled and the control order remains pending.",
+      "basis": "API §4.6 targets one order ID",
+      "kind": "OK",
+      "source": "INT-0003",
+      "verifyPeer": true,
+      "audit": "INCOMPLETE",
+      "reason": "The prior correction materializes a separate control order. Verify the observed control comparison.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-012",
+        "api": "B",
+        "technique": "State Isolation",
+        "title": "A later fixture remains independent of the selected fixture",
+        "operation": "cancel",
+        "data": {
+          "state": "pending",
+          "amount": 100503,
+          "address": "52 Fixture Avenue"
+        },
+        "expectation": "OK Cancel the selected order and preserve the independently seeded state of the control order belonging to the same owner.",
+        "basis": "API §4.6 targets one order ID",
+        "kind": "OK",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/12/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "id": 12,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 100503,
+            "shipping_address": "52 Fixture Avenue",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 12,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 100503,
+            "shipping_address": "52 Fixture Avenue",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-013": {
+      "id": "B-013",
+      "api": "B",
+      "technique": "Authentication",
+      "title": "No Authorization header for an eligible owned fixture",
+      "operation": "anonymous",
+      "data": {
+        "state": "pending"
+      },
+      "expectation": "AUTH Reject the request and keep the existing order pending.",
+      "basis": "API §4 authenticated order operations; SEC-02",
+      "kind": "AUTH",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Use an eligible order to isolate missing authentication; no legitimate change is possible.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-013",
+        "api": "B",
+        "technique": "Authentication",
+        "title": "No Authorization header for an eligible owned fixture",
+        "operation": "anonymous",
+        "data": {
+          "state": "pending"
+        },
+        "expectation": "AUTH Reject the request and keep the existing order pending.",
+        "basis": "API §4 authenticated order operations; SEC-02",
+        "kind": "AUTH",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/14/cancel",
+          "studentId": "23120127",
+          "code": 401,
+          "durationMs": 2,
+          "before": {
+            "id": 14,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 14,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Unauthorized"
+          },
+          "responseError": "Unauthorized",
+          "businessChecks": [
+            "Persisted contract outcome: AUTH"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-014": {
+      "id": "B-014",
+      "api": "B",
+      "technique": "Authentication",
+      "title": "No Authorization header for a delivered fixture",
+      "operation": "anonymous",
+      "data": {
+        "state": "delivered"
+      },
+      "expectation": "AUTH Reject the request on the authentication boundary and keep the existing order delivered.",
+      "basis": "API §4 authenticated order operations; SEC-02",
+      "kind": "AUTH",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "A terminal order is still protected first; the request has no caller identity and the row remains unchanged.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-014",
+        "api": "B",
+        "technique": "Authentication",
+        "title": "No Authorization header for a delivered fixture",
+        "operation": "anonymous",
+        "data": {
+          "state": "delivered"
+        },
+        "expectation": "AUTH Reject the request on the authentication boundary and keep the existing order delivered.",
+        "basis": "API §4 authenticated order operations; SEC-02",
+        "kind": "AUTH",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/15/cancel",
+          "studentId": "23120127",
+          "code": 401,
+          "durationMs": 2,
+          "before": {
+            "id": 15,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 15,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Unauthorized"
+          },
+          "responseError": "Unauthorized",
+          "businessChecks": [
+            "Persisted contract outcome: AUTH"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-015": {
+      "id": "B-015",
+      "api": "B",
+      "technique": "Domain",
+      "title": "Known-absent order reference",
+      "operation": "cancel",
+      "data": {
+        "id": "unknown"
+      },
+      "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged.",
+      "basis": "API §4.6 targets an existing order",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "VALID",
+      "reason": "The controlled absent ID cannot cancel an order; do not infer exact 404 from the appendix.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-015",
+        "api": "B",
+        "technique": "Domain",
+        "title": "Known-absent order reference",
+        "operation": "cancel",
+        "data": {
+          "id": "unknown"
+        },
+        "expectation": "REJECT Report that the target cannot be canceled and preserve existing fixture orders.",
+        "basis": "API §4.6 targets an existing order",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/999999999/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 16,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 16,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-016": {
+      "id": "B-016",
+      "api": "B",
+      "technique": "Domain/BVA",
+      "title": "Zero ID with a verified absent fixture reference",
+      "operation": "cancel",
+      "data": {
+        "id": 0
+      },
+      "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged.",
+      "basis": "API §4.6 requires an actual order; zero asserted absent in fixture",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "VALID",
+      "reason": "Fixture zero is absent. The rejection follows absence rather than any undocumented numeric grammar.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-016",
+        "api": "B",
+        "technique": "Domain/BVA",
+        "title": "Zero ID with a verified absent fixture reference",
+        "operation": "cancel",
+        "data": {
+          "id": 0
+        },
+        "expectation": "REJECT Report client-visible failure and preserve seeded orders.",
+        "basis": "API §4.6 requires an actual order; zero asserted absent in fixture",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/0/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 17,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 17,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-017": {
+      "id": "B-017",
+      "api": "B",
+      "technique": "Domain",
+      "title": "Leading-zero spelling of the fixture ID",
+      "operation": "cancel",
+      "data": {
+        "id": "leading-zero",
+        "state": "confirmed"
+      },
+      "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
+      "basis": "API §4.6 gives no canonical identifier grammar",
+      "kind": "OBSERVE",
+      "source": "INT-0003",
+      "invariant": {
+        "acceptedState": "canceled"
+      },
+      "audit": "VALID",
+      "reason": "Canonical path spelling is open. Success must affect only the eligible normalized target; rejection leaves it unchanged.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-017",
+        "api": "B",
+        "technique": "Domain",
+        "title": "Leading-zero spelling of the fixture ID",
+        "operation": "cancel",
+        "data": {
+          "id": "leading-zero",
+          "state": "confirmed"
+        },
+        "expectation": "OBSERVE Record whether normalization selects the owned fixture or rejects the spelling, then verify actual state.",
+        "basis": "API §4.6 gives no canonical identifier grammar",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/018/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "id": 18,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 18,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Accepted cancel changes only the order status"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "B-018": {
+      "id": "B-018",
+      "api": "B",
+      "technique": "Domain",
+      "title": "Alphabetic order identifier",
+      "operation": "cancel",
+      "data": {
+        "id": "order"
+      },
+      "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
+      "basis": "API §4.6 gives no order ID type/grammar",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "VALID",
+      "reason": "Alphabetic syntax is unspecified; verify no fixture ID resolves and assert no order changed.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-018",
+        "api": "B",
+        "technique": "Domain",
+        "title": "Alphabetic order identifier",
+        "operation": "cancel",
+        "data": {
+          "id": "order"
+        },
+        "expectation": "OBSERVE Record client rejection shape or other behavior and corroborate that fixture orders were not changed.",
+        "basis": "API §4.6 gives no order ID type/grammar",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/order/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 19,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 19,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-019": {
+      "id": "B-019",
+      "api": "B",
+      "technique": "Domain",
+      "title": "Mixed digit and letter order identifier",
+      "operation": "cancel",
+      "data": {
+        "id": "1order"
+      },
+      "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
+      "basis": "API §4.6 gives no complete-input parsing rule",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "VALID",
+      "reason": "Prefix-like spelling is unspecified; enforce the known-absent invariant separately from parsing.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-019",
+        "api": "B",
+        "technique": "Domain",
+        "title": "Mixed digit and letter order identifier",
+        "operation": "cancel",
+        "data": {
+          "id": "1order"
+        },
+        "expectation": "OBSERVE Record how a nonnumeric suffix is handled and whether the selected fixture changes.",
+        "basis": "API §4.6 gives no complete-input parsing rule",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/1order/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 20,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 20,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-020": {
+      "id": "B-020",
+      "api": "B",
+      "technique": "Domain/BVA",
+      "title": "Digit string beyond ordinary integer precision",
+      "operation": "cancel",
+      "data": {
+        "id": "999999999999999999999999999999"
+      },
+      "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
+      "basis": "API §4.6 specifies neither identifier size nor overflow behavior",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "VALID",
+      "reason": "Unbounded identifier precision is unspecified; validate fixture absence and protect all seeded orders.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-020",
+        "api": "B",
+        "technique": "Domain/BVA",
+        "title": "Digit string beyond ordinary integer precision",
+        "operation": "cancel",
+        "data": {
+          "id": "999999999999999999999999999999"
+        },
+        "expectation": "OBSERVE Record error classification and check that no fixture was modified.",
+        "basis": "API §4.6 specifies neither identifier size nor overflow behavior",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 21,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 21,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-021": {
+      "id": "B-021",
+      "api": "B",
+      "technique": "Domain",
+      "title": "Exponent-looking order identifier syntax",
+      "operation": "cancel",
+      "data": {
+        "id": "2e3"
+      },
+      "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
+      "basis": "API §4.6 gives no supported number syntax",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "INCOMPLETE",
+      "reason": "The original distinguished exponent spelling but did not require proving no order changed. Verify both fixture absence and no writes.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-021",
+        "api": "B",
+        "technique": "Domain",
+        "title": "Exponent-looking order identifier syntax",
+        "operation": "cancel",
+        "data": {
+          "id": "2e3"
+        },
+        "expectation": "OBSERVE Record whether scientific-looking text is treated as a literal ID or normalized. Keep it absent under both interpretations.",
+        "basis": "API §4.6 gives no supported number syntax",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/2e3/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 22,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 22,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-022": {
+      "id": "B-022",
+      "api": "B",
+      "technique": "Domain/BVA",
+      "title": "Digit string at JavaScript safe-integer boundary",
+      "operation": "cancel",
+      "data": {
+        "id": "9007199254740991"
+      },
+      "expectation": "Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.",
+      "basis": "API §4.6 gives no identifier storage or precision constraints",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "VALID",
+      "reason": "Safe-integer edge is not a contract limit; known absence and unchanged orders are testable.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-022",
+        "api": "B",
+        "technique": "Domain/BVA",
+        "title": "Digit string at JavaScript safe-integer boundary",
+        "operation": "cancel",
+        "data": {
+          "id": "9007199254740991"
+        },
+        "expectation": "OBSERVE Record status family and verify existing fixture states. Keep the spelled value absent.",
+        "basis": "API §4.6 gives no identifier storage or precision constraints",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/9007199254740991/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 3,
+          "before": {
+            "id": 23,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 23,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-023": {
+      "id": "B-023",
+      "api": "B",
+      "technique": "Request Schema",
+      "title": "Explicit empty object on an eligible order",
+      "operation": "cancel",
+      "data": {
+        "state": "pending",
+        "body": {}
+      },
+      "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
+      "basis": "API §4.6 gives no request-body contract",
+      "kind": "OBSERVE",
+      "source": "INT-0003",
+      "invariant": {
+        "acceptedState": "canceled"
+      },
+      "audit": "VALID",
+      "reason": "Empty body-object policy is open. A success must cancel; a rejection must leave the order unchanged.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-023",
+        "api": "B",
+        "technique": "Request Schema",
+        "title": "Explicit empty object on an eligible order",
+        "operation": "cancel",
+        "data": {
+          "state": "pending",
+          "body": {}
+        },
+        "expectation": "OBSERVE Compare with the no-body baseline and record response and resulting state.",
+        "basis": "API §4.6 gives no request-body contract",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/24/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "id": 24,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 24,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "{}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Accepted cancel changes only the order status"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "B-024": {
+      "id": "B-024",
+      "api": "B",
+      "technique": "Request Schema",
+      "title": "Nonempty harmless object on an eligible order",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed",
+        "body": {
+          "note": "Fixture annotation"
+        }
+      },
+      "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
+      "basis": "API §4.6 defines no cancellation note or unknown-field policy",
+      "kind": "OBSERVE",
+      "source": "INT-0003",
+      "invariant": {
+        "acceptedState": "canceled"
+      },
+      "audit": "VALID",
+      "reason": "The note field is unspecified, but the status transition and no unintended change are still checkable.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-024",
+        "api": "B",
+        "technique": "Request Schema",
+        "title": "Nonempty harmless object on an eligible order",
+        "operation": "cancel",
+        "data": {
+          "state": "confirmed",
+          "body": {
+            "note": "Fixture annotation"
+          }
+        },
+        "expectation": "OBSERVE Record whether the extra field is ignored or causes rejection and verify actual state.",
+        "basis": "API §4.6 defines no cancellation note or unknown-field policy",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/25/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "id": 25,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 25,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "{\"note\":\"Fixture annotation\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Accepted cancel changes only the order status"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "B-025": {
+      "id": "B-025",
+      "api": "B",
+      "technique": "Request Schema",
+      "title": "Root JSON null",
+      "operation": "cancel",
+      "data": {
+        "state": "pending",
+        "body": null
+      },
+      "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
+      "basis": "API §4.6 gives no null-body semantics",
+      "kind": "OBSERVE",
+      "source": "INT-0003",
+      "invariant": {
+        "acceptedState": "canceled"
+      },
+      "audit": "VALID",
+      "reason": "Root-null parsing is unspecified. Separate representation acceptance from the order invariant.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-025",
+        "api": "B",
+        "technique": "Request Schema",
+        "title": "Root JSON null",
+        "operation": "cancel",
+        "data": {
+          "state": "pending",
+          "body": null
+        },
+        "expectation": "OBSERVE Record routing or parser response and verify whether state changed.",
+        "basis": "API §4.6 gives no null-body semantics",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/26/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 3,
+          "before": {
+            "id": 26,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 26,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "null",
+          "contentType": "text/html; charset=utf-8",
+          "businessChecks": [
+            "Unsuccessful request leaves the target unchanged"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "B-026": {
+      "id": "B-026",
+      "api": "B",
+      "technique": "Request Schema",
+      "title": "Root JSON array",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed",
+        "body": []
+      },
+      "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
+      "basis": "API §4.6 gives no JSON body type",
+      "kind": "OBSERVE",
+      "source": "INT-0003",
+      "invariant": {
+        "acceptedState": "canceled"
+      },
+      "audit": "VALID",
+      "reason": "Root-array parsing is unspecified. Verify canceled if accepted and unchanged if rejected.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-026",
+        "api": "B",
+        "technique": "Request Schema",
+        "title": "Root JSON array",
+        "operation": "cancel",
+        "data": {
+          "state": "confirmed",
+          "body": []
+        },
+        "expectation": "OBSERVE Record array acceptance or parser/route rejection and verify resulting state.",
+        "basis": "API §4.6 gives no JSON body type",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/27/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "id": 27,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 27,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "[]",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Accepted cancel changes only the order status"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "B-027": {
+      "id": "B-027",
+      "api": "B",
+      "technique": "Request Schema",
+      "title": "Root JSON scalar string",
+      "operation": "cancel",
+      "data": {
+        "state": "pending",
+        "body": "Fixture note"
+      },
+      "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
+      "basis": "API §4.6 gives no JSON scalar semantics",
+      "kind": "OBSERVE",
+      "source": "INT-0003",
+      "invariant": {
+        "acceptedState": "canceled"
+      },
+      "audit": "VALID",
+      "reason": "A scalar body may be rejected by the parser; a 2xx still entails cancellation of that eligible order.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-027",
+        "api": "B",
+        "technique": "Request Schema",
+        "title": "Root JSON scalar string",
+        "operation": "cancel",
+        "data": {
+          "state": "pending",
+          "body": "Fixture note"
+        },
+        "expectation": "OBSERVE Record scalar acceptance or parser/route rejection and verify resulting state.",
+        "basis": "API §4.6 gives no JSON scalar semantics",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/28/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 2,
+          "before": {
+            "id": 28,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 28,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "\"Fixture note\"",
+          "contentType": "text/html; charset=utf-8",
+          "businessChecks": [
+            "Unsuccessful request leaves the target unchanged"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "B-028": {
+      "id": "B-028",
+      "api": "B",
+      "technique": "State Guard",
+      "title": "Empty JSON object on a delivered order",
+      "operation": "cancel",
+      "data": {
+        "state": "delivered",
+        "body": {}
+      },
+      "expectation": "REJECT Report an appropriate error and preserve the delivered state regardless of the empty object.",
+      "basis": "FR-10 delivered terminal state; API §4.6 has no body-based exception",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Undocumented bodies cannot override the terminal delivered rule.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-028",
+        "api": "B",
+        "technique": "State Guard",
+        "title": "Empty JSON object on a delivered order",
+        "operation": "cancel",
+        "data": {
+          "state": "delivered",
+          "body": {}
+        },
+        "expectation": "REJECT Report an appropriate error and preserve the delivered state regardless of the empty object.",
+        "basis": "FR-10 delivered terminal state; API §4.6 has no body-based exception",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/29/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 2,
+          "before": {
+            "id": 29,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 29,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "{}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-029": {
+      "id": "B-029",
+      "api": "B",
+      "technique": "State Guard",
+      "title": "Harmless annotation on a canceled order",
+      "operation": "cancel",
+      "data": {
+        "state": "canceled",
+        "body": {
+          "note": "Fixture annotation"
+        }
+      },
+      "expectation": "REJECT Report an appropriate error and preserve canceled state regardless of the annotation.",
+      "basis": "FR-10 terminal and invalid-transition rules",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "An extra annotation cannot make a canceled order eligible again.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-029",
+        "api": "B",
+        "technique": "State Guard",
+        "title": "Harmless annotation on a canceled order",
+        "operation": "cancel",
+        "data": {
+          "state": "canceled",
+          "body": {
+            "note": "Fixture annotation"
+          }
+        },
+        "expectation": "REJECT Report an appropriate error and preserve canceled state regardless of the annotation.",
+        "basis": "FR-10 terminal and invalid-transition rules",
+        "kind": "REJECT",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/30/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 3,
+          "before": {
+            "id": 30,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 30,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "{\"note\":\"Fixture annotation\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-030": {
+      "id": "B-030",
+      "api": "B",
+      "technique": "Response Schema",
+      "title": "Record success response independently of state readback",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed",
+        "amount": 110091
+      },
+      "expectation": "The owned confirmed order must become canceled. Record and check the compatibility envelope independently.",
+      "basis": "API §4.6 documents target state without a success schema",
+      "kind": "OK",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "The original called for independent state confirmation. Wire its promised mutation check into the runner, alongside compatibility.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-030",
+        "api": "B",
+        "technique": "Response Schema",
+        "title": "Record success response independently of state readback",
+        "operation": "cancel",
+        "data": {
+          "state": "confirmed",
+          "amount": 110091
+        },
+        "expectation": "OBSERVE Capture exact status, media type and body keys/types. Independently confirm the resulting state.",
+        "basis": "API §4.6 documents target state without a success schema",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/31/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 7,
+          "before": {
+            "id": 31,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 110091,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 31,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 110091,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-031": {
+      "id": "B-031",
+      "api": "B",
+      "technique": "Response Schema",
+      "title": "Record the business-rule error envelope independently of state readback",
+      "operation": "cancel",
+      "data": {
+        "state": "delivered",
+        "amount": 110092
+      },
+      "expectation": "The delivered order must remain delivered and unchanged. Record and check the compatibility error envelope separately.",
+      "basis": "FR-10 requires an appropriate error; API §4.6 omits its schema",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "The original identified terminal-state evidence. Implement rejection and persistence independently from error keys.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-031",
+        "api": "B",
+        "technique": "Response Schema",
+        "title": "Record the business-rule error envelope independently of state readback",
+        "operation": "cancel",
+        "data": {
+          "state": "delivered",
+          "amount": 110092
+        },
+        "expectation": "OBSERVE Capture exact status, media type and error keys/types while independently checking terminal state.",
+        "basis": "FR-10 requires an appropriate error; API §4.6 omits its schema",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/32/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 2,
+          "before": {
+            "id": 32,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 110092,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 32,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 110092,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-032": {
+      "id": "B-032",
+      "api": "B",
+      "technique": "Response Schema",
+      "title": "Record authentication error structure",
+      "operation": "anonymous",
+      "data": {
+        "state": "confirmed",
+        "amount": 110093
+      },
+      "expectation": "Reject unauthenticated cancellation, preserve the confirmed order, and check compatibility shape separately.",
+      "basis": "API §4 requires authentication but has no exact error shape for this path",
+      "kind": "AUTH",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "No-token rejection is required by SEC-02. Assert it and unchanged state in the envelope probe.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-032",
+        "api": "B",
+        "technique": "Response Schema",
+        "title": "Record authentication error structure",
+        "operation": "anonymous",
+        "data": {
+          "state": "confirmed",
+          "amount": 110093
+        },
+        "expectation": "OBSERVE Capture exact HTTP status, content type, and response structure for the no-token rejection.",
+        "basis": "API §4 requires authentication but has no exact error shape for this path",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/33/cancel",
+          "studentId": "23120127",
+          "code": 401,
+          "durationMs": 1,
+          "before": {
+            "id": 33,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 110093,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 33,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 110093,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Unauthorized"
+          },
+          "responseError": "Unauthorized",
+          "businessChecks": [
+            "Persisted contract outcome: AUTH"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-033": {
+      "id": "B-033",
+      "api": "B",
+      "technique": "Response Schema",
+      "title": "Record response shape for a missing fixture without relying on message text",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed",
+        "id": "unknown",
+        "amount": 110094
+      },
+      "expectation": "The fixture's absent target cannot cancel another order. Verify the existing fixture remains unchanged and check compatibility shape separately.",
+      "basis": "API §4.6 omits missing-target response schema",
+      "kind": "REJECT",
+      "source": "INT-0003",
+      "verifyAbsent": true,
+      "audit": "INCOMPLETE",
+      "reason": "The original deferred missing-order rejection to a different case. This request must also reject and preserve all fixtures.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-033",
+        "api": "B",
+        "technique": "Response Schema",
+        "title": "Record response shape for a missing fixture without relying on message text",
+        "operation": "cancel",
+        "data": {
+          "state": "confirmed",
+          "id": "unknown",
+          "amount": 110094
+        },
+        "expectation": "OBSERVE Capture exact error fields and status family. The missing-order rejection itself is covered separately.",
+        "basis": "API §4.6 omits missing-target response schema",
+        "kind": "OBSERVE",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/999999999/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 34,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 110094,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 34,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 110094,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "allOrdersUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-034": {
+      "id": "B-034",
+      "api": "B",
+      "technique": "Security Review",
+      "title": "Inspect main cancellation route authentication",
+      "operation": "review",
+      "data": {
+        "state": "pending"
+      },
+      "expectation": "STATIC Verify that the route requires authenticated identity before loading or modifying orders.",
+      "basis": "API §4; SEC-02",
+      "kind": "STATIC",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Authentication middleware and JWT verification support a scoped static result, corroborated by no-token and invalid-token checks.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-034",
+        "api": "B",
+        "technique": "Security Review",
+        "title": "Inspect main cancellation route authentication",
+        "operation": "review",
+        "data": {
+          "state": "pending"
+        },
+        "expectation": "STATIC Verify that the route requires authenticated identity before loading or modifying orders.",
+        "basis": "API §4; SEC-02",
+        "kind": "STATIC",
+        "source": "INT-0003"
+      },
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "B-035": {
+      "id": "B-035",
+      "api": "B",
+      "technique": "Security Review",
+      "title": "Inspect scope of order retrieval by owner",
+      "operation": "review",
+      "data": {
+        "state": "confirmed"
+      },
+      "expectation": "STATIC Verify that the customer path restricts target lookup to the authenticated owner.",
+      "basis": "FR-10 owner cancellation and FR-11 own-order visibility",
+      "kind": "STATIC",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Lookup uses the signed-in owner's identity. B-107 exercises only positive authorized routing and a second owner's control row.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-035",
+        "api": "B",
+        "technique": "Security Review",
+        "title": "Inspect scope of order retrieval by owner",
+        "operation": "review",
+        "data": {
+          "state": "confirmed"
+        },
+        "expectation": "STATIC Verify that the customer path restricts target lookup to the authenticated owner.",
+        "basis": "FR-10 owner cancellation and FR-11 own-order visibility",
+        "kind": "STATIC",
+        "source": "INT-0003"
+      },
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "B-036": {
+      "id": "B-036",
+      "api": "B",
+      "technique": "Security Review",
+      "title": "Inspect parameter binding for the order lookup",
+      "operation": "review",
+      "data": {
+        "state": "shipping"
+      },
+      "expectation": "STATIC Verify that request-controlled IDs remain parameters in database operations.",
+      "basis": "SEC-05",
+      "kind": "STATIC",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Order lookup and update bind values separately. This is a defensive review of the selected path.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-036",
+        "api": "B",
+        "technique": "Security Review",
+        "title": "Inspect parameter binding for the order lookup",
+        "operation": "review",
+        "data": {
+          "state": "shipping"
+        },
+        "expectation": "STATIC Verify that request-controlled IDs remain parameters in database operations.",
+        "basis": "SEC-05",
+        "kind": "STATIC",
+        "source": "INT-0003"
+      },
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "B-037": {
+      "id": "B-037",
+      "api": "B",
+      "technique": "State Review",
+      "title": "Review the transition matrix against customer path and admin path",
+      "operation": "review",
+      "data": {
+        "state": "delivered"
+      },
+      "expectation": "STATIC Verify that the customer route implements the documented owner guards independently of admin status changes.",
+      "basis": "FR-10; API §§4.6 and 6.2",
+      "kind": "STATIC",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Document shipping behavior per actor and route. This selected ordinary-owner route fails B-003.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-037",
+        "api": "B",
+        "technique": "State Review",
+        "title": "Review the transition matrix against customer path and admin path",
+        "operation": "review",
+        "data": {
+          "state": "delivered"
+        },
+        "expectation": "STATIC Verify that the customer route implements the documented owner guards independently of admin status changes.",
+        "basis": "FR-10; API §§4.6 and 6.2",
+        "kind": "STATIC",
+        "source": "INT-0003"
+      },
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "B-038": {
+      "id": "B-038",
+      "api": "B",
+      "technique": "State Review",
+      "title": "Review cancelled-state verification and mutation order",
+      "operation": "review",
+      "data": {
+        "state": "canceled"
+      },
+      "expectation": "STATIC Verify the invalid-state return prevents a write and the success response follows a successful commit.",
+      "basis": "FR-10 invalid transition errors; API §4.6 actual state transition",
+      "kind": "STATIC",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Report terminal guard inspection separately from callback reliability; avoid inventing a database fault.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-038",
+        "api": "B",
+        "technique": "State Review",
+        "title": "Review cancelled-state verification and mutation order",
+        "operation": "review",
+        "data": {
+          "state": "canceled"
+        },
+        "expectation": "STATIC Verify the invalid-state return prevents a write and the success response follows a successful commit.",
+        "basis": "FR-10 invalid transition errors; API §4.6 actual state transition",
+        "kind": "STATIC",
+        "source": "INT-0003"
+      },
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "B-039": {
+      "id": "B-039",
+      "technique": "Authorized history and state integration",
+      "title": "Accepted cancellation remains visible in owner history",
+      "operation": "history-cancel",
+      "data": {
+        "state": "confirmed",
+        "amount": 217391
+      },
+      "kind": "OK",
+      "expectation": "Match the exact confirmed fixture in owner history; cancel it, independently verify the SQLite transition, then find the same record as canceled with its original total and order date.",
+      "basis": "FR-10; FR-11; API §§4.4 and 4.6",
+      "reason": "INT-0011 adds the actual history HTTP projection before and after a confirmed cancellation. B-011 checks only the retained SQLite order.",
+      "api": "B",
+      "source": "INT-0011",
+      "audit": "VALID",
+      "original": {
+        "id": "B-039",
+        "technique": "Authorized history and state integration",
+        "title": "Accepted cancellation remains visible in owner history",
+        "operation": "history-cancel",
+        "data": {
+          "state": "confirmed",
+          "amount": 217391
+        },
+        "kind": "OK",
+        "expectation": "Match the exact confirmed fixture in owner history; cancel it, independently verify the SQLite transition, then find the same record as canceled with its original total and order date.",
+        "basis": "FR-10; FR-11; API §§4.4 and 4.6",
+        "reason": "INT-0011 adds the actual history HTTP projection before and after a confirmed cancellation. B-011 checks only the retained SQLite order.",
+        "api": "B",
+        "source": "INT-0011"
+      },
+      "reviewer": "Student Proxy AI (Codex)",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/api/orders/my-orders",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 2,
+          "before": {
+            "id": 35,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 217391,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 35,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 217391,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "root": "array"
+          },
+          "businessChecks": [
+            "Owner history returns exactly one matching ID with expected status, total and date",
+            "History lookup preserves the independent order row"
+          ],
+          "ownerHistory": {
+            "id": 35,
+            "status": "confirmed",
+            "total_amount": 217391,
+            "created_at": "2026-12-06 04:37:34"
+          }
+        },
+        {
+          "phase": 2,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/35/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "id": 35,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 217391,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 35,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 217391,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        },
+        {
+          "phase": 3,
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/api/orders/my-orders",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 3,
+          "before": {
+            "id": 35,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 217391,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 35,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 217391,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "root": "array"
+          },
+          "businessChecks": [
+            "Owner history returns exactly one matching ID with expected status, total and date",
+            "History lookup preserves the independent order row"
+          ],
+          "ownerHistory": {
+            "id": 35,
+            "status": "canceled",
+            "total_amount": 217391,
+            "created_at": "2026-12-06 04:37:34"
+          }
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-040": {
+      "id": "B-040",
+      "technique": "Terminal state and authorized history integration",
+      "title": "Terminal refusal preserves the delivered order in owner history",
+      "operation": "history-cancel",
+      "data": {
+        "state": "delivered",
+        "amount": 217492
+      },
+      "kind": "REJECT",
+      "expectation": "Match the exact delivered fixture in owner history, reject cancellation, verify unchanged SQLite fields, and compare the same delivered order, total and order date in fresh owner history.",
+      "basis": "FR-10 final state; FR-11; API §§4.4 and 4.6",
+      "reason": "INT-0011 adds a before/after HTTP projection after refusal. B-004 checks the refusal and persisted order only.",
+      "api": "B",
+      "source": "INT-0011",
+      "audit": "VALID",
+      "original": {
+        "id": "B-040",
+        "technique": "Terminal state and authorized history integration",
+        "title": "Terminal refusal preserves the delivered order in owner history",
+        "operation": "history-cancel",
+        "data": {
+          "state": "delivered",
+          "amount": 217492
+        },
+        "kind": "REJECT",
+        "expectation": "Match the exact delivered fixture in owner history, reject cancellation, verify unchanged SQLite fields, and compare the same delivered order, total and order date in fresh owner history.",
+        "basis": "FR-10 final state; FR-11; API §§4.4 and 4.6",
+        "reason": "INT-0011 adds a before/after HTTP projection after refusal. B-004 checks the refusal and persisted order only.",
+        "api": "B",
+        "source": "INT-0011"
+      },
+      "reviewer": "Student Proxy AI (Codex)",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/api/orders/my-orders",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 3,
+          "before": {
+            "id": 36,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 217492,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 36,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 217492,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "root": "array"
+          },
+          "businessChecks": [
+            "Owner history returns exactly one matching ID with expected status, total and date",
+            "History lookup preserves the independent order row"
+          ],
+          "ownerHistory": {
+            "id": 36,
+            "status": "delivered",
+            "total_amount": 217492,
+            "created_at": "2026-12-06 04:37:34"
+          }
+        },
+        {
+          "phase": 2,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/36/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 1,
+          "before": {
+            "id": 36,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 217492,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 36,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 217492,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        },
+        {
+          "phase": 3,
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/api/orders/my-orders",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "id": 36,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 217492,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 36,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 217492,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "root": "array"
+          },
+          "businessChecks": [
+            "Owner history returns exactly one matching ID with expected status, total and date",
+            "History lookup preserves the independent order row"
+          ],
+          "ownerHistory": {
+            "id": 36,
+            "status": "delivered",
+            "total_amount": 217492,
+            "created_at": "2026-12-06 04:37:34"
+          }
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-101": {
+      "id": "B-101",
+      "api": "B",
+      "technique": "State and isolation",
+      "title": "Cancel a confirmed order while a second pending order remains untouched",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed",
+        "amount": 200123
+      },
+      "verifyPeer": true,
+      "kind": "OK",
+      "expectation": "OK Only the confirmed order becomes canceled; confirm the other order remains pending.",
+      "basis": "FR-10 and API §4.6 single-target mutation",
+      "reason": "INT-0003 has a pending selected/control pair, with no confirmed selected row against pending control.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/37/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 12,
+          "before": {
+            "id": 37,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200123,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 37,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200123,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-102": {
+      "id": "B-102",
+      "api": "B",
+      "technique": "State and isolation",
+      "title": "Keep an independent pending order unchanged when a delivered order is rejected",
+      "operation": "cancel",
+      "data": {
+        "state": "delivered"
+      },
+      "verifyPeer": true,
+      "kind": "REJECT",
+      "expectation": "REJECT Preserve both the delivered target and independent pending control.",
+      "basis": "FR-10 terminal guard and API §4.6 single-target mutation",
+      "reason": "INT-0003 tested rejections and isolation in separate cases.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/39/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 3,
+          "before": {
+            "id": 39,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 39,
+            "user_id": 2,
+            "status": "delivered",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-103": {
+      "id": "B-103",
+      "api": "B",
+      "technique": "State and persistence",
+      "title": "Verify the same order data across both confirmed cancel attempts",
+      "operation": "repeat",
+      "data": {
+        "state": "confirmed",
+        "amount": 200123,
+        "address": "Room 12, 91 Fixture Road"
+      },
+      "verifyPeer": true,
+      "kind": "REJECT",
+      "expectation": "REJECT First succeeds and second rejects; order data and independent control remain intact.",
+      "basis": "FR-10 valid confirmed transition followed by terminal rejection",
+      "reason": "INT-0003 repeated the transition without a non-default fixture and an independent control.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/41/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 8,
+          "before": {
+            "id": 41,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200123,
+            "shipping_address": "Room 12, 91 Fixture Road",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 41,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200123,
+            "shipping_address": "Room 12, 91 Fixture Road",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "peerUnchanged": true
+        },
+        {
+          "phase": 2,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/41/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 1,
+          "before": {
+            "id": 41,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200123,
+            "shipping_address": "Room 12, 91 Fixture Road",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 41,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200123,
+            "shipping_address": "Room 12, 91 Fixture Road",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Cannot cancel this order."
+          },
+          "responseError": "Cannot cancel this order.",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-104": {
+      "id": "B-104",
+      "api": "B",
+      "technique": "Identifier and isolation",
+      "title": "Reject an absent identifier with a live control order",
+      "operation": "cancel",
+      "data": {
+        "id": "unknown",
+        "state": "confirmed"
+      },
+      "verifyPeer": true,
+      "kind": "REJECT",
+      "expectation": "REJECT Preserve both addressable orders when the request targets a known absent identifier.",
+      "basis": "API §4.6 existing-target rule",
+      "reason": "INT-0003 did not seed and assert a separately tracked control in its absent-reference case.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/999999999/cancel",
+          "studentId": "23120127",
+          "code": 404,
+          "durationMs": 2,
+          "before": {
+            "id": 43,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 43,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Order not found"
+          },
+          "responseError": "Order not found",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-105": {
+      "id": "B-105",
+      "api": "B",
+      "technique": "Request schema",
+      "title": "Observe cancel with an explicit Boolean false body",
+      "operation": "cancel",
+      "data": {
+        "state": "confirmed",
+        "body": false
+      },
+      "kind": "OBSERVE",
+      "expectation": "Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.",
+      "basis": "API §4.6 does not define a cancellation request body",
+      "reason": "INT-0003 included string, null and array but omitted the Boolean class.",
+      "invariant": {
+        "acceptedState": "canceled"
+      },
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/45/cancel",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 2,
+          "before": {
+            "id": 45,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 45,
+            "user_id": 2,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "requestBody": "false",
+          "contentType": "text/html; charset=utf-8",
+          "businessChecks": [
+            "Unsuccessful request leaves the target unchanged"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "B-106": {
+      "id": "B-106",
+      "api": "B",
+      "operation": "cancel",
+      "technique": "Authentication",
+      "title": "Invalid credential rejected for an eligible order",
+      "data": {
+        "state": "pending"
+      },
+      "credential": "invalid",
+      "kind": "AUTH",
+      "expectation": "Reject a plainly invalid bearer credential and preserve the order.",
+      "basis": "SEC-02; API §4; FR-10",
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/46/cancel",
+          "studentId": "23120127",
+          "code": 403,
+          "durationMs": 2,
+          "before": {
+            "id": 46,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 46,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Forbidden"
+          },
+          "responseError": "Forbidden",
+          "businessChecks": [
+            "Persisted contract outcome: AUTH"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-107": {
+      "id": "B-107",
+      "api": "B",
+      "operation": "cancel",
+      "technique": "Ownership",
+      "title": "Second signed-in customer cancels their own confirmed order",
+      "data": {
+        "state": "confirmed"
+      },
+      "actor": "peer",
+      "kind": "OK",
+      "expectation": "Only the second customer's confirmed order moves to canceled. Verify another customer's pending order remains intact.",
+      "basis": "FR-10; FR-11; API §4.6",
+      "verifyPeer": true,
+      "peerDifferentOwner": true,
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/47/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "id": 47,
+            "user_id": 3,
+            "status": "confirmed",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "after": {
+            "id": 47,
+            "user_id": 3,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 04:37:34"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Order canceled successfully"
+          },
+          "responseMessage": "Order canceled successfully",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "B-108": {
+      "id": "B-108",
+      "api": "B",
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Review the order-address UI rendering surface",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "User-supplied order addresses are rendered as text in the reviewed admin surface.",
+      "basis": "SEC-04; adjacent UI using order data",
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    }
+  },
+  "infrastructure": [],
+  "newman": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 49,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 147,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 49,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 49,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 49,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 53,
+      "pending": 0,
+      "failed": 1
+    },
+    "testScripts": {
+      "total": 49,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 98,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "finished": "2026-12-06T04:37:39.254Z",
+  "totals": {
+    "PASS": 34,
+    "FAIL": 1,
+    "OBSERVED": 7,
+    "STATIC": 6,
+    "BLOCKED": 0
+  },
+  "compatibilityFailures": 0
+}

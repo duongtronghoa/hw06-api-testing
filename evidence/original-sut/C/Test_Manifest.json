@@ -1,0 +1,241 @@
+{
+  "scope": "C",
+  "sha256": "c7a15b2c4a565d9c48d625a4d5b66a598973958c099b4d537a3069b9e5efd364",
+  "cases": [
+    {
+      "id": "C-001",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-002",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-003",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-004",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-005",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-006",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-007",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-008",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-009",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-010",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-011",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-012",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-013",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-014",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-015",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-016",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-017",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-018",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-019",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-020",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-021",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-022",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-023",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-024",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-025",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-026",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-027",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-028",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-029",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-030",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-031",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-032",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-033",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-034",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-035",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-036",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-037",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-038",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-039",
+      "kind": "STATIC",
+      "requestCount": 0
+    },
+    {
+      "id": "C-040",
+      "kind": "STATIC",
+      "requestCount": 0
+    },
+    {
+      "id": "C-041",
+      "kind": "STATIC",
+      "requestCount": 0
+    },
+    {
+      "id": "C-101",
+      "kind": "OK",
+      "requestCount": 1
+    },
+    {
+      "id": "C-102",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-103",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-104",
+      "kind": "REJECT",
+      "requestCount": 1
+    },
+    {
+      "id": "C-105",
+      "kind": "OBSERVE",
+      "requestCount": 1
+    },
+    {
+      "id": "C-106",
+      "kind": "STATIC",
+      "requestCount": 0
+    }
+  ]
+}

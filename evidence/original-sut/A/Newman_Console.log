@@ -1,0 +1,97 @@
+EShop original 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T04:37:29.200Z | suite 7b2ea6cb04b330b3d0224f2c6d9f6b0e07abcf354296a9b9dd1f04d956ad56c3
+GET http://127.0.0.1:3000/api/categories HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+A-001 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-001 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-002 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-002 PASS
+A-003 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-003 PASS
+A-004 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-004 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-005 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-005 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-006 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-006 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-007 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-007 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-008 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-008 OBSERVED
+A-009 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-009 FAIL | FR-04 invalid populated phone persisted
+A-010 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-010 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-011 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-011 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-012 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-012 FAIL | FR-04 invalid populated phone persisted
+A-013 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-013 FAIL | FR-04 invalid populated phone persisted
+A-014 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-014 OBSERVED
+A-015 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-015 OBSERVED
+A-016 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-016 PASS
+A-017 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-017 PASS
+A-018 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-018 OBSERVED
+A-019 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-019 OBSERVED
+A-020 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-020 OBSERVED
+A-021 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-021 OBSERVED
+A-022 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-022 PASS
+A-023 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-023 OBSERVED
+A-024 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-024 OBSERVED
+A-025 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-025 OBSERVED
+A-026 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-026 OBSERVED
+A-027 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-027 OBSERVED
+A-028 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-028 OBSERVED
+A-029 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-029 OBSERVED
+A-030 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-030 OBSERVED
+A-031 PUT http://127.0.0.1:3000/api/users/me HTTP 400 X-Student-Id: 23120127
+A-031 OBSERVED
+A-032 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-032 PASS
+A-033 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-033 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-033 PASS
+A-034 PUT http://127.0.0.1:3000/api/users/me HTTP 401 X-Student-Id: 23120127
+A-034 PASS
+A-035 STATIC
+A-036 STATIC
+A-037 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-037 PASS
+A-038 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-038 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-101 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-101 PASS
+A-102 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-102 PASS
+A-103 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-103 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-104 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-104 PASS
+A-105 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-105 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-106 PUT http://127.0.0.1:3000/api/users/me HTTP 403 X-Student-Id: 23120127
+A-106 PASS
+A-107 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-107 PASS
+A-108 STATIC
+A-109 STATIC
+{"PASS":14,"FAIL":13,"OBSERVED":16,"STATIC":4,"BLOCKED":0}

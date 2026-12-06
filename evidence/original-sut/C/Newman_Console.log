@@ -1,0 +1,95 @@
+EShop original 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T04:37:39.800Z | suite c7a15b2c4a565d9c48d625a4d5b66a598973958c099b4d537a3069b9e5efd364
+GET http://127.0.0.1:3000/api/categories HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+C-001 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-001 PASS
+C-002 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-002 PASS
+C-003 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-003 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-004 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-004 PASS
+C-005 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-005 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-006 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-006 OBSERVED
+C-007 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-007 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-008 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-008 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-009 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-009 OBSERVED
+C-010 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-010 PASS
+C-011 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-011 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-012 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-012 PASS
+C-013 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-013 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-014 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-014 OBSERVED
+C-015 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-015 PASS
+C-016 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-016 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-017 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-017 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-018 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-018 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-019 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-019 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-020 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-020 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-021 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-021 PASS
+C-022 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-022 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-023 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-023 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-024 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-024 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-025 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-025 OBSERVED
+C-026 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-026 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-027 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-027 PASS
+C-028 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-028 PASS
+C-029 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-029 PASS
+C-030 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-030 OBSERVED
+C-031 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-031 OBSERVED
+C-032 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-032 OBSERVED
+C-033 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-033 OBSERVED
+C-034 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-034 PASS
+C-035 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-035 PASS
+C-036 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-036 OBSERVED
+C-037 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-037 PASS
+C-038 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-038 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-039 STATIC
+C-040 STATIC
+C-041 STATIC
+C-101 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-101 PASS
+C-102 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-102 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-103 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-103 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-104 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-104 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-105 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-105 OBSERVED
+C-106 STATIC
+{"PASS":14,"FAIL":19,"OBSERVED":10,"STATIC":4,"BLOCKED":0}

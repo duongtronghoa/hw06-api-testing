@@ -1,0 +1,1137 @@
+﻿newman
+
+HW06 EShop API testing
+
+□ A
+└ A-001 | Leading-zero phone of nine digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 22ms]
+  1. HTTP outcome REJECT
+
+└ A-002 | Leading-zero phone of ten digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-003 | Leading-zero phone of eleven digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-004 | Leading-zero phone of twelve digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  2. HTTP outcome REJECT
+
+└ A-005 | Ten-digit phone without leading zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  3. HTTP outcome REJECT
+
+└ A-006 | Alphabetic character inside phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  4. HTTP outcome REJECT
+
+└ A-007 | Separator inside phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  5. HTTP outcome REJECT
+
+└ A-008 | Non-ASCII phone digits after the leading zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-009 | Phone with outer whitespace
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-010 | Phone supplied as JSON number
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  6. HTTP outcome REJECT
+
+└ A-011 | Phone supplied as JSON boolean
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  7. HTTP outcome REJECT
+
+└ A-012 | Phone supplied as a singleton JSON array
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-013 | Phone supplied as a JSON object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-014 | Null phone in otherwise complete profile
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-015 | Empty phone in otherwise complete profile
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-016 | Profile name with Vietnamese accents
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OK
+
+└ A-017 | Profile name with standard apostrophe
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OK
+
+└ A-018 | Profile name at an exploratory long length
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-019 | Empty name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-020 | Null name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-021 | Numeric name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-022 | Shipping address with Vietnamese punctuation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OK
+
+└ A-023 | Empty shipping address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-024 | Null shipping address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-025 | Structured address instead of text
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-026 | Omit phone while updating name and address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-027 | Omit name while updating phone and address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ A-028 | Omit address while updating name and phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-029 | Submit empty JSON object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ A-030 | Submit JSON array instead of object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 8ms]
+  √  HTTP outcome OBSERVE
+
+└ A-031 | Submit JSON null at the root
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [400 Bad Request, 1.54kB, 3ms]
+  √  HTTP outcome OBSERVE
+
+└ A-032 | Overwrite all three stored profile fields
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 8ms]
+  √  HTTP outcome OK
+
+└ A-033 phase 1 | Repeat identical complete update
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-033 phase 2 | Repeat identical complete update
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 3ms]
+  √  HTTP outcome OK
+
+└ A-034 | Missing Authorization header
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [401 Unauthorized, 301B, 2ms]
+  √  HTTP outcome AUTH
+
+└ A-037 | Observe JSON and headers on successful baseline
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 7ms]
+  √  HTTP outcome OK
+  √  Compatibility only: baseline JSON schema
+
+└ A-038 | Observe error envelope for signed phone input
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  8. HTTP outcome REJECT
+
+└ A-101 | Preserve multiple leading zeros in a valid phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 7ms]
+  √  HTTP outcome OK
+
+└ A-102 | Change the name, shipping address and upper-bound phone together
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OK
+
+└ A-103 | Reject an internal newline in the phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  9. HTTP outcome REJECT
+
+└ A-104 | Preserve the independent fixture profile during a valid update
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-105 | Reject an invalid phone alongside two otherwise valid new fields
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+ 10. HTTP outcome REJECT
+
+└ A-106 | Invalid credential rejected without profile changes
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [403 Forbidden, 295B, 7ms]
+  √  HTTP outcome AUTH
+
+└ A-107 | Second signed-in customer updates only their own profile
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OK
+
+□ B
+└ B-001 | Cancel an owned pending order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1/cancel [200 OK, 308B, 9ms]
+  √  HTTP outcome OK
+
+└ B-002 | Cancel an owned confirmed order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/2/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OK
+
+└ B-003 | Reject owner cancellation once the order is shipping
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/3/cancel [200 OK, 308B, 6ms]
+ 11. HTTP outcome REJECT
+
+└ B-004 | Reject cancellation of an owned delivered order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/4/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-005 | Reject cancellation of an already canceled fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/5/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-006 phase 1 | Repeat cancellation after a pending order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/6/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OK
+
+└ B-006 phase 2 | Repeat cancellation after a pending order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/6/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-007 phase 1 | Repeat cancellation after a confirmed order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/7/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OK
+
+└ B-007 phase 2 | Repeat cancellation after a confirmed order is canceled
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/7/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-008 | Preserve the total during a successful cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/8/cancel [200 OK, 308B, 6ms]
+  √  HTTP outcome OK
+
+└ B-009 | Preserve the destination during a successful cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/9/cancel [200 OK, 308B, 6ms]
+  √  HTTP outcome OK
+
+└ B-010 | Preserve delivered order data on rejected cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/10/cancel [400 Bad Request, 313B, 1ms]
+  √  HTTP outcome REJECT
+
+└ B-011 | Keep the canceled order record after cancellation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/11/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OK
+
+└ B-012 | A later fixture remains independent of the selected fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/12/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OK
+
+└ B-013 | No Authorization header for an eligible owned fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/14/cancel [401 Unauthorized, 301B, 1ms]
+  √  HTTP outcome AUTH
+
+└ B-014 | No Authorization header for a delivered fixture
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/15/cancel [401 Unauthorized, 301B, 1ms]
+  √  HTTP outcome AUTH
+
+└ B-015 | Known-absent order reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-016 | Zero ID with a verified absent fixture reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/0/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-017 | Leading-zero spelling of the fixture ID
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/018/cancel [200 OK, 308B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ B-018 | Alphabetic order identifier
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/order/cancel [404 Not Found, 301B, 4ms]
+  √  HTTP outcome REJECT
+
+└ B-019 | Mixed digit and letter order identifier
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/1order/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-020 | Digit string beyond ordinary integer precision
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel [404 Not Found, 301B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-021 | Exponent-looking order identifier syntax
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/2e3/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-022 | Digit string at JavaScript safe-integer boundary
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/9007199254740991/cancel [404 Not Found, 301B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-023 | Explicit empty object on an eligible order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/24/cancel [200 OK, 308B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ B-024 | Nonempty harmless object on an eligible order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/25/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OBSERVE
+
+└ B-025 | Root JSON null
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/26/cancel [400 Bad Request, 1.54kB, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ B-026 | Root JSON array
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/27/cancel [200 OK, 308B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ B-027 | Root JSON scalar string
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/28/cancel [400 Bad Request, 1.57kB, 1ms]
+  √  HTTP outcome OBSERVE
+
+└ B-028 | Empty JSON object on a delivered order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/29/cancel [400 Bad Request, 313B, 4ms]
+  √  HTTP outcome REJECT
+
+└ B-029 | Harmless annotation on a canceled order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/30/cancel [400 Bad Request, 313B, 3ms]
+  √  HTTP outcome REJECT
+
+└ B-030 | Record success response independently of state readback
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/31/cancel [200 OK, 308B, 6ms]
+  √  HTTP outcome OK
+  √  Compatibility only: baseline JSON schema
+
+└ B-031 | Record the business-rule error envelope independently of state readback
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/32/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+  √  Compatibility only: baseline JSON schema
+
+└ B-032 | Record authentication error structure
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/33/cancel [401 Unauthorized, 301B, 1ms]
+  √  HTTP outcome AUTH
+  √  Compatibility only: baseline JSON schema
+
+└ B-033 | Record response shape for a missing fixture without relying on message text
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+  √  Compatibility only: baseline JSON schema
+
+└ B-039 phase 1 | Accepted cancellation remains visible in owner history
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 2ms]
+  √  HTTP outcome OK
+
+└ B-039 phase 2 | Accepted cancellation remains visible in owner history
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/35/cancel [200 OK, 308B, 5ms]
+  √  HTTP outcome OK
+
+└ B-039 phase 3 | Accepted cancellation remains visible in owner history
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 2ms]
+  √  HTTP outcome OK
+
+└ B-040 phase 1 | Terminal refusal preserves the delivered order in owner history
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 2ms]
+  √  HTTP outcome OK
+
+└ B-040 phase 2 | Terminal refusal preserves the delivered order in owner history
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/36/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-040 phase 3 | Terminal refusal preserves the delivered order in owner history
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  GET http://127.0.0.1:3000/api/orders/my-orders [200 OK, 6.82kB, 2ms]
+  √  HTTP outcome OK
+
+└ B-101 | Cancel a confirmed order while a second pending order remains untouched
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/37/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OK
+
+└ B-102 | Keep an independent pending order unchanged when a delivered order is rejected
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/39/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-103 phase 1 | Verify the same order data across both confirmed cancel attempts
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/41/cancel [200 OK, 308B, 6ms]
+  √  HTTP outcome OK
+
+└ B-103 phase 2 | Verify the same order data across both confirmed cancel attempts
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/41/cancel [400 Bad Request, 313B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-104 | Reject an absent identifier with a live control order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/999999999/cancel [404 Not Found, 301B, 2ms]
+  √  HTTP outcome REJECT
+
+└ B-105 | Observe cancel with an explicit Boolean false body
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/45/cancel [400 Bad Request, 1.55kB, 2ms]
+  √  HTTP outcome OBSERVE
+
+└ B-106 | Invalid credential rejected for an eligible order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/46/cancel [403 Forbidden, 295B, 1ms]
+  √  HTTP outcome AUTH
+
+└ B-107 | Second signed-in customer cancels their own confirmed order
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/orders/47/cancel [200 OK, 308B, 8ms]
+  √  HTTP outcome OK
+
+□ C
+└ C-001 | Product name has exactly 254 ASCII characters
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 6ms]
+  √  HTTP outcome OK
+
+└ C-002 | Product name has exactly 255 ASCII characters
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 4ms]
+  √  HTTP outcome OK
+
+└ C-003 | Product name has exactly 256 ASCII characters
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 16ms]
+ 12. HTTP outcome REJECT
+
+└ C-004 | Single-character product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 303B, 6ms]
+  √  HTTP outcome OK
+
+└ C-005 | Empty product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 13. HTTP outcome REJECT
+
+└ C-006 | Whitespace-only product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ C-007 | Missing product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 4ms]
+ 14. HTTP outcome REJECT
+
+└ C-008 | Null product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 10ms]
+ 15. HTTP outcome REJECT
+
+└ C-009 | JSON number used as a product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ C-010 | Unicode letters in product name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OK
+
+└ C-011 | Zero price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 16. HTTP outcome REJECT
+
+└ C-012 | Positive integer immediately above zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OK
+
+└ C-013 | Negative integer immediately below zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+ 17. HTTP outcome REJECT
+
+└ C-014 | Positive fractional price near zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ C-015 | Larger positive whole-unit price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OK
+
+└ C-016 | Valid-looking price expressed as JSON string
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 18. HTTP outcome REJECT
+
+└ C-017 | Boolean price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 19. HTTP outcome REJECT
+
+└ C-018 | Structured price object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 20. HTTP outcome REJECT
+
+└ C-019 | Missing price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 21. HTTP outcome REJECT
+
+└ C-020 | Null price
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+ 22. HTTP outcome REJECT
+
+└ C-021 | Associate a product with a different existing category
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OK
+
+└ C-022 | Reject an absent category reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+ 23. HTTP outcome REJECT
+
+└ C-023 | Missing category reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+ 24. HTTP outcome REJECT
+
+└ C-024 | Null category reference
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+ 25. HTTP outcome REJECT
+
+└ C-025 | Alternate JSON string encoding of an existing numeric category
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ C-026 | Fractional category reference absent from category fixtures
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 26. HTTP outcome REJECT
+
+└ C-027 | Omit only description
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+
+└ C-028 | Omit only image URL
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+
+└ C-029 | Supply only the three required fields
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OK
+
+└ C-030 | Explicit null description while providing a URL
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ C-031 | Explicit null image URL while providing a description
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ C-032 | Explicit empty description
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ C-033 | Relative image reference rather than an absolute URL
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ C-034 | Persist all five ordinary product fields together
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OK
+
+└ C-035 | Creation leaves the existing category list unchanged
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+  √  HTTP outcome OK
+
+└ C-036 | Same product name already exists
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 3ms]
+  √  HTTP outcome OBSERVE
+
+└ C-037 | Characterize response to a normal successful create
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OK
+  √  Compatibility only: baseline JSON schema
+
+└ C-038 | Characterize validation response with a rejection oracle
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 8ms]
+ 27. HTTP outcome REJECT
+
+└ C-101 | Combine a 255-character name with price one and category three
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 8ms]
+  √  HTTP outcome OK
+
+└ C-102 | Reject a 256-character name with positive price one
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+ 28. HTTP outcome REJECT
+
+└ C-103 | Reject an empty name and unknown category in the same create
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 7ms]
+ 29. HTTP outcome REJECT
+
+└ C-104 | Verify category-table integrity during a rejected create
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 5ms]
+ 30. HTTP outcome REJECT
+
+└ C-105 | Observe multibyte length at the inclusive business limit
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  POST http://127.0.0.1:3000/api/products [200 OK, 304B, 6ms]
+  √  HTTP outcome OBSERVE
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             136 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             136 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             272 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             142 │              30 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 12.5s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 35.46kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 1ms, max: 22ms, s.d.: 2ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                [39m
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 01.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-001 | Leading-zero phone of nine digits"                                
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 02.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-004 | Leading-zero phone of twelve digits"                              
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 03.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-005 | Ten-digit phone without leading zero"                             
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 04.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-006 | Alphabetic character inside phone"                                
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 05.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-007 | Separator inside phone"                                           
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 06.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-010 | Phone supplied as JSON number"                                    
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 07.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-011 | Phone supplied as JSON boolean"                                   
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 08.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-038 | Observe error envelope for signed phone input"                    
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 09.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-103 | Reject an internal newline in the phone"                          
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 10.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-105 | Reject an invalid phone alongside two otherwise valid new fields" 
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 11.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "B / B-003 | Reject owner cancellation once the order is shipping"             
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 12.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-003 | Product name has exactly 256 ASCII characters"                    
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 13.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-005 | Empty product name"                                               
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 14.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-007 | Missing product name"                                             
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 15.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-008 | Null product name"                                                
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 16.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-011 | Zero price"                                                       
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 17.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-013 | Negative integer immediately below zero"                          
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 18.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-016 | Valid-looking price expressed as JSON string"                     
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 19.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-017 | Boolean price"                                                    
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 20.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-018 | Structured price object"                                          
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 21.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-019 | Missing price"                                                    
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 22.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-020 | Null price"                                                       
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 23.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-022 | Reject an absent category reference"                              
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 24.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-023 | Missing category reference"                                       
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 25.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-024 | Null category reference"                                          
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 26.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-026 | Fractional category reference absent from category fixtures"      
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 27.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-038 | Characterize validation response with a rejection oracle"         
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 28.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-102 | Reject a 256-character name with positive price one"              
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 29.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-103 | Reject an empty name and unknown category in the same create"     
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 30.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "C / C-104 | Verify category-table integrity during a rejected create"         
+full { PASS: 62, FAIL: 33, OBSERVED: 33, STATIC: 14, BLOCKED: 0 }

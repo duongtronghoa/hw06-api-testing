@@ -1,0 +1,386 @@
+﻿newman
+
+HW06 EShop API testing
+
+□ A
+└ A-001 | Leading-zero phone of nine digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 22ms]
+  1. HTTP outcome REJECT
+
+└ A-002 | Leading-zero phone of ten digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OK
+
+└ A-003 | Leading-zero phone of eleven digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OK
+
+└ A-004 | Leading-zero phone of twelve digits
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  2. HTTP outcome REJECT
+
+└ A-005 | Ten-digit phone without leading zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  3. HTTP outcome REJECT
+
+└ A-006 | Alphabetic character inside phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  4. HTTP outcome REJECT
+
+└ A-007 | Separator inside phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  5. HTTP outcome REJECT
+
+└ A-008 | Non-ASCII phone digits after the leading zero
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-009 | Phone with outer whitespace
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-010 | Phone supplied as JSON number
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  6. HTTP outcome REJECT
+
+└ A-011 | Phone supplied as JSON boolean
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  7. HTTP outcome REJECT
+
+└ A-012 | Phone supplied as a singleton JSON array
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-013 | Phone supplied as a JSON object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-014 | Null phone in otherwise complete profile
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-015 | Empty phone in otherwise complete profile
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-016 | Profile name with Vietnamese accents
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-017 | Profile name with standard apostrophe
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-018 | Profile name at an exploratory long length
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ A-019 | Empty name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ A-020 | Null name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-021 | Numeric name
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-022 | Shipping address with Vietnamese punctuation
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-023 | Empty shipping address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-024 | Null shipping address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-025 | Structured address instead of text
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 7ms]
+  √  HTTP outcome OBSERVE
+
+└ A-026 | Omit phone while updating name and address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-027 | Omit name while updating phone and address
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-028 | Omit address while updating name and phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OBSERVE
+
+└ A-029 | Submit empty JSON object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ A-030 | Submit JSON array instead of object
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OBSERVE
+
+└ A-031 | Submit JSON null at the root
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [400 Bad Request, 1.54kB, 4ms]
+  √  HTTP outcome OBSERVE
+
+└ A-032 | Overwrite all three stored profile fields
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 8ms]
+  √  HTTP outcome OK
+
+└ A-033 phase 1 | Repeat identical complete update
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OK
+
+└ A-033 phase 2 | Repeat identical complete update
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 3ms]
+  √  HTTP outcome OK
+
+└ A-034 | Missing Authorization header
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [401 Unauthorized, 301B, 3ms]
+  √  HTTP outcome AUTH
+
+└ A-037 | Observe JSON and headers on successful baseline
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 7ms]
+  √  HTTP outcome OK
+  √  Compatibility only: baseline JSON schema
+
+└ A-038 | Observe error envelope for signed phone input
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 8ms]
+  8. HTTP outcome REJECT
+
+└ A-101 | Preserve multiple leading zeros in a valid phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OK
+
+└ A-102 | Change the name, shipping address and upper-bound phone together
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  HTTP outcome OK
+
+└ A-103 | Reject an internal newline in the phone
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 15ms]
+  9. HTTP outcome REJECT
+
+└ A-104 | Preserve the independent fixture profile during a valid update
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 8ms]
+  √  HTTP outcome OK
+
+└ A-105 | Reject an invalid phone alongside two otherwise valid new fields
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 4ms]
+ 10. HTTP outcome REJECT
+
+└ A-106 | Invalid credential rejected without profile changes
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [403 Forbidden, 295B, 2ms]
+  √  HTTP outcome AUTH
+
+└ A-107 | Second signed-in customer updates only their own profile
+  ┌
+  │ 'X-Student-Id: 23120127'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  HTTP outcome OK
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              44 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              44 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              88 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              45 │              10 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 3.9s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 2.47kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 2ms, max: 22ms, s.d.: 3ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                [39m
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 01.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-001 | Leading-zero phone of nine digits"                                
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 02.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-004 | Leading-zero phone of twelve digits"                              
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 03.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-005 | Ten-digit phone without leading zero"                             
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 04.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-006 | Alphabetic character inside phone"                                
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 05.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-007 | Separator inside phone"                                           
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 06.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-010 | Phone supplied as JSON number"                                    
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 07.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-011 | Phone supplied as JSON boolean"                                   
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 08.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-038 | Observe error envelope for signed phone input"                    
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 09.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-103 | Reject an internal newline in the phone"                          
+[90m     [39m[90m                [39m[90m                                                                                       [39m
+ 10.  AssertionError  HTTP outcome REJECT                                                                   
+                      expected 200 to be within 400..499                                                    
+                      at assertion:0 in test-script                                                         
+                      inside "A / A-105 | Reject an invalid phone alongside two otherwise valid new fields" 
+A { PASS: 14, FAIL: 13, OBSERVED: 16, STATIC: 4, BLOCKED: 0 }

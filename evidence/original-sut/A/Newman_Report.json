@@ -1,0 +1,3373 @@
+{
+  "suite": "A",
+  "started": "2026-12-06T04:37:29.200Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "upstreamCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "sutVariant": "original",
+  "suiteSha256": "7b2ea6cb04b330b3d0224f2c6d9f6b0e07abcf354296a9b9dd1f04d956ad56c3",
+  "node": "v25.9.0",
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/categories",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    }
+  ],
+  "cases": {
+    "A-001": {
+      "id": "A-001",
+      "api": "A",
+      "technique": "Domain/BVA",
+      "title": "Leading-zero phone of nine digits",
+      "operation": "put",
+      "data": {
+        "phone": "091234567"
+      },
+      "expectation": "REJECT Reject the nine-digit value and preserve the prior profile.",
+      "basis": "FR-04 phone lower length bound",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Nine decimal digits violates the inclusive lower limit; verify rejection and unchanged valid profile.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-001",
+        "api": "A",
+        "technique": "Domain/BVA",
+        "title": "Leading-zero phone of nine digits",
+        "operation": "put",
+        "data": {
+          "phone": "091234567"
+        },
+        "expectation": "REJECT Reject the nine-digit value and preserve the prior profile.",
+        "basis": "FR-04 phone lower length bound",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 22,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "091234567",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"091234567\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-002": {
+      "id": "A-002",
+      "api": "A",
+      "technique": "Domain/BVA",
+      "title": "Leading-zero phone of ten digits",
+      "operation": "put",
+      "data": {
+        "phone": "0901234567"
+      },
+      "expectation": "OK Succeed and preserve all ten digits on readback, including the leading zero.",
+      "basis": "FR-04 phone lower accepted length",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Ten digits with an initial zero meets the lower bound; the exact seeded update must persist.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-002",
+        "api": "A",
+        "technique": "Domain/BVA",
+        "title": "Leading-zero phone of ten digits",
+        "operation": "put",
+        "data": {
+          "phone": "0901234567"
+        },
+        "expectation": "OK Succeed and preserve all ten digits on readback, including the leading zero.",
+        "basis": "FR-04 phone lower accepted length",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0901234567",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0901234567\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-003": {
+      "id": "A-003",
+      "api": "A",
+      "technique": "Domain/BVA",
+      "title": "Leading-zero phone of eleven digits",
+      "operation": "put",
+      "data": {
+        "phone": "09012345678"
+      },
+      "expectation": "OK Succeed and preserve all eleven digits on readback, including the leading zero.",
+      "basis": "FR-04 phone upper accepted length",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Eleven digits meets the upper bound and must retain the leading zero on readback.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-003",
+        "api": "A",
+        "technique": "Domain/BVA",
+        "title": "Leading-zero phone of eleven digits",
+        "operation": "put",
+        "data": {
+          "phone": "09012345678"
+        },
+        "expectation": "OK Succeed and preserve all eleven digits on readback, including the leading zero.",
+        "basis": "FR-04 phone upper accepted length",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "09012345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"09012345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-004": {
+      "id": "A-004",
+      "api": "A",
+      "technique": "Domain/BVA",
+      "title": "Leading-zero phone of twelve digits",
+      "operation": "put",
+      "data": {
+        "phone": "090123456789"
+      },
+      "expectation": "REJECT Reject the twelve-digit value and preserve the prior profile.",
+      "basis": "FR-04 phone upper length bound",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Twelve digits exceeds the upper bound even with a valid prefix; verify no successful update.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-004",
+        "api": "A",
+        "technique": "Domain/BVA",
+        "title": "Leading-zero phone of twelve digits",
+        "operation": "put",
+        "data": {
+          "phone": "090123456789"
+        },
+        "expectation": "REJECT Reject the twelve-digit value and preserve the prior profile.",
+        "basis": "FR-04 phone upper length bound",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "090123456789",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"090123456789\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-005": {
+      "id": "A-005",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Ten-digit phone without leading zero",
+      "operation": "put",
+      "data": {
+        "phone": "1912345678"
+      },
+      "expectation": "REJECT Reject the nonzero prefix without modifying profile data.",
+      "basis": "FR-04 leading-zero requirement",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "A ten-digit value with nonzero initial digit fails the prefix constraint independently of length.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-005",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Ten-digit phone without leading zero",
+        "operation": "put",
+        "data": {
+          "phone": "1912345678"
+        },
+        "expectation": "REJECT Reject the nonzero prefix without modifying profile data.",
+        "basis": "FR-04 leading-zero requirement",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "1912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"1912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-006": {
+      "id": "A-006",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Alphabetic character inside phone",
+      "operation": "put",
+      "data": {
+        "phone": "091234A678"
+      },
+      "expectation": "REJECT Reject the embedded letter without modifying profile data.",
+      "basis": "FR-04 digits-only phone rule",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "A letter inside the value breaks the digit-only condition; no policy about outer trimming is relevant.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-006",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Alphabetic character inside phone",
+        "operation": "put",
+        "data": {
+          "phone": "091234A678"
+        },
+        "expectation": "REJECT Reject the embedded letter without modifying profile data.",
+        "basis": "FR-04 digits-only phone rule",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "091234A678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"091234A678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-007": {
+      "id": "A-007",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Separator inside phone",
+      "operation": "put",
+      "data": {
+        "phone": "09123-5678"
+      },
+      "expectation": "REJECT Reject the internal separator without modifying profile data.",
+      "basis": "FR-04 digits-only phone rule; internal punctuation cannot be trimmed",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "An internal separator makes the stored phone nonconforming; this differs from trim ambiguity.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-007",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Separator inside phone",
+        "operation": "put",
+        "data": {
+          "phone": "09123-5678"
+        },
+        "expectation": "REJECT Reject the internal separator without modifying profile data.",
+        "basis": "FR-04 digits-only phone rule; internal punctuation cannot be trimmed",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "09123-5678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"09123-5678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-008": {
+      "id": "A-008",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Non-ASCII phone digits after the leading zero",
+      "operation": "put",
+      "data": {
+        "phone": "0１２３４５６７８９"
+      },
+      "expectation": "If accepted, store a phone starting with 0 and containing 10–11 decimal digits. Observe the Unicode normalization policy.",
+      "basis": "FR-04 does not specify ASCII versus Unicode digit classes",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "shipping_address"
+        ],
+        "validPhone": true
+      },
+      "audit": "VALID",
+      "reason": "Unicode digit repertoire is unspecified. On success require a leading zero and 10–11 decimal digits; record canonicalization.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-008",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Non-ASCII phone digits after the leading zero",
+        "operation": "put",
+        "data": {
+          "phone": "0１２３４５６７８９"
+        },
+        "expectation": "OBSERVE Record whether the service accepts, normalizes or rejects these decimal digits.",
+        "basis": "FR-04 does not specify ASCII versus Unicode digit classes",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0１２３４５６７８９",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0１２３４５６７８９\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted shipping_address",
+            "Persisted scalar phone satisfies FR-04"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-009": {
+      "id": "A-009",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Phone with outer whitespace",
+      "operation": "put",
+      "data": {
+        "phone": " 0912345678 "
+      },
+      "expectation": "If accepted, persist a valid phone without surrounding whitespace. Rejection and trimming are both allowed; the stored invalid value is a failure.",
+      "basis": "FR-04 specifies a valid phone without defining normalization",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "shipping_address"
+        ],
+        "validPhone": true
+      },
+      "audit": "INCOMPLETE",
+      "reason": "Accept or trim remains unspecified. The original omitted a failure for persisting the literal spaces; assert validity of populated data.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-009",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Phone with outer whitespace",
+        "operation": "put",
+        "data": {
+          "phone": " 0912345678 "
+        },
+        "expectation": "OBSERVE Record whether surrounding spaces are rejected or normalized and read back the stored representation.",
+        "basis": "FR-04 specifies a valid phone without defining normalization",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": " 0912345678 ",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\" 0912345678 \",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted shipping_address",
+            "Persisted scalar phone satisfies FR-04"
+          ]
+        }
+      ],
+      "faults": [
+        "FR-04 invalid populated phone persisted"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-010": {
+      "id": "A-010",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Phone supplied as JSON number",
+      "operation": "put",
+      "data": {
+        "phone": 912345678
+      },
+      "expectation": "REJECT Reject the representation, which cannot preserve the required leading zero.",
+      "basis": "FR-04 phone representation and API §2.2 string example",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "The supplied number cannot encode the required leading zero; actual truncated-width data substantiates failure.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-010",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Phone supplied as JSON number",
+        "operation": "put",
+        "data": {
+          "phone": 912345678
+        },
+        "expectation": "REJECT Reject the representation, which cannot preserve the required leading zero.",
+        "basis": "FR-04 phone representation and API §2.2 string example",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":912345678,\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-011": {
+      "id": "A-011",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Phone supplied as JSON boolean",
+      "operation": "put",
+      "data": {
+        "phone": true
+      },
+      "expectation": "REJECT Reject a boolean as it cannot represent a conforming phone.",
+      "basis": "FR-04 phone rule; API §2.2 phone string example",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "A Boolean has no meaningful phone interpretation; both scalar representation and persisted length fail.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-011",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Phone supplied as JSON boolean",
+        "operation": "put",
+        "data": {
+          "phone": true
+        },
+        "expectation": "REJECT Reject a boolean as it cannot represent a conforming phone.",
+        "basis": "FR-04 phone rule; API §2.2 phone string example",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "1",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":true,\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-012": {
+      "id": "A-012",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Phone supplied as a singleton JSON array",
+      "operation": "put",
+      "data": {
+        "phone": [
+          "0912345678"
+        ]
+      },
+      "expectation": "If accepted, persist a valid scalar phone. Observe whether equivalent normalization or rejection is chosen.",
+      "basis": "API §2.2 shows a scalar string but gives no coercion policy",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "shipping_address"
+        ],
+        "validPhone": true
+      },
+      "audit": "VALID",
+      "reason": "Array normalization may be attempted; the original already named a valid scalar. Implement validation of the resulting phone.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-012",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Phone supplied as a singleton JSON array",
+        "operation": "put",
+        "data": {
+          "phone": [
+            "0912345678"
+          ]
+        },
+        "expectation": "OBSERVE Record rejection, coercion to the contained valid phone, or other persistence behavior.",
+        "basis": "API §2.2 shows a scalar string but gives no coercion policy",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "[object Object]",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":[\"0912345678\"],\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted shipping_address",
+            "Persisted scalar phone satisfies FR-04"
+          ]
+        }
+      ],
+      "faults": [
+        "FR-04 invalid populated phone persisted"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-013": {
+      "id": "A-013",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Phone supplied as a JSON object",
+      "operation": "put",
+      "data": {
+        "phone": {
+          "number": "0912345678"
+        }
+      },
+      "expectation": "If accepted, persist a valid scalar phone. Record coercion policy separately.",
+      "basis": "API §2.2 depicts a string and does not specify object coercion",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "shipping_address"
+        ],
+        "validPhone": true
+      },
+      "audit": "INCOMPLETE",
+      "reason": "Object handling is ambiguous, but the original readback lacked the populated-phone invariant. Stored object text is nonconforming.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-013",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Phone supplied as a JSON object",
+        "operation": "put",
+        "data": {
+          "phone": {
+            "number": "0912345678"
+          }
+        },
+        "expectation": "OBSERVE Record response and persisted data to determine object-shape handling.",
+        "basis": "API §2.2 depicts a string and does not specify object coercion",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "[object Object]",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":{\"number\":\"0912345678\"},\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted shipping_address",
+            "Persisted scalar phone satisfies FR-04"
+          ]
+        }
+      ],
+      "faults": [
+        "FR-04 invalid populated phone persisted"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-014": {
+      "id": "A-014",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Null phone in otherwise complete profile",
+      "operation": "put",
+      "data": {
+        "phone": null
+      },
+      "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.",
+      "basis": "FR-04 does not define clearing or nullability",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "shipping_address"
+        ],
+        "validPhone": true,
+        "allowClearedPhone": true
+      },
+      "audit": "VALID",
+      "reason": "Explicit null might clear the field; the source supplies no clear/required semantics. On success still match valid name/address.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-014",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Null phone in otherwise complete profile",
+        "operation": "put",
+        "data": {
+          "phone": null
+        },
+        "expectation": "OBSERVE Record rejection, clearing or preservation of phone.",
+        "basis": "FR-04 does not define clearing or nullability",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": null,
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":null,\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted shipping_address",
+            "Persisted scalar phone satisfies FR-04"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-015": {
+      "id": "A-015",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Empty phone in otherwise complete profile",
+      "operation": "put",
+      "data": {
+        "phone": ""
+      },
+      "expectation": "Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.",
+      "basis": "FR-04 does not define clearing semantics",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "shipping_address"
+        ],
+        "validPhone": true,
+        "allowClearedPhone": true
+      },
+      "audit": "VALID",
+      "reason": "Explicit empty string may represent clearing. Leave empty policy open and verify submitted companion fields.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-015",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Empty phone in otherwise complete profile",
+        "operation": "put",
+        "data": {
+          "phone": ""
+        },
+        "expectation": "OBSERVE Record whether the empty value is rejected or treated as clearing.",
+        "basis": "FR-04 does not define clearing semantics",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted shipping_address",
+            "Persisted scalar phone satisfies FR-04"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-016": {
+      "id": "A-016",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Profile name with Vietnamese accents",
+      "operation": "put",
+      "data": {
+        "name": "Nguyễn Minh Anh"
+      },
+      "expectation": "OK Succeed and read back the submitted name and other valid profile fields.",
+      "basis": "FR-04 editable full name; no alphabet restriction stated",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "FR-04 authorizes this ordinary Vietnamese name. Preserve the supplied Unicode value and other valid fields.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-016",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Profile name with Vietnamese accents",
+        "operation": "put",
+        "data": {
+          "name": "Nguyễn Minh Anh"
+        },
+        "expectation": "OK Succeed and read back the submitted name and other valid profile fields.",
+        "basis": "FR-04 editable full name; no alphabet restriction stated",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Nguyễn Minh Anh",
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Nguyễn Minh Anh\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-017": {
+      "id": "A-017",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Profile name with standard apostrophe",
+      "operation": "put",
+      "data": {
+        "name": "Anne O’Neill"
+      },
+      "expectation": "OK Succeed and read back the submitted full name.",
+      "basis": "FR-04 editable full name; ordinary name text",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "The apostrophe is a normal name character. Preserve its value and retain identity without inventing a character restriction.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-017",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Profile name with standard apostrophe",
+        "operation": "put",
+        "data": {
+          "name": "Anne O’Neill"
+        },
+        "expectation": "OK Succeed and read back the submitted full name.",
+        "basis": "FR-04 editable full name; ordinary name text",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Anne O’Neill",
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Anne O’Neill\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-018": {
+      "id": "A-018",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Profile name at an exploratory long length",
+      "operation": "put",
+      "data": {
+        "name": "Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu"
+      },
+      "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
+      "basis": "FR-04 gives no maximum name length",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "phone",
+          "shipping_address"
+        ]
+      },
+      "audit": "VALID",
+      "reason": "FR-04 gives no length maximum for names. Measure long-name behavior and verify the ordinary phone/address.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-018",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Profile name at an exploratory long length",
+        "operation": "put",
+        "data": {
+          "name": "Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu"
+        },
+        "expectation": "OBSERVE Record acceptance, truncation or rejection and the resulting name.",
+        "basis": "FR-04 gives no maximum name length",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 7,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu",
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted phone",
+            "Persisted shipping_address"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-019": {
+      "id": "A-019",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Empty name",
+      "operation": "put",
+      "data": {
+        "name": ""
+      },
+      "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
+      "basis": "FR-04 does not define empty name handling",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "phone",
+          "shipping_address"
+        ]
+      },
+      "audit": "VALID",
+      "reason": "Empty name policy is unspecified. Evaluate phone and address if accepted; record any name change.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-019",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Empty name",
+        "operation": "put",
+        "data": {
+          "name": ""
+        },
+        "expectation": "OBSERVE Record rejection, clearing or retention of the name.",
+        "basis": "FR-04 does not define empty name handling",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "",
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted phone",
+            "Persisted shipping_address"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-020": {
+      "id": "A-020",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Null name",
+      "operation": "put",
+      "data": {
+        "name": null
+      },
+      "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
+      "basis": "FR-04 does not define name nullability",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "phone",
+          "shipping_address"
+        ]
+      },
+      "audit": "VALID",
+      "reason": "Nullability of name is unspecified. Evaluate phone and address if accepted; record any clear.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-020",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Null name",
+        "operation": "put",
+        "data": {
+          "name": null
+        },
+        "expectation": "OBSERVE Record rejection, clearing or retention of the name.",
+        "basis": "FR-04 does not define name nullability",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": null,
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":null,\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted phone",
+            "Persisted shipping_address"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-021": {
+      "id": "A-021",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Numeric name",
+      "operation": "put",
+      "data": {
+        "name": 12345
+      },
+      "expectation": "Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.",
+      "basis": "API §2.2 shows a string example without formal type errors",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "phone",
+          "shipping_address"
+        ]
+      },
+      "audit": "VALID",
+      "reason": "API §2.2's string sample does not settle coercion of numeric name. Validate the supplied phone/address on success.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-021",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Numeric name",
+        "operation": "put",
+        "data": {
+          "name": 12345
+        },
+        "expectation": "OBSERVE Record rejection or coercion and verify actual stored representation.",
+        "basis": "API §2.2 shows a string example without formal type errors",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "12345",
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":12345,\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted phone",
+            "Persisted shipping_address"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-022": {
+      "id": "A-022",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Shipping address with Vietnamese punctuation",
+      "operation": "put",
+      "data": {
+        "shipping_address": "Căn 10B, 123 Lê Lợi, Q.1"
+      },
+      "expectation": "OK Succeed and read back the submitted address and other valid profile fields.",
+      "basis": "FR-04 editable default shipping address",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "The ordinary Vietnamese delivery address is in scope; assert persisted value and other supplied fields.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-022",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Shipping address with Vietnamese punctuation",
+        "operation": "put",
+        "data": {
+          "shipping_address": "Căn 10B, 123 Lê Lợi, Q.1"
+        },
+        "expectation": "OK Succeed and read back the submitted address and other valid profile fields.",
+        "basis": "FR-04 editable default shipping address",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0912345678",
+            "shipping_address": "Căn 10B, 123 Lê Lợi, Q.1",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"Căn 10B, 123 Lê Lợi, Q.1\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-023": {
+      "id": "A-023",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Empty shipping address",
+      "operation": "put",
+      "data": {
+        "shipping_address": ""
+      },
+      "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
+      "basis": "FR-04 does not define address clearing",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "phone"
+        ]
+      },
+      "audit": "VALID",
+      "reason": "FR-04 does not define clearing the address. On success validate provided phone/name and identity.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-023",
+        "api": "A",
+        "technique": "Domain",
+        "title": "Empty shipping address",
+        "operation": "put",
+        "data": {
+          "shipping_address": ""
+        },
+        "expectation": "OBSERVE Record whether the value is rejected or clears the previous address.",
+        "basis": "FR-04 does not define address clearing",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0912345678",
+            "shipping_address": "",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted phone"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-024": {
+      "id": "A-024",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Null shipping address",
+      "operation": "put",
+      "data": {
+        "shipping_address": null
+      },
+      "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
+      "basis": "FR-04 does not define address nullability",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "phone"
+        ]
+      },
+      "audit": "VALID",
+      "reason": "Address null semantics are unspecified; verify the other recognized successful changes.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-024",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Null shipping address",
+        "operation": "put",
+        "data": {
+          "shipping_address": null
+        },
+        "expectation": "OBSERVE Record whether the value is rejected or clears the previous address.",
+        "basis": "FR-04 does not define address nullability",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0912345678",
+            "shipping_address": null,
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":null}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted phone"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-025": {
+      "id": "A-025",
+      "api": "A",
+      "technique": "Domain/Schema",
+      "title": "Structured address instead of text",
+      "operation": "put",
+      "data": {
+        "shipping_address": {
+          "street": "101 Test Street",
+          "city": "HCMC"
+        }
+      },
+      "expectation": "Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.",
+      "basis": "API §2.2 depicts one string without a formal request schema",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "phone"
+        ]
+      },
+      "audit": "INCOMPLETE",
+      "reason": "The original checked only the ambiguous address conversion. Verify the unambiguous name and phone on acceptance.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-025",
+        "api": "A",
+        "technique": "Domain/Schema",
+        "title": "Structured address instead of text",
+        "operation": "put",
+        "data": {
+          "shipping_address": {
+            "street": "101 Test Street",
+            "city": "HCMC"
+          }
+        },
+        "expectation": "OBSERVE Record rejection or conversion and inspect only the persisted address field.",
+        "basis": "API §2.2 depicts one string without a formal request schema",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 7,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0912345678",
+            "shipping_address": "[object Object]",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":{\"street\":\"101 Test Street\",\"city\":\"HCMC\"}}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted phone"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-026": {
+      "id": "A-026",
+      "api": "A",
+      "technique": "Domain/State",
+      "title": "Omit phone while updating name and address",
+      "operation": "raw",
+      "data": {
+        "name": "No Phone Fixture",
+        "shipping_address": "11 Fixture Road"
+      },
+      "expectation": "Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately. A non-cleared phone must still satisfy FR-04.",
+      "basis": "API §2.2 does not document required fields or partial PUT",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "shipping_address"
+        ],
+        "validPhone": true,
+        "allowClearedPhone": true
+      },
+      "audit": "INCOMPLETE",
+      "reason": "Phone omission may clear the old value because full versus partial PUT is unstated. Verify the two supplied values independently.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-026",
+        "api": "A",
+        "technique": "Domain/State",
+        "title": "Omit phone while updating name and address",
+        "operation": "raw",
+        "data": {
+          "name": "No Phone Fixture",
+          "shipping_address": "11 Fixture Road"
+        },
+        "expectation": "OBSERVE Record whether request is rejected, phone retained or phone cleared.",
+        "basis": "API §2.2 does not document required fields or partial PUT",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "No Phone Fixture",
+            "phone": null,
+            "shipping_address": "11 Fixture Road",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"No Phone Fixture\",\"shipping_address\":\"11 Fixture Road\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted shipping_address",
+            "Persisted scalar phone satisfies FR-04"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-027": {
+      "id": "A-027",
+      "api": "A",
+      "technique": "Domain/State",
+      "title": "Omit name while updating phone and address",
+      "operation": "raw",
+      "data": {
+        "phone": "0912121212",
+        "shipping_address": "12 Fixture Road"
+      },
+      "expectation": "Observe name omission semantics. If accepted, verify the supplied phone and address and retain identity.",
+      "basis": "API §2.2 does not document required fields or partial PUT",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "phone",
+          "shipping_address"
+        ]
+      },
+      "audit": "INCOMPLETE",
+      "reason": "Omission of name is ambiguous. If the update succeeds the original overlooked the prescribed phone/address fixture values.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-027",
+        "api": "A",
+        "technique": "Domain/State",
+        "title": "Omit name while updating phone and address",
+        "operation": "raw",
+        "data": {
+          "phone": "0912121212",
+          "shipping_address": "12 Fixture Road"
+        },
+        "expectation": "OBSERVE Record whether request is rejected, name retained or name cleared.",
+        "basis": "API §2.2 does not document required fields or partial PUT",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": null,
+            "phone": "0912121212",
+            "shipping_address": "12 Fixture Road",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"phone\":\"0912121212\",\"shipping_address\":\"12 Fixture Road\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted phone",
+            "Persisted shipping_address"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-028": {
+      "id": "A-028",
+      "api": "A",
+      "technique": "Domain/State",
+      "title": "Omit address while updating name and phone",
+      "operation": "raw",
+      "data": {
+        "name": "No Address Fixture",
+        "phone": "0913131313"
+      },
+      "expectation": "Observe address omission semantics. If accepted, verify the supplied name and phone and retain identity.",
+      "basis": "API §2.2 does not document required fields or partial PUT",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": [
+          "name",
+          "phone"
+        ]
+      },
+      "audit": "INCOMPLETE",
+      "reason": "Omission of address is ambiguous. If accepted, verify the submitted name and valid phone.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-028",
+        "api": "A",
+        "technique": "Domain/State",
+        "title": "Omit address while updating name and phone",
+        "operation": "raw",
+        "data": {
+          "name": "No Address Fixture",
+          "phone": "0913131313"
+        },
+        "expectation": "OBSERVE Record whether request is rejected, address retained or address cleared.",
+        "basis": "API §2.2 does not document required fields or partial PUT",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "No Address Fixture",
+            "phone": "0913131313",
+            "shipping_address": null,
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"No Address Fixture\",\"phone\":\"0913131313\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained",
+            "Persisted name",
+            "Persisted phone"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-029": {
+      "id": "A-029",
+      "api": "A",
+      "technique": "Domain/State",
+      "title": "Submit empty JSON object",
+      "operation": "raw",
+      "data": {},
+      "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
+      "basis": "API §2.2 does not define minimum field count",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": []
+      },
+      "audit": "VALID",
+      "reason": "An empty object has unspecified PUT semantics; log clears explicitly, protect identity and require no write on rejection.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-029",
+        "api": "A",
+        "technique": "Domain/State",
+        "title": "Submit empty JSON object",
+        "operation": "raw",
+        "data": {},
+        "expectation": "OBSERVE Record whether update is rejected, is a no-op or clears profile fields.",
+        "basis": "API §2.2 does not define minimum field count",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": null,
+            "phone": null,
+            "shipping_address": null,
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-030": {
+      "id": "A-030",
+      "api": "A",
+      "technique": "Schema",
+      "title": "Submit JSON array instead of object",
+      "operation": "raw",
+      "data": [],
+      "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
+      "basis": "API §2.2 depicts a JSON object and does not specify parser error contract",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": []
+      },
+      "audit": "VALID",
+      "reason": "The root array differs from the illustrated object; record acceptance, protect the identity and capture all changed fields.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-030",
+        "api": "A",
+        "technique": "Schema",
+        "title": "Submit JSON array instead of object",
+        "operation": "raw",
+        "data": [],
+        "expectation": "OBSERVE Record HTTP status family, JSON media type or parser behavior and whether profile fields changed.",
+        "basis": "API §2.2 depicts a JSON object and does not specify parser error contract",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": null,
+            "phone": null,
+            "shipping_address": null,
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "[]",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Identity retained"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-031": {
+      "id": "A-031",
+      "api": "A",
+      "technique": "Schema",
+      "title": "Submit JSON null at the root",
+      "operation": "raw",
+      "data": null,
+      "expectation": "Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.",
+      "basis": "API §2.2 does not specify a null root or parser error envelope",
+      "kind": "OBSERVE",
+      "source": "INT-0002",
+      "invariant": {
+        "fields": []
+      },
+      "audit": "INCOMPLETE",
+      "reason": "The root null parser rejection is observable; the corrected wording preserves all profile state on rejection.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-031",
+        "api": "A",
+        "technique": "Schema",
+        "title": "Submit JSON null at the root",
+        "operation": "raw",
+        "data": null,
+        "expectation": "OBSERVE Record server response and verify whether the profile unchanged.",
+        "basis": "API §2.2 does not specify a null root or parser error envelope",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 400,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "null",
+          "contentType": "text/html; charset=utf-8",
+          "businessChecks": [
+            "Unsuccessful request leaves the target unchanged"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "OBSERVED",
+      "businessStatus": "PASS"
+    },
+    "A-032": {
+      "id": "A-032",
+      "api": "A",
+      "technique": "State",
+      "title": "Overwrite all three stored profile fields",
+      "operation": "put",
+      "data": {
+        "name": "Second Profile Name",
+        "phone": "0923456789",
+        "shipping_address": "88 New Fixture Avenue"
+      },
+      "expectation": "OK Succeed and read back all three new values against a seeded valid profile with different values.",
+      "basis": "FR-04 supports updates of the three fields",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Full overwrite of the three allowed fields is a direct FR-04 contract check with readback.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-032",
+        "api": "A",
+        "technique": "State",
+        "title": "Overwrite all three stored profile fields",
+        "operation": "put",
+        "data": {
+          "name": "Second Profile Name",
+          "phone": "0923456789",
+          "shipping_address": "88 New Fixture Avenue"
+        },
+        "expectation": "OK Succeed and read back all three new values against a seeded valid profile with different values.",
+        "basis": "FR-04 supports updates of the three fields",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 8,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Second Profile Name",
+            "phone": "0923456789",
+            "shipping_address": "88 New Fixture Avenue",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Second Profile Name\",\"phone\":\"0923456789\",\"shipping_address\":\"88 New Fixture Avenue\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-033": {
+      "id": "A-033",
+      "api": "A",
+      "technique": "State",
+      "title": "Repeat identical complete update",
+      "operation": "repeat",
+      "data": {
+        "name": "Repeated Profile",
+        "phone": "0945678901",
+        "shipping_address": "42 Repeat Fixture Street"
+      },
+      "expectation": "OK Both requests succeed. Snapshot all three stored fields after each and verify both match the submitted values.",
+      "basis": "FR-04 permits setting these fields; exact response idempotence unspecified",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "INCOMPLETE",
+      "reason": "Two valid writes must each persist the intended values. The original only checked readback of the second phase.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-033",
+        "api": "A",
+        "technique": "State",
+        "title": "Repeat identical complete update",
+        "operation": "repeat",
+        "data": {
+          "name": "Repeated Profile",
+          "phone": "0945678901",
+          "shipping_address": "42 Repeat Fixture Street"
+        },
+        "expectation": "OK Both requests succeed and the readback holds the submitted profile after the second request.",
+        "basis": "FR-04 permits setting these fields; exact response idempotence unspecified",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Repeated Profile",
+            "phone": "0945678901",
+            "shipping_address": "42 Repeat Fixture Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Repeated Profile\",\"phone\":\"0945678901\",\"shipping_address\":\"42 Repeat Fixture Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        },
+        {
+          "phase": 2,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 3,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Repeated Profile",
+            "phone": "0945678901",
+            "shipping_address": "42 Repeat Fixture Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Repeated Profile\",\"phone\":\"0945678901\",\"shipping_address\":\"42 Repeat Fixture Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-034": {
+      "id": "A-034",
+      "api": "A",
+      "technique": "Security",
+      "title": "Missing Authorization header",
+      "operation": "anonymous",
+      "data": {},
+      "expectation": "AUTH Request is rejected for missing authentication and the stored profile remains unchanged.",
+      "basis": "API §2 authentication requirement; SEC-02",
+      "kind": "AUTH",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Absent credentials exercise the SEC-02 gate; use a valid body to isolate authentication and verify unchanged state.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-034",
+        "api": "A",
+        "technique": "Security",
+        "title": "Missing Authorization header",
+        "operation": "anonymous",
+        "data": {},
+        "expectation": "AUTH Request is rejected for missing authentication and the stored profile remains unchanged.",
+        "basis": "API §2 authentication requirement; SEC-02",
+        "kind": "AUTH",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 401,
+          "durationMs": 3,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Unauthorized"
+          },
+          "responseError": "Unauthorized",
+          "businessChecks": [
+            "Persisted contract outcome: AUTH"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-035": {
+      "id": "A-035",
+      "api": "A",
+      "technique": "Security Review",
+      "title": "Inspect route authentication and own-record selection",
+      "operation": "review",
+      "data": {},
+      "expectation": "STATIC Verify protection by authenticated identity and the ownership condition in the write path.",
+      "basis": "FR-04 own-profile rule; SEC-02",
+      "kind": "STATIC",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Owner ID from verified request context and scoped write are static evidence; positive isolation supplement is A-107.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-035",
+        "api": "A",
+        "technique": "Security Review",
+        "title": "Inspect route authentication and own-record selection",
+        "operation": "review",
+        "data": {},
+        "expectation": "STATIC Verify protection by authenticated identity and the ownership condition in the write path.",
+        "basis": "FR-04 own-profile rule; SEC-02",
+        "kind": "STATIC",
+        "source": "INT-0002"
+      },
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "A-036": {
+      "id": "A-036",
+      "api": "A",
+      "technique": "Security Review",
+      "title": "Inspect the profile write allowlist",
+      "operation": "review",
+      "data": {},
+      "expectation": "STATIC Verify that the write path distinguishes permitted personal fields from privileged account attributes.",
+      "basis": "FR-04; SEC-06",
+      "kind": "STATIC",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "A source allowlist criterion is appropriate. It reports a control discrepancy without invoking privileged behavior.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-036",
+        "api": "A",
+        "technique": "Security Review",
+        "title": "Inspect the profile write allowlist",
+        "operation": "review",
+        "data": {},
+        "expectation": "STATIC Verify that the write path distinguishes permitted personal fields from privileged account attributes.",
+        "basis": "FR-04; SEC-06",
+        "kind": "STATIC",
+        "source": "INT-0002"
+      },
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "A-037": {
+      "id": "A-037",
+      "api": "A",
+      "technique": "Response Schema",
+      "title": "Observe JSON and headers on successful baseline",
+      "operation": "put",
+      "data": {},
+      "expectation": "A valid update succeeds and persists the three requested fields. Record and check the compatibility envelope separately.",
+      "basis": "API §2.2 has no exact success body or status",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "A complete accepted update requires persistence even when response schema is unspecified. Keep the shape as compatibility-only.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-037",
+        "api": "A",
+        "technique": "Response Schema",
+        "title": "Observe JSON and headers on successful baseline",
+        "operation": "put",
+        "data": {},
+        "expectation": "OBSERVE Record successful status, content type and response object keys separately from persisted profile data.",
+        "basis": "API §2.2 has no exact success body or status",
+        "kind": "OBSERVE",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 7,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-038": {
+      "id": "A-038",
+      "api": "A",
+      "technique": "Response Schema",
+      "title": "Observe error envelope for signed phone input",
+      "operation": "put",
+      "data": {
+        "phone": "+84912345678"
+      },
+      "expectation": "REJECT Reject international notation under the local leading-zero rule; record actual status, media type and response fields as observations.",
+      "basis": "FR-04 phone form; API §2.2 omits an exact error envelope",
+      "kind": "REJECT",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Signed international notation fails the documented local leading-zero form; no exact error envelope is required.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-038",
+        "api": "A",
+        "technique": "Response Schema",
+        "title": "Observe error envelope for signed phone input",
+        "operation": "put",
+        "data": {
+          "phone": "+84912345678"
+        },
+        "expectation": "REJECT Reject international notation under the local leading-zero rule; record actual status, media type and response fields as observations.",
+        "basis": "FR-04 phone form; API §2.2 omits an exact error envelope",
+        "kind": "REJECT",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 8,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "+84912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"+84912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-101": {
+      "id": "A-101",
+      "api": "A",
+      "technique": "Boundary and persistence",
+      "title": "Preserve multiple leading zeros in a valid phone",
+      "operation": "put",
+      "data": {
+        "phone": "0001234567"
+      },
+      "kind": "OK",
+      "expectation": "OK Preserve all digits as entered; FR-04 states no restriction on the second digit.",
+      "basis": "FR-04 phone form",
+      "reason": "Leading-zero count beyond one was absent from INT-0002's representatives.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0001234567",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0001234567\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-102": {
+      "id": "A-102",
+      "api": "A",
+      "technique": "Domain combination",
+      "title": "Change the name, shipping address and upper-bound phone together",
+      "operation": "put",
+      "data": {
+        "name": "Dương Minh",
+        "phone": "09700000001",
+        "shipping_address": "Unit 2 / 13 Test Road"
+      },
+      "kind": "OK",
+      "expectation": "OK All three independent valid values are present in the same stored profile.",
+      "basis": "FR-04 three writable fields",
+      "reason": "INT-0002 examined the 11-digit boundary and full overwrite in separate cases.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Dương Minh",
+            "phone": "09700000001",
+            "shipping_address": "Unit 2 / 13 Test Road",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Dương Minh\",\"phone\":\"09700000001\",\"shipping_address\":\"Unit 2 / 13 Test Road\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ]
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-103": {
+      "id": "A-103",
+      "api": "A",
+      "technique": "Domain",
+      "title": "Reject an internal newline in the phone",
+      "operation": "put",
+      "data": {
+        "phone": "09123\n45678"
+      },
+      "kind": "REJECT",
+      "expectation": "REJECT Do not persist a phone containing an internal line break.",
+      "basis": "FR-04 digits-only phone form",
+      "reason": "INT-0002 covered padding, letters and separators. It omitted an internal control character.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 15,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "09123\n45678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"09123\\n45678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-104": {
+      "id": "A-104",
+      "api": "A",
+      "technique": "State and integrity",
+      "title": "Preserve the independent fixture profile during a valid update",
+      "operation": "put",
+      "data": {
+        "name": "Independent Row Check"
+      },
+      "verifyPeer": true,
+      "kind": "OK",
+      "expectation": "OK Apply the update to the signed-in fixture; the independent profile snapshot remains equal.",
+      "basis": "FR-04 own-profile invariant",
+      "reason": "INT-0002 proposed a static predicate check and did not verify a nearby row during a legitimate update.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 8,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Independent Row Check",
+            "phone": "0912345678",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Independent Row Check\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-105": {
+      "id": "A-105",
+      "api": "A",
+      "technique": "Domain and state",
+      "title": "Reject an invalid phone alongside two otherwise valid new fields",
+      "operation": "put",
+      "data": {
+        "name": "Rejected Composite",
+        "phone": "098765432",
+        "shipping_address": "345 Test Avenue"
+      },
+      "kind": "REJECT",
+      "expectation": "REJECT Preserve the existing profile during rejection; verify all three fields.",
+      "basis": "FR-04 phone constraint; atomicity is a test design interpretation",
+      "reason": "INT-0002 changed the phone against a standard payload. Explicit composite input exercises rejection with two distinct intended writes.",
+      "source": "Student Proxy AI extension",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 4,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "Rejected Composite",
+            "phone": "098765432",
+            "shipping_address": "345 Test Avenue",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"Rejected Composite\",\"phone\":\"098765432\",\"shipping_address\":\"345 Test Avenue\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: REJECT"
+          ]
+        }
+      ],
+      "faults": [
+        "Profile snapshot differs from expected",
+        "HTTP outcome REJECT: expected 200 to be within 400..499"
+      ],
+      "compatibilityFaults": [],
+      "status": "FAIL",
+      "businessStatus": "FAIL"
+    },
+    "A-106": {
+      "id": "A-106",
+      "api": "A",
+      "operation": "put",
+      "technique": "Authentication",
+      "title": "Invalid credential rejected without profile changes",
+      "data": {},
+      "credential": "invalid",
+      "kind": "AUTH",
+      "expectation": "Reject a plainly invalid bearer credential and preserve both fixture profiles.",
+      "basis": "SEC-02; API §2; FR-04",
+      "verifyPeer": true,
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 403,
+          "durationMs": 2,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Fixture\",\"phone\":\"0912345678\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "error": "string"
+          },
+          "responseBody": {
+            "error": "Forbidden"
+          },
+          "responseError": "Forbidden",
+          "businessChecks": [
+            "Persisted contract outcome: AUTH"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-107": {
+      "id": "A-107",
+      "api": "A",
+      "operation": "put",
+      "technique": "Ownership",
+      "title": "Second signed-in customer updates only their own profile",
+      "data": {
+        "name": "HW06 Second Customer",
+        "phone": "0934567890"
+      },
+      "actor": "peer",
+      "kind": "OK",
+      "expectation": "The second customer's profile changes and the other fixture profiles remain unchanged.",
+      "basis": "FR-04; API §2.2",
+      "verifyPeer": true,
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 6,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "peer-test@eshop.invalid",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Second Customer",
+            "phone": "0934567890",
+            "shipping_address": "101 Test Street",
+            "email": "peer-test@eshop.invalid",
+            "role": "user"
+          },
+          "requestBody": "{\"name\":\"HW06 Second Customer\",\"phone\":\"0934567890\",\"shipping_address\":\"101 Test Street\"}",
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseBody": {
+            "message": "Profile updated"
+          },
+          "responseMessage": "Profile updated",
+          "businessChecks": [
+            "Persisted contract outcome: OK"
+          ],
+          "peerUnchanged": true
+        }
+      ],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "PASS",
+      "businessStatus": "PASS"
+    },
+    "A-108": {
+      "id": "A-108",
+      "api": "A",
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Check binding of profile write values",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "The reviewed profile write binds values separately from SQL text.",
+      "basis": "SEC-05; API §2.2",
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    },
+    "A-109": {
+      "id": "A-109",
+      "api": "A",
+      "operation": "review",
+      "technique": "Defensive source review",
+      "title": "Review UI rendering of the profile display name",
+      "data": {},
+      "kind": "STATIC",
+      "expectation": "User-supplied profile names are rendered as text in a related frontend surface.",
+      "basis": "SEC-04; related UI, separate from API §2.2",
+      "source": "Student Proxy remediation, reviewed with AI Testing Assistant",
+      "audit": "EXTENDED",
+      "requests": [],
+      "faults": [],
+      "compatibilityFaults": [],
+      "status": "STATIC"
+    }
+  },
+  "infrastructure": [],
+  "newman": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 44,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 132,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 44,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 44,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 44,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 45,
+      "pending": 0,
+      "failed": 10
+    },
+    "testScripts": {
+      "total": 44,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 88,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "finished": "2026-12-06T04:37:33.662Z",
+  "totals": {
+    "PASS": 14,
+    "FAIL": 13,
+    "OBSERVED": 16,
+    "STATIC": 4,
+    "BLOCKED": 0
+  },
+  "compatibilityFailures": 0
+}
