@@ -375,5 +375,13 @@
   "C-037": {
     "kind": "OK",
     "expectation": "A valid admin create succeeds and persists exactly one product with the submitted values. Record and check the compatibility envelope separately."
+  },
+  "B-015": {
+    "verifyAbsent": true,
+    "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged."
+  },
+  "B-016": {
+    "verifyAbsent": true,
+    "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged."
   }
 }

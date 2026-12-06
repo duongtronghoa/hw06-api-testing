@@ -265,7 +265,7 @@ async function run() {
   }
   await new Promise((accept, reject) => {
     const runner = newman.run({ collection,
-      environment, reporters: [], timeout: 45000, timeoutRequest: 5000,
+      environment, reporters: ['cli'], color: 'off', timeout: 45000, timeoutRequest: 5000,
     }, (error, summary) => {
       if (error || callbackError) return reject(error || callbackError);
       report.newman = summary.run.stats;

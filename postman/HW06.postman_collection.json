@@ -2815,7 +2815,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 targets an existing order. REJECT Report that the target cannot be canceled and preserve existing fixture orders."
+            "description": "API §4.6 targets an existing order. Reject the known-absent reference and verify all seeded order IDs and values are unchanged."
           }
         },
         {
@@ -2855,7 +2855,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/orders/{{fixtureOrderId}}/cancel",
-            "description": "API §4.6 requires an actual order; zero asserted absent in fixture. REJECT Report client-visible failure and preserve seeded orders."
+            "description": "API §4.6 requires an actual order; zero asserted absent in fixture. Reject the known-absent reference and verify all seeded order IDs and values are unchanged."
           }
         },
         {

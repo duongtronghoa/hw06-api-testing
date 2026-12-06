@@ -21,6 +21,7 @@ for (const scope of ['A','B','C','full']) {
   mkdirSync(tracked, { recursive: true });
   for (const ext of ['html','json']) copyFileSync(path + '/Newman_Report.' + ext, tracked + '/Newman_Report.' + ext);
   copyFileSync(path + '/Newman_Console.log', tracked + '/Newman_Console.log');
+  copyFileSync(path + '/Newman_CLI.log', tracked + '/Newman_CLI.log');
   summaries[scope] = report.totals;
 }
 for (const bug of bugs) {

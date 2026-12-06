@@ -457,10 +457,11 @@
     "data": {
       "id": "unknown"
     },
-    "expectation": "REJECT Report that the target cannot be canceled and preserve existing fixture orders.",
+    "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged.",
     "basis": "API §4.6 targets an existing order",
     "kind": "REJECT",
     "source": "INT-0003",
+    "verifyAbsent": true,
     "audit": "VALID",
     "reason": "The controlled absent ID cannot cancel an order; do not infer exact 404 from the appendix.",
     "reviewer": "Student Proxy AI (Codex)",
@@ -488,10 +489,11 @@
     "data": {
       "id": 0
     },
-    "expectation": "REJECT Report client-visible failure and preserve seeded orders.",
+    "expectation": "Reject the known-absent reference and verify all seeded order IDs and values are unchanged.",
     "basis": "API §4.6 requires an actual order; zero asserted absent in fixture",
     "kind": "REJECT",
     "source": "INT-0003",
+    "verifyAbsent": true,
     "audit": "VALID",
     "reason": "Fixture zero is absent. The rejection follows absence rather than any undocumented numeric grammar.",
     "reviewer": "Student Proxy AI (Codex)",
