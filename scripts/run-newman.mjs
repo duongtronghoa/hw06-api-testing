@@ -1,0 +1,312 @@
+import { copyFile, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { spawn } from 'node:child_process';
+import { DatabaseSync } from 'node:sqlite';
+import { once } from 'node:events';
+import { isDeepStrictEqual } from 'node:util';
+import newman from 'newman';
+import { baseline, makeCollection, readCases, requestBody } from './build-collection.mjs';
+
+const apis = ['A', 'B', 'C'];
+const sutCommit = '85af3ba875c88283615e22cb108f13e2fccaf0e9';
+const baseUrl = 'http://127.0.0.1:3000';
+const studentIdHeader = { 'X-Student-Id': '23120127' };
+const suite = process.argv[2] || 'full';
+if (![...apis, 'full', 'demo'].includes(suite)) throw new Error('Unknown suite ' + suite);
+const output = join('output', 'execution', suite);
+await mkdir(output, { recursive: true });
+const all = (apis.includes(suite) ? [suite] : apis).flatMap(readCases);
+const config = JSON.parse(readFileSync('cases/demo.json', 'utf8'));
+const tests = suite === 'demo' ? all.filter(test => config.ids.includes(test.id)) : all;
+if (!tests.length || (suite === 'demo' && tests.length !== config.ids.length)) throw new Error('Missing cases');
+
+const report = {
+  suite, started: new Date().toISOString(), baseUrl, sutCommit, node: process.version,
+  steps: [], cases: {}, infrastructure: [],
+};
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+const tmp = await mkdtemp(join(tmpdir(), 'hw06-eshop-'));
+let child;
+let db;
+
+async function call(method, url, payload) {
+  const response = await fetch(baseUrl + url, {
+    method,
+    headers: { ...studentIdHeader, ...(payload ? { 'Content-Type': 'application/json' } : {}) },
+    body: payload && JSON.stringify(payload),
+    signal: AbortSignal.timeout(2000),
+  });
+  const data = await response.json();
+  report.steps.push({ method, url: baseUrl + url, studentId: '23120127', status: response.status });
+  return { code: response.status, data };
+}
+
+function waitForListener() {
+  return new Promise((accept, reject) => {
+    const timer = setTimeout(() => reject(new Error('SUT listener timeout')), 15000);
+    child.once('error', error => { clearTimeout(timer); reject(error); });
+    child.once('exit', code => { clearTimeout(timer); reject(new Error('SUT exited with code ' + code)); });
+    child.stdout.on('data', chunk => {
+      if (!/3000/.test(String(chunk))) return;
+      clearTimeout(timer);
+      accept();
+    });
+  });
+}
+
+async function login(email) {
+  const row = db.prepare('SELECT id, email, password FROM users WHERE email = ?').get(email);
+  if (!row) throw new Error('Missing seeded fixture account');
+  const response = await call('POST', '/api/login', { email: row.email, password: row.password });
+  if (response.code !== 200 || !response.data.token) throw new Error('Fixture login failed');
+  return { id: row.id, token: response.data.token };
+}
+
+const wait = milliseconds => new Promise(done => setTimeout(done, milliseconds));
+async function prepare() {
+  for (const file of ['server.js', 'database.js']) await copyFile(join('.sut', 'backend', file), join(tmp, file));
+  await symlink(resolve('.sut/backend/node_modules'), join(tmp, 'node_modules'), 'junction');
+  child = spawn(process.execPath, ['--require', resolve('scripts/loopback.cjs'), join(tmp, 'server.js')],
+    { cwd: tmp, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+  child.stderr.resume();
+  await waitForListener();
+  let ready = false;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    try {
+      const health = await call('GET', '/api/categories');
+      ready = health.code === 200 && Array.isArray(health.data) && health.data.length >= 3;
+    } catch {}
+    if (ready) break;
+    await wait(150);
+  }
+  if (!ready) throw new Error('Seed data never became ready');
+  db = new DatabaseSync(join(tmp, 'database.sqlite'), { timeout: 2000 });
+  return { user: await login('test@eshop.com'), admin: await login('admin@eshop.com') };
+}
+
+function prepareFixture(test, user) {
+  if (test.api === 'A') {
+    db.prepare('UPDATE users SET name=?, phone=?, shipping_address=? WHERE id=?')
+      .run('HW06 Prior', '09876543210', '99 Prior Street', user.id);
+    if (test.verifyPeer) {
+      return { profilePeer: db.prepare('SELECT id,name,phone,shipping_address FROM users WHERE id!=? ORDER BY id').all(user.id) };
+    }
+  }
+  if (test.api === 'B') {
+    const data = test.data || {};
+    const status = data.state || 'pending';
+    const row = db.prepare('INSERT INTO orders(user_id,total_amount,status,shipping_address) VALUES(?,?,?,?)')
+      .run(user.id, data.amount ?? 200000, status, data.address ?? '201 Fixture Street');
+    const id = Number(row.lastInsertRowid);
+    let routeId = data.id ?? id;
+    if (routeId === 'leading-zero') routeId = '0' + id;
+    if (routeId === 'unknown') routeId = 999999999;
+    const fixture = { id, routeId: encodeURIComponent(String(routeId)) };
+    if (test.verifyPeer) {
+      const peer = db.prepare('INSERT INTO orders(user_id,total_amount,status,shipping_address) VALUES(?,?,?,?)')
+        .run(user.id, 500000, 'pending', '202 Independent Order');
+      fixture.orderPeer = db.prepare('SELECT id,status FROM orders WHERE id=?').get(peer.lastInsertRowid);
+    }
+    return fixture;
+  }
+  const fixture = {};
+  if (test.api === 'C' && test.operation === 'duplicate') {
+    const body = requestBody(test);
+    const earlier = db.prepare('INSERT INTO products(name,price,category_id) VALUES(?,?,?)')
+      .run(body.name, body.price + 1, body.category_id);
+    fixture.priorProduct = db.prepare('SELECT id,name,price,category_id FROM products WHERE id=?').get(earlier.lastInsertRowid);
+  }
+  if (test.verifyCategories) fixture.categories = db.prepare('SELECT id,name FROM categories ORDER BY id').all();
+  return fixture;
+}
+
+function capture(test, user, fixture, start) {
+  if (test.api === 'A') {
+    return db.prepare('SELECT name, phone, shipping_address, email, role FROM users WHERE id=?').get(user.id);
+  }
+  if (test.api === 'B') {
+    return db.prepare('SELECT id,user_id,status,total_amount,shipping_address,created_at FROM orders WHERE id=?').get(fixture.id);
+  }
+  if (start) return db.prepare('SELECT max(id) AS maxId FROM products').get().maxId || 0;
+  return db.prepare('SELECT id,name,price,description,imageUrl,category_id FROM products WHERE id>? ORDER BY id').all(fixture.before);
+}
+
+function persisted(test, phase, before, after) {
+  if (test.kind === 'OBSERVE') return [];
+  if (test.api === 'B') {
+    const shouldCancel = test.kind === 'OK' || test.operation === 'repeat';
+    const expected = { ...before, status: shouldCancel ? 'canceled' : before.status };
+    return isDeepStrictEqual({ ...after }, expected) ? [] : ['Unexpected order state or other order fields changed'];
+  }
+  if (test.api === 'A') {
+    const updated = test.kind === 'OK' ? requestBody(test) : {};
+    const target = { ...before, ...updated };
+    return isDeepStrictEqual({ ...after }, target) ? [] : ['Profile snapshot differs from expected'];
+  }
+  if (test.kind === 'REJECT') return after.length === 0 ? [] : ['Rejected product created a database row'];
+  const effective = { ...after[0] };
+  delete effective.id;
+  const body = requestBody(test);
+  const expected = Object.fromEntries(Object.keys(baseline.C).map(key => [key, body[key] ?? null]));
+  return after.length === 1 && isDeepStrictEqual(effective, expected)
+    ? [] : ['Created product count or fields differ from expected'];
+}
+
+function shape(response) {
+  let body;
+  try { body = response.json(); } catch {}
+  return {
+    contentType: response.headers.get('Content-Type'),
+    responseFields: body && Object.fromEntries(Object.entries(body).map(([key, value]) =>
+      [key, value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value])),
+    responseMessage: typeof body?.message === 'string' ? body.message : undefined,
+    responseError: typeof body?.error === 'string' ? body.error : undefined,
+  };
+}
+
+async function run() {
+  const { user, admin } = await prepare();
+  const lookup = new Map(tests.map(test => [test.id, test]));
+  const fixtures = new Map();
+  const collection = makeCollection(tests, suite === 'demo' && config.injectFailure);
+  for (const row of collection.item.find(folder => folder.name === 'B')?.item ?? []) {
+    const id = row.name.split(' ')[0];
+    if (!fixtures.has(id)) {
+      const test = lookup.get(id);
+      const fixture = prepareFixture(test, user);
+      fixture.before = capture(test, user, fixture, true);
+      fixtures.set(id, fixture);
+    }
+    row.request.url = row.request.url.replace('{{fixtureOrderId}}', fixtures.get(id).routeId);
+  }
+  let callbackError;
+  const idFor = cursor => cursor.item.name.split(' ')[0];
+  const phaseFor = name => Number(name.match(/ phase (\d)/)?.[1] || 1);
+  const handle = handler => (error, args) => {
+    if (callbackError) return;
+    try { handler(error, args); } catch (failure) { callbackError = failure; }
+  };
+  const environment = { values: [
+    { key: 'baseUrl', value: baseUrl },
+    { key: 'userToken', value: user.token },
+    { key: 'adminToken', value: admin.token },
+  ] };
+  for (const test of tests) report.cases[test.id] = { ...test, requests: [], faults: [], status: test.kind === 'STATIC' ? 'STATIC' : 'BLOCKED' };
+  await new Promise((accept, reject) => {
+    const runner = newman.run({ collection,
+      environment, reporters: [], timeout: 45000, timeoutRequest: 5000,
+    }, (error, summary) => {
+      if (error || callbackError) return reject(error || callbackError);
+      report.newman = summary.run.stats;
+      accept();
+    });
+    runner.on('beforeItem', handle((error, args) => {
+      if (error) throw error;
+      const id = idFor(args);
+      if (fixtures.has(id)) return;
+      const test = lookup.get(id);
+      const fixture = prepareFixture(test, user);
+      fixture.before = capture(test, user, fixture, true);
+      fixtures.set(id, fixture);
+    }));
+    runner.on('request', handle((error, args) => {
+      const test = lookup.get(idFor(args));
+      const fixture = fixtures.get(test.id);
+      const result = report.cases[test.id];
+      if (error) {
+        result.faults.push(String(error.message || error));
+        return;
+      }
+      const phase = phaseFor(args.item.name);
+      const actual = capture(test, user, fixture, false);
+      const path = test.api === 'B' ? '/api/orders/' + fixture.routeId + '/cancel' : args.request.url.getPath();
+      const sentId = args.request.headers.get('X-Student-Id');
+      const request = { phase, method: args.request.method, url: baseUrl + path, studentId: sentId,
+        code: args.response.code, durationMs: args.response.responseTime, before: fixture.before, after: actual,
+        ...shape(args.response) };
+      result.requests.push(request);
+      if (sentId !== '23120127') result.faults.push('Missing student ID header');
+      result.faults.push(...persisted(test, phase, fixture.before, actual));
+      if (fixture.profilePeer) {
+        const peer = db.prepare('SELECT id,name,phone,shipping_address FROM users WHERE id!=? ORDER BY id').all(user.id);
+        if (!isDeepStrictEqual(fixture.profilePeer, peer)) result.faults.push('Independent profile changed');
+      }
+      if (fixture.orderPeer) {
+        const peer = db.prepare('SELECT id,status FROM orders WHERE id=?').get(fixture.orderPeer.id);
+        if (!isDeepStrictEqual(fixture.orderPeer, peer)) result.faults.push('Independent order changed');
+      }
+      if (fixture.categories) {
+        const afterCategories = db.prepare('SELECT id,name FROM categories ORDER BY id').all();
+        request.categoriesChanged = !isDeepStrictEqual(fixture.categories, afterCategories);
+        if (request.categoriesChanged) result.faults.push('Category snapshot changed');
+      }
+      if (fixture.priorProduct) {
+        request.priorProductBefore = fixture.priorProduct;
+        request.priorProductAfter = db.prepare('SELECT id,name,price,category_id FROM products WHERE id=?')
+          .get(fixture.priorProduct.id);
+      }
+    }));
+    runner.on('assertion', handle((error, args) => {
+      if (error) report.cases[idFor(args)].faults.push(args.assertion + ': ' + error.message);
+    }));
+  });
+  for (const row of Object.values(report.cases)) {
+    if (!row.requests.length) continue;
+    row.status = row.faults.length ? 'FAIL' : row.kind === 'OBSERVE' ? 'OBSERVED' : 'PASS';
+  }
+}
+
+try {
+  await run();
+} catch (error) {
+  report.infrastructure.push(error.message);
+  process.stderr.write(error.message + '\n');
+} finally {
+  db?.close();
+  if (child && child.exitCode === null) {
+    child.kill();
+    await once(child, 'exit').catch(() => {});
+  }
+  await rm(tmp, { recursive: true, force: true, maxRetries: 3, retryDelay: 150 });
+}
+
+report.finished = new Date().toISOString();
+const rows = Object.values(report.cases);
+report.totals = Object.fromEntries(['PASS','FAIL','OBSERVED','STATIC','BLOCKED'].map(status =>
+  [status, rows.filter(row => row.status === status).length]));
+await writeFile(join(output, 'Newman_Report.json'), JSON.stringify(report, null, 2) + '\n');
+const log = [
+  'EShop ' + sutCommit + ' | ' + baseUrl + ' | ' + report.started,
+  ...report.steps.map(step => step.method + ' ' + step.url + ' HTTP ' + step.status + ' X-Student-Id: ' + step.studentId),
+  ...rows.flatMap(row => [
+    ...row.requests.map(req => row.id + ' ' + req.method + ' ' + req.url + ' HTTP ' + req.code + ' X-Student-Id: ' + req.studentId),
+    row.id + ' ' + row.status + (row.faults.length ? ' | ' + row.faults.join(' | ') : ''),
+  ]),
+  ...report.infrastructure, JSON.stringify(report.totals),
+].join('\n');
+await writeFile(join(output, 'Newman_Console.log'), log + '\n');
+const htmlRows = rows.map(row => {
+  const observed = row.requests.map(req => req.method + ' ' + req.url + ' → HTTP ' + req.code +
+    ' (' + req.durationMs + ' ms)\n' + (req.responseMessage || req.responseError || '') +
+    '\nBefore: ' + JSON.stringify(req.before) + '\nAfter: ' + JSON.stringify(req.after) +
+    '\nResponse fields: ' + JSON.stringify(req.responseFields || {})).join('\n\n');
+  return '<tr id="' + escape(row.id) + '"><td>' + escape(row.id) + '</td><td>' + escape(row.title) +
+    '</td><td>' + escape(row.expectation) + '</td><td><b class="' + row.status + '">' + row.status +
+    '</b><pre>' + escape(observed || 'No HTTP request') + '</pre>' + escape(row.faults.join(' | ')) + '</td></tr>';
+}).join('\n');
+const style = 'body{font:15px system-ui;color:#10263b;margin:2rem}table{border-collapse:collapse;width:100%}' +
+  'td,th{border:1px solid #ccd7df;padding:10px;text-align:left;vertical-align:top}th{background:#ebf2f6}' +
+  'pre{white-space:pre-wrap;overflow-wrap:anywhere}.FAIL{color:#a51d2a}.PASS{color:#146544}.STATIC,.OBSERVED{color:#534d83}';
+await writeFile(join(output, 'Newman_Report.html'), '<!doctype html><html lang="en"><meta charset="UTF-8">' +
+  '<title>EShop Newman report</title><style>' + style + '</style><body><h1>EShop Newman report</h1><p>' +
+  escape(suite + ' | ' + baseUrl + ' | ' + report.started + ' | X-Student-Id: 23120127') +
+  '</p><p>Upstream: ' + sutCommit + '</p><p>' + escape(JSON.stringify(report.totals)) +
+  '</p><p>' + escape(report.infrastructure.join(' | ')) +
+  '</p><table><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Newman and persisted result</th></tr></thead><tbody>' +
+  htmlRows + '</tbody></table></body></html>');
+console.log(suite, report.totals);
+process.exitCode = report.totals.FAIL || report.totals.BLOCKED || report.infrastructure.length ? 1 : 0;

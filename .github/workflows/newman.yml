@@ -1,0 +1,34 @@
+name: EShop Newman
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [demo, full]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Restore pinned SUT
+        run: |
+          git clone --quiet https://github.com/ttbhanh/eshop-sut.git .sut
+          git -C .sut checkout --quiet 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          npm ci --prefix .sut/backend
+          npm ci
+      - name: Execute Newman and verify persisted state
+        run: node scripts/run-newman.mjs ${{ matrix.suite }}
+      - name: Upload Newman evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-${{ matrix.suite }}
+          path: output/execution/${{ matrix.suite }}
+          if-no-files-found: warn
