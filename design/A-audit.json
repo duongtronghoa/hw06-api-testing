@@ -1,0 +1,160 @@
+{
+  "A-001": {
+    "verdict": "VALID",
+    "reason": "Nine is one below the specified 10-digit lower limit."
+  },
+  "A-002": {
+    "verdict": "VALID",
+    "reason": "Ten is the inclusive lower boundary and a stored string preserves its leading zero."
+  },
+  "A-003": {
+    "verdict": "VALID",
+    "reason": "Eleven is the inclusive upper boundary; readback guards against truncation."
+  },
+  "A-004": {
+    "verdict": "VALID",
+    "reason": "Twelve is one above the maximum; the supplied prefix is valid."
+  },
+  "A-005": {
+    "verdict": "VALID",
+    "reason": "A 10-digit value isolates the invalid initial digit."
+  },
+  "A-006": {
+    "verdict": "VALID",
+    "reason": "The input has one non-digit within an otherwise local format; it fails the documented domain."
+  },
+  "A-007": {
+    "verdict": "VALID",
+    "reason": "The separator replaces a digit position and is not outer whitespace."
+  },
+  "A-008": {
+    "verdict": "VALID",
+    "reason": "Unicode decimal digits are a reasonable exploratory partition; the contract provides no exact character class."
+  },
+  "A-009": {
+    "verdict": "VALID",
+    "reason": "Whitespace normalization is unspecified. A documented rejection would not be assumed."
+  },
+  "A-010": {
+    "verdict": "VALID",
+    "reason": "The concrete JSON numeric value lacks a leading zero when treated as decimal."
+  },
+  "A-011": {
+    "verdict": "VALID",
+    "reason": "A boolean cannot itself be a sequence of 10 or 11 phone digits."
+  },
+  "A-012": {
+    "verdict": "VALID",
+    "reason": "Coercion of a JSON array into one valid scalar is undocumented."
+  },
+  "A-013": {
+    "verdict": "VALID",
+    "reason": "The example is a scalar string; structured nested input has no formal error contract."
+  },
+  "A-014": {
+    "verdict": "VALID",
+    "reason": "Nullability is absent, so this records the stored result only."
+  },
+  "A-015": {
+    "verdict": "VALID",
+    "reason": "The brief provides a positive phone constraint but does not define clearing behavior."
+  },
+  "A-016": {
+    "verdict": "VALID",
+    "reason": "Ordinary Vietnamese name text is appropriate to the domain; compare persisted content."
+  },
+  "A-017": {
+    "verdict": "VALID",
+    "reason": "An apostrophe in a name is ordinary input, and no character restrictions are specified."
+  },
+  "A-018": {
+    "verdict": "VALID",
+    "reason": "No documented name limit exists; recording truncation or acceptance is appropriate."
+  },
+  "A-019": {
+    "verdict": "VALID",
+    "reason": "No named constraint establishes whether the empty name should clear the field."
+  },
+  "A-020": {
+    "verdict": "VALID",
+    "reason": "Nullability for name is unspecified."
+  },
+  "A-021": {
+    "verdict": "VALID",
+    "reason": "The string request example is not a formal contract for coercion or its rejection."
+  },
+  "A-022": {
+    "verdict": "VALID",
+    "reason": "Address writes are explicit in FR-04, with no punctuation rule."
+  },
+  "A-023": {
+    "verdict": "VALID",
+    "reason": "Clearing a saved address is unspecified."
+  },
+  "A-024": {
+    "verdict": "VALID",
+    "reason": "No documented nullable rule defines the address outcome."
+  },
+  "A-025": {
+    "verdict": "VALID",
+    "reason": "Structured address has no specified mechanics or error envelope."
+  },
+  "A-026": {
+    "verdict": "VALID",
+    "reason": "Phone omission tests a legitimate partial-write ambiguity."
+  },
+  "A-027": {
+    "verdict": "VALID",
+    "reason": "Name omission needs an independent full prior profile to distinguish preservation from clearing."
+  },
+  "A-028": {
+    "verdict": "VALID",
+    "reason": "Address omission is a separate optionality question."
+  },
+  "A-029": {
+    "verdict": "VALID",
+    "reason": "An empty object isolates minimum request field count ambiguity."
+  },
+  "A-030": {
+    "verdict": "VALID",
+    "reason": "The array is valid JSON but differs from the request example; no exact parser contract is available."
+  },
+  "A-031": {
+    "verdict": "INCOMPLETE",
+    "reason": "The outcome text has a grammatical error and can be read as requiring preservation despite its exploratory classification.",
+    "correction": {
+      "expectation": "OBSERVE Record the response and any resulting profile change without assuming the parser or no-op behavior."
+    }
+  },
+  "A-032": {
+    "verdict": "VALID",
+    "reason": "Use distinct before-and-after values to prove all three changes."
+  },
+  "A-033": {
+    "verdict": "INCOMPLETE",
+    "reason": "The text verifies readback only at the end. Newman and the independent snapshot should verify both phases.",
+    "correction": {
+      "expectation": "OK Both requests succeed. Snapshot all three stored fields after each and verify both match the submitted values."
+    }
+  },
+  "A-034": {
+    "verdict": "VALID",
+    "reason": "An empty credential on an otherwise normal request directly checks the required authentication gate."
+  },
+  "A-035": {
+    "verdict": "VALID",
+    "reason": "Inspect route and DB identity selection without sending cross-account requests."
+  },
+  "A-036": {
+    "verdict": "VALID",
+    "reason": "Read the write allowlist and analyze against SEC-06 defensively."
+  },
+  "A-037": {
+    "verdict": "VALID",
+    "reason": "Baseline schema is an observation of keys/media type because the response is unspecified."
+  },
+  "A-038": {
+    "verdict": "VALID",
+    "reason": "The international format directly violates the documented leading-zero form for this API."
+  }
+}
