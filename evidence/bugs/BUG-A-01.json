@@ -3,7 +3,7 @@
   "caseId": "A-001",
   "suite": "full",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
-  "started": "2026-12-06T03:29:44.279Z",
+  "started": "2026-12-06T03:35:09.769Z",
   "requirement": "FR-04; API §2.2",
   "expectation": "REJECT Reject the nine-digit value and preserve the prior profile.",
   "observations": [
@@ -13,7 +13,7 @@
       "url": "http://127.0.0.1:3000/api/users/me",
       "studentId": "23120127",
       "code": 200,
-      "durationMs": 42,
+      "durationMs": 19,
       "before": {
         "name": "HW06 Prior",
         "phone": "09876543210",

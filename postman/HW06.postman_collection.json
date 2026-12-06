@@ -1724,7 +1724,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
+                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{\"type\":\"string\"}},\"additionalProperties\":false});",
+                  "});"
                 ]
               }
             }
@@ -3353,7 +3357,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
+                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{\"type\":\"string\"}},\"additionalProperties\":false});",
+                  "});"
                 ]
               }
             }
@@ -3393,7 +3401,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
+                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}},\"additionalProperties\":false});",
+                  "});"
                 ]
               }
             }
@@ -3433,7 +3445,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
+                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}},\"additionalProperties\":false});",
+                  "});"
                 ]
               }
             }
@@ -3469,7 +3485,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
+                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}},\"additionalProperties\":false});",
+                  "});"
                 ]
               }
             }
@@ -5490,7 +5510,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "const code = pm.response.code;",
-                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});"
+                  "pm.test('HTTP outcome OBSERVE', () => {pm.expect(code).to.be.within(100, 599);});",
+                  "pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "  pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}},\"additionalProperties\":false});",
+                  "});"
                 ]
               }
             }

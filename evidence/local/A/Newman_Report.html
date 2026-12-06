@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><meta charset="UTF-8"><title>EShop Newman report</title><style>body{font:15px system-ui;color:#10263b;margin:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd7df;padding:10px;text-align:left;vertical-align:top}th{background:#ebf2f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}.FAIL{color:#a51d2a}.PASS{color:#146544}.STATIC,.OBSERVED{color:#534d83}</style><body><h1>EShop Newman report</h1><p>A | http://127.0.0.1:3000 | 2026-12-06T03:26:35.849Z | X-Student-Id: 23120127</p><p>Upstream: 85af3ba875c88283615e22cb108f13e2fccaf0e9</p><p>{&quot;PASS&quot;:11,&quot;FAIL&quot;:10,&quot;OBSERVED&quot;:20,&quot;STATIC&quot;:2,&quot;BLOCKED&quot;:0}</p><p></p><table><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Newman and persisted result</th></tr></thead><tbody><tr id="A-001"><td>A-001</td><td>Leading-zero phone of nine digits</td><td>REJECT Reject the nine-digit value and preserve the prior profile.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (20 ms)
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>EShop Newman report</title><style>body{font:15px system-ui;color:#10263b;margin:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd7df;padding:10px;text-align:left;vertical-align:top}th{background:#ebf2f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}.FAIL{color:#a51d2a}.PASS{color:#146544}.STATIC,.OBSERVED{color:#534d83}</style><body><h1>EShop Newman report</h1><p>A | http://127.0.0.1:3000 | 2026-12-06T03:34:55.830Z | X-Student-Id: 23120127</p><p>Upstream: 85af3ba875c88283615e22cb108f13e2fccaf0e9</p><p>{&quot;PASS&quot;:11,&quot;FAIL&quot;:10,&quot;OBSERVED&quot;:20,&quot;STATIC&quot;:2,&quot;BLOCKED&quot;:0}</p><p></p><table><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Newman and persisted result</th></tr></thead><tbody><tr id="A-001"><td>A-001</td><td>Leading-zero phone of nine digits</td><td>REJECT Reject the nine-digit value and preserve the prior profile.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (19 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;091234567&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre>Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="A-002"><td>A-002</td><td>Leading-zero phone of ten digits</td><td>OK Succeed and preserve all ten digits on readback, including the leading zero.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-002"><td>A-002</td><td>Leading-zero phone of ten digits</td><td>OK Succeed and preserve all ten digits on readback, including the leading zero.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0901234567&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-003"><td>A-003</td><td>Leading-zero phone of eleven digits</td><td>OK Succeed and preserve all eleven digits on readback, including the leading zero.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
+<tr id="A-003"><td>A-003</td><td>Leading-zero phone of eleven digits</td><td>OK Succeed and preserve all eleven digits on readback, including the leading zero.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;09012345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
@@ -23,7 +23,7 @@ Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;1912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre>Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="A-006"><td>A-006</td><td>Alphabetic character inside phone</td><td>REJECT Reject the embedded letter without modifying profile data.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
+<tr id="A-006"><td>A-006</td><td>Alphabetic character inside phone</td><td>REJECT Reject the embedded letter without modifying profile data.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;091234A678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
@@ -43,7 +43,7 @@ Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot; 0912345678 &quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-010"><td>A-010</td><td>Phone supplied as JSON number</td><td>REJECT Reject the representation, which cannot preserve the required leading zero.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
+<tr id="A-010"><td>A-010</td><td>Phone supplied as JSON number</td><td>REJECT Reject the representation, which cannot preserve the required leading zero.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
@@ -63,22 +63,22 @@ Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;[object Object]&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-014"><td>A-014</td><td>Null phone in otherwise complete profile</td><td>OBSERVE Record rejection, clearing or preservation of phone.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-014"><td>A-014</td><td>Null phone in otherwise complete profile</td><td>OBSERVE Record rejection, clearing or preservation of phone.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:null,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-015"><td>A-015</td><td>Empty phone in otherwise complete profile</td><td>OBSERVE Record whether the empty value is rejected or treated as clearing.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-015"><td>A-015</td><td>Empty phone in otherwise complete profile</td><td>OBSERVE Record whether the empty value is rejected or treated as clearing.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-016"><td>A-016</td><td>Profile name with Vietnamese accents</td><td>OK Succeed and read back the submitted name and other valid profile fields.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-016"><td>A-016</td><td>Profile name with Vietnamese accents</td><td>OK Succeed and read back the submitted name and other valid profile fields.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Nguyễn Minh Anh&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-017"><td>A-017</td><td>Profile name with standard apostrophe</td><td>OK Succeed and read back the submitted full name.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-017"><td>A-017</td><td>Profile name with standard apostrophe</td><td>OK Succeed and read back the submitted full name.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Anne O’Neill&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
@@ -93,7 +93,7 @@ Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-020"><td>A-020</td><td>Null name</td><td>OBSERVE Record rejection, clearing or retention of the name.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
+<tr id="A-020"><td>A-020</td><td>Null name</td><td>OBSERVE Record rejection, clearing or retention of the name.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:null,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
@@ -103,17 +103,17 @@ Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;12345&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-022"><td>A-022</td><td>Shipping address with Vietnamese punctuation</td><td>OK Succeed and read back the submitted address and other valid profile fields.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-022"><td>A-022</td><td>Shipping address with Vietnamese punctuation</td><td>OK Succeed and read back the submitted address and other valid profile fields.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;Căn 10B, 123 Lê Lợi, Q.1&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-023"><td>A-023</td><td>Empty shipping address</td><td>OBSERVE Record whether the value is rejected or clears the previous address.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (7 ms)
+<tr id="A-023"><td>A-023</td><td>Empty shipping address</td><td>OBSERVE Record whether the value is rejected or clears the previous address.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-024"><td>A-024</td><td>Null shipping address</td><td>OBSERVE Record whether the value is rejected or clears the previous address.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
+<tr id="A-024"><td>A-024</td><td>Null shipping address</td><td>OBSERVE Record whether the value is rejected or clears the previous address.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
@@ -128,48 +128,48 @@ Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;No Phone Fixture&quot;,&quot;phone&quot;:null,&quot;shipping_address&quot;:&quot;11 Fixture Road&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-027"><td>A-027</td><td>Omit name while updating phone and address</td><td>OBSERVE Record whether request is rejected, name retained or name cleared.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
+<tr id="A-027"><td>A-027</td><td>Omit name while updating phone and address</td><td>OBSERVE Record whether request is rejected, name retained or name cleared.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:null,&quot;phone&quot;:&quot;0912121212&quot;,&quot;shipping_address&quot;:&quot;12 Fixture Road&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-028"><td>A-028</td><td>Omit address while updating name and phone</td><td>OBSERVE Record whether request is rejected, address retained or address cleared.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
+<tr id="A-028"><td>A-028</td><td>Omit address while updating name and phone</td><td>OBSERVE Record whether request is rejected, address retained or address cleared.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;No Address Fixture&quot;,&quot;phone&quot;:&quot;0913131313&quot;,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-029"><td>A-029</td><td>Submit empty JSON object</td><td>OBSERVE Record whether update is rejected, is a no-op or clears profile fields.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (9 ms)
+<tr id="A-029"><td>A-029</td><td>Submit empty JSON object</td><td>OBSERVE Record whether update is rejected, is a no-op or clears profile fields.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:null,&quot;phone&quot;:null,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-030"><td>A-030</td><td>Submit JSON array instead of object</td><td>OBSERVE Record HTTP status family, JSON media type or parser behavior and whether profile fields changed.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
+<tr id="A-030"><td>A-030</td><td>Submit JSON array instead of object</td><td>OBSERVE Record HTTP status family, JSON media type or parser behavior and whether profile fields changed.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:null,&quot;phone&quot;:null,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-031"><td>A-031</td><td>Submit JSON null at the root</td><td>OBSERVE Record the response and any resulting profile change without assuming the parser or no-op behavior.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (3 ms)
+<tr id="A-031"><td>A-031</td><td>Submit JSON null at the root</td><td>OBSERVE Record the response and any resulting profile change without assuming the parser or no-op behavior.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (5 ms)
 
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {}</pre></td></tr>
-<tr id="A-032"><td>A-032</td><td>Overwrite all three stored profile fields</td><td>OK Succeed and read back all three new values against a seeded valid profile with different values.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-032"><td>A-032</td><td>Overwrite all three stored profile fields</td><td>OK Succeed and read back all three new values against a seeded valid profile with different values.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (9 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Second Profile Name&quot;,&quot;phone&quot;:&quot;0923456789&quot;,&quot;shipping_address&quot;:&quot;88 New Fixture Avenue&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-033"><td>A-033</td><td>Repeat identical complete update</td><td>OK Both requests succeed. Snapshot all three stored fields after each and verify both match the submitted values.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (7 ms)
+<tr id="A-033"><td>A-033</td><td>Repeat identical complete update</td><td>OK Both requests succeed. Snapshot all three stored fields after each and verify both match the submitted values.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (6 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Repeated Profile&quot;,&quot;phone&quot;:&quot;0945678901&quot;,&quot;shipping_address&quot;:&quot;42 Repeat Fixture Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}
 
-PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (2 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Repeated Profile&quot;,&quot;phone&quot;:&quot;0945678901&quot;,&quot;shipping_address&quot;:&quot;42 Repeat Fixture Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-034"><td>A-034</td><td>Missing Authorization header</td><td>AUTH Request is rejected for missing authentication and the stored profile remains unchanged.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 401 (1 ms)
+<tr id="A-034"><td>A-034</td><td>Missing Authorization header</td><td>AUTH Request is rejected for missing authentication and the stored profile remains unchanged.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 401 (3 ms)
 Unauthorized
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
@@ -181,32 +181,32 @@ Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-038"><td>A-038</td><td>Observe error envelope for signed phone input</td><td>REJECT Reject international notation under the local leading-zero rule; record actual status, media type and response fields as observations.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-038"><td>A-038</td><td>Observe error envelope for signed phone input</td><td>REJECT Reject international notation under the local leading-zero rule; record actual status, media type and response fields as observations.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;+84912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre>Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="A-101"><td>A-101</td><td>Preserve multiple leading zeros in a valid phone</td><td>OK Preserve all digits as entered; FR-04 states no restriction on the second digit.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (7 ms)
+<tr id="A-101"><td>A-101</td><td>Preserve multiple leading zeros in a valid phone</td><td>OK Preserve all digits as entered; FR-04 states no restriction on the second digit.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0001234567&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-102"><td>A-102</td><td>Change the name, shipping address and upper-bound phone together</td><td>OK All three independent valid values are present in the same stored profile.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+<tr id="A-102"><td>A-102</td><td>Change the name, shipping address and upper-bound phone together</td><td>OK All three independent valid values are present in the same stored profile.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Dương Minh&quot;,&quot;phone&quot;:&quot;09700000001&quot;,&quot;shipping_address&quot;:&quot;Unit 2 / 13 Test Road&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-103"><td>A-103</td><td>Reject an internal newline in the phone</td><td>REJECT Do not persist a phone containing an internal line break.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (7 ms)
+<tr id="A-103"><td>A-103</td><td>Reject an internal newline in the phone</td><td>REJECT Do not persist a phone containing an internal line break.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (8 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;09123\n45678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre>Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="A-104"><td>A-104</td><td>Preserve the independent fixture profile during a valid update</td><td>OK Apply the update to the signed-in fixture; the independent profile snapshot remains equal.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
+<tr id="A-104"><td>A-104</td><td>Preserve the independent fixture profile during a valid update</td><td>OK Apply the update to the signed-in fixture; the independent profile snapshot remains equal.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Independent Row Check&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
-<tr id="A-105"><td>A-105</td><td>Reject an invalid phone alongside two otherwise valid new fields</td><td>REJECT Preserve the existing profile during rejection; verify all three fields.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
+<tr id="A-105"><td>A-105</td><td>Reject an invalid phone alongside two otherwise valid new fields</td><td>REJECT Preserve the existing profile during rejection; verify all three fields.</td><td><b class="FAIL">FAIL</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
 Profile updated
 Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
 After: {&quot;name&quot;:&quot;Rejected Composite&quot;,&quot;phone&quot;:&quot;098765432&quot;,&quot;shipping_address&quot;:&quot;345 Test Avenue&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}

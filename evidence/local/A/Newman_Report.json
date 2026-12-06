@@ -1,6 +1,6 @@
 {
   "suite": "A",
-  "started": "2026-12-06T03:26:35.849Z",
+  "started": "2026-12-06T03:34:55.830Z",
   "baseUrl": "http://127.0.0.1:3000",
   "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
   "node": "v25.9.0",
@@ -62,7 +62,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 20,
+          "durationMs": 19,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -127,7 +127,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 6,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -189,7 +189,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -381,7 +381,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -635,7 +635,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -897,7 +897,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 6,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -959,7 +959,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1021,7 +1021,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1083,7 +1083,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1269,7 +1269,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 3,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1393,7 +1393,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1455,7 +1455,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1517,7 +1517,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1713,7 +1713,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1777,7 +1777,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1835,7 +1835,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 9,
+          "durationMs": 6,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1893,7 +1893,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 6,
+          "durationMs": 3,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -1951,7 +1951,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 400,
-          "durationMs": 3,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2013,7 +2013,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 9,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2079,7 +2079,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 6,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2106,7 +2106,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 3,
+          "durationMs": 2,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2164,7 +2164,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 401,
-          "durationMs": 1,
+          "durationMs": 3,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2344,7 +2344,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2394,7 +2394,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2443,7 +2443,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 5,
+          "durationMs": 4,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2490,7 +2490,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 7,
+          "durationMs": 8,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2541,7 +2541,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2590,7 +2590,7 @@
           "url": "http://127.0.0.1:3000/api/users/me",
           "studentId": "23120127",
           "code": 200,
-          "durationMs": 4,
+          "durationMs": 5,
           "before": {
             "name": "HW06 Prior",
             "phone": "09876543210",
@@ -2652,7 +2652,7 @@
       "failed": 0
     },
     "assertions": {
-      "total": 42,
+      "total": 43,
       "pending": 0,
       "failed": 10
     },
@@ -2667,7 +2667,7 @@
       "failed": 0
     }
   },
-  "finished": "2026-12-06T03:26:40.568Z",
+  "finished": "2026-12-06T03:34:59.994Z",
   "totals": {
     "PASS": 11,
     "FAIL": 10,

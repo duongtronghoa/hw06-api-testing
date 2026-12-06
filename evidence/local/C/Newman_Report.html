@@ -1,114 +1,114 @@
-<!doctype html><html lang="en"><meta charset="UTF-8"><title>EShop Newman report</title><style>body{font:15px system-ui;color:#10263b;margin:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd7df;padding:10px;text-align:left;vertical-align:top}th{background:#ebf2f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}.FAIL{color:#a51d2a}.PASS{color:#146544}.STATIC,.OBSERVED{color:#534d83}</style><body><h1>EShop Newman report</h1><p>C | http://127.0.0.1:3000 | 2026-12-06T03:29:39.054Z | X-Student-Id: 23120127</p><p>Upstream: 85af3ba875c88283615e22cb108f13e2fccaf0e9</p><p>{&quot;PASS&quot;:13,&quot;FAIL&quot;:19,&quot;OBSERVED&quot;:11,&quot;STATIC&quot;:3,&quot;BLOCKED&quot;:0}</p><p></p><table><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Newman and persisted result</th></tr></thead><tbody><tr id="C-001"><td>C-001</td><td>Product name has exactly 254 ASCII characters</td><td>OK Create the product and read back the unchanged 254-character name.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (33 ms)
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>EShop Newman report</title><style>body{font:15px system-ui;color:#10263b;margin:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd7df;padding:10px;text-align:left;vertical-align:top}th{background:#ebf2f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}.FAIL{color:#a51d2a}.PASS{color:#146544}.STATIC,.OBSERVED{color:#534d83}</style><body><h1>EShop Newman report</h1><p>C | http://127.0.0.1:3000 | 2026-12-06T03:35:05.002Z | X-Student-Id: 23120127</p><p>Upstream: 85af3ba875c88283615e22cb108f13e2fccaf0e9</p><p>{&quot;PASS&quot;:13,&quot;FAIL&quot;:19,&quot;OBSERVED&quot;:11,&quot;STATIC&quot;:3,&quot;BLOCKED&quot;:0}</p><p></p><table><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Newman and persisted result</th></tr></thead><tbody><tr id="C-001"><td>C-001</td><td>Product name has exactly 254 ASCII characters</td><td>OK Create the product and read back the unchanged 254-character name.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (20 ms)
 Product created
 Before: 5
 After: [{&quot;id&quot;:6,&quot;name&quot;:&quot;AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-002"><td>C-002</td><td>Product name has exactly 255 ASCII characters</td><td>OK Create the product and read back the unchanged 255-character name.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (12 ms)
+<tr id="C-002"><td>C-002</td><td>Product name has exactly 255 ASCII characters</td><td>OK Create the product and read back the unchanged 255-character name.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (7 ms)
 Product created
 Before: 6
 After: [{&quot;id&quot;:7,&quot;name&quot;:&quot;BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-003"><td>C-003</td><td>Product name has exactly 256 ASCII characters</td><td>REJECT Return a client-visible validation error and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
+<tr id="C-003"><td>C-003</td><td>Product name has exactly 256 ASCII characters</td><td>REJECT Return a client-visible validation error and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 7
 After: [{&quot;id&quot;:8,&quot;name&quot;:&quot;CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-004"><td>C-004</td><td>Single-character product name</td><td>OK Create a product named P and read it back.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (12 ms)
+<tr id="C-004"><td>C-004</td><td>Single-character product name</td><td>OK Create a product named P and read it back.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 8
 After: [{&quot;id&quot;:9,&quot;name&quot;:&quot;P&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-005"><td>C-005</td><td>Empty product name</td><td>REJECT Reject the empty required name and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (16 ms)
+<tr id="C-005"><td>C-005</td><td>Empty product name</td><td>REJECT Reject the empty required name and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (7 ms)
 Product created
 Before: 9
 After: [{&quot;id&quot;:10,&quot;name&quot;:&quot;&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-006"><td>C-006</td><td>Whitespace-only product name</td><td>OBSERVE Record rejection, trimming or exact storage and retain evidence of the prior and resulting records.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (14 ms)
+<tr id="C-006"><td>C-006</td><td>Whitespace-only product name</td><td>OBSERVE Record rejection, trimming or exact storage and retain evidence of the prior and resulting records.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (4 ms)
 Product created
 Before: 10
 After: [{&quot;id&quot;:11,&quot;name&quot;:&quot;   &quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-007"><td>C-007</td><td>Missing product name</td><td>REJECT Reject with a client-visible validation error and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (12 ms)
+<tr id="C-007"><td>C-007</td><td>Missing product name</td><td>REJECT Reject with a client-visible validation error and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 11
 After: [{&quot;id&quot;:12,&quot;name&quot;:null,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:null,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-008"><td>C-008</td><td>Null product name</td><td>REJECT Reject absent meaningful name value and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (15 ms)
+<tr id="C-008"><td>C-008</td><td>Null product name</td><td>REJECT Reject absent meaningful name value and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 12
 After: [{&quot;id&quot;:13,&quot;name&quot;:null,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-009"><td>C-009</td><td>JSON number used as a product name</td><td>OBSERVE Record rejection or coercion and verify actual representation if a row exists.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (18 ms)
+<tr id="C-009"><td>C-009</td><td>JSON number used as a product name</td><td>OBSERVE Record rejection or coercion and verify actual representation if a row exists.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 13
 After: [{&quot;id&quot;:14,&quot;name&quot;:&quot;417&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-010"><td>C-010</td><td>Unicode letters in product name</td><td>OK Create the product with the submitted name preserved exactly.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (12 ms)
+<tr id="C-010"><td>C-010</td><td>Unicode letters in product name</td><td>OK Create the product with the submitted name preserved exactly.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 14
 After: [{&quot;id&quot;:15,&quot;name&quot;:&quot;Bình trà gốm Bát Tràng&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-011"><td>C-011</td><td>Zero price</td><td>REJECT Reject zero and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (4 ms)
+<tr id="C-011"><td>C-011</td><td>Zero price</td><td>REJECT Reject zero and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 15
 After: [{&quot;id&quot;:16,&quot;name&quot;:&quot;Zero Price Fixture&quot;,&quot;price&quot;:0,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-012"><td>C-012</td><td>Positive integer immediately above zero</td><td>OK Create the product and read back a numeric price of one.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (16 ms)
+<tr id="C-012"><td>C-012</td><td>Positive integer immediately above zero</td><td>OK Create the product and read back a numeric price of one.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (4 ms)
 Product created
 Before: 16
 After: [{&quot;id&quot;:17,&quot;name&quot;:&quot;Unit Price Fixture&quot;,&quot;price&quot;:1,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-013"><td>C-013</td><td>Negative integer immediately below zero</td><td>REJECT Reject the negative price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (17 ms)
+<tr id="C-013"><td>C-013</td><td>Negative integer immediately below zero</td><td>REJECT Reject the negative price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 17
 After: [{&quot;id&quot;:18,&quot;name&quot;:&quot;Negative Price Fixture&quot;,&quot;price&quot;:-1,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-014"><td>C-014</td><td>Positive fractional price near zero</td><td>OBSERVE Record whether the service accepts and preserves fractional precision, rounds, or rejects.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (15 ms)
+<tr id="C-014"><td>C-014</td><td>Positive fractional price near zero</td><td>OBSERVE Record whether the service accepts and preserves fractional precision, rounds, or rejects.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 18
 After: [{&quot;id&quot;:19,&quot;name&quot;:&quot;Fractional Price Fixture&quot;,&quot;price&quot;:0.01,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-015"><td>C-015</td><td>Larger positive whole-unit price</td><td>OK Create the product with the positive price preserved exactly.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (13 ms)
+<tr id="C-015"><td>C-015</td><td>Larger positive whole-unit price</td><td>OK Create the product with the positive price preserved exactly.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 19
 After: [{&quot;id&quot;:20,&quot;name&quot;:&quot;Larger Price Fixture&quot;,&quot;price&quot;:987654321,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-016"><td>C-016</td><td>Valid-looking price expressed as JSON string</td><td>REJECT Reject the nonnumeric JSON type and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (18 ms)
+<tr id="C-016"><td>C-016</td><td>Valid-looking price expressed as JSON string</td><td>REJECT Reject the nonnumeric JSON type and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 20
 After: [{&quot;id&quot;:21,&quot;name&quot;:&quot;String Price Fixture&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-017"><td>C-017</td><td>Boolean price</td><td>REJECT Reject the nonnumeric JSON type and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (13 ms)
+<tr id="C-017"><td>C-017</td><td>Boolean price</td><td>REJECT Reject the nonnumeric JSON type and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 21
 After: [{&quot;id&quot;:22,&quot;name&quot;:&quot;Boolean Price Fixture&quot;,&quot;price&quot;:1,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-018"><td>C-018</td><td>Structured price object</td><td>REJECT Reject the object as invalid price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (10 ms)
+<tr id="C-018"><td>C-018</td><td>Structured price object</td><td>REJECT Reject the object as invalid price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 22
 After: [{&quot;id&quot;:23,&quot;name&quot;:&quot;Object Price Fixture&quot;,&quot;price&quot;:&quot;[object Object]&quot;,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-019"><td>C-019</td><td>Missing price</td><td>REJECT Reject missing price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (10 ms)
+<tr id="C-019"><td>C-019</td><td>Missing price</td><td>REJECT Reject missing price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 23
 After: [{&quot;id&quot;:24,&quot;name&quot;:&quot;Missing Price Fixture&quot;,&quot;price&quot;:null,&quot;description&quot;:null,&quot;imageUrl&quot;:null,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-020"><td>C-020</td><td>Null price</td><td>REJECT Reject null price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (19 ms)
+<tr id="C-020"><td>C-020</td><td>Null price</td><td>REJECT Reject null price and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 24
 After: [{&quot;id&quot;:25,&quot;name&quot;:&quot;Null Price Fixture&quot;,&quot;price&quot;:null,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-021"><td>C-021</td><td>Associate a product with a different existing category</td><td>OK Create the product with category reference 2 and verify the persisted foreign-key value.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (19 ms)
+<tr id="C-021"><td>C-021</td><td>Associate a product with a different existing category</td><td>OK Create the product with category reference 2 and verify the persisted foreign-key value.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 25
 After: [{&quot;id&quot;:26,&quot;name&quot;:&quot;Category Two Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:2}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-022"><td>C-022</td><td>Reject an absent category reference</td><td>REJECT Reject the nonexistent category reference and create no orphan product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (14 ms)
+<tr id="C-022"><td>C-022</td><td>Reject an absent category reference</td><td>REJECT Reject the nonexistent category reference and create no orphan product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (4 ms)
 Product created
 Before: 26
 After: [{&quot;id&quot;:27,&quot;name&quot;:&quot;Absent Category Fixture&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:999999999}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-023"><td>C-023</td><td>Missing category reference</td><td>REJECT Reject missing category reference and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (8 ms)
+<tr id="C-023"><td>C-023</td><td>Missing category reference</td><td>REJECT Reject missing category reference and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 27
 After: [{&quot;id&quot;:28,&quot;name&quot;:&quot;Missing Category Fixture&quot;,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:null,&quot;category_id&quot;:null}]
@@ -118,72 +118,72 @@ Product created
 Before: 28
 After: [{&quot;id&quot;:29,&quot;name&quot;:&quot;Null Category Fixture&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:null}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-025"><td>C-025</td><td>Alternate JSON string encoding of an existing numeric category</td><td>OBSERVE Record whether the reference is normalized to category 2 or rejected.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (16 ms)
+<tr id="C-025"><td>C-025</td><td>Alternate JSON string encoding of an existing numeric category</td><td>OBSERVE Record whether the reference is normalized to category 2 or rejected.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 29
 After: [{&quot;id&quot;:30,&quot;name&quot;:&quot;String Category Fixture&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:2}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-026"><td>C-026</td><td>Fractional category reference absent from category fixtures</td><td>REJECT Reject the unmatched category reference and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (14 ms)
+<tr id="C-026"><td>C-026</td><td>Fractional category reference absent from category fixtures</td><td>REJECT Reject the unmatched category reference and create no product.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 30
 After: [{&quot;id&quot;:31,&quot;name&quot;:&quot;Fractional Category Fixture&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1.5}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-027"><td>C-027</td><td>Omit only description</td><td>OK Create with the required fields and preserve supplied image URL.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (14 ms)
+<tr id="C-027"><td>C-027</td><td>Omit only description</td><td>OK Create with the required fields and preserve supplied image URL.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (7 ms)
 Product created
 Before: 31
 After: [{&quot;id&quot;:32,&quot;name&quot;:&quot;No Description Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:&quot;https://example.com/one.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-028"><td>C-028</td><td>Omit only image URL</td><td>OK Create with the required fields and preserve supplied description.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (49 ms)
+<tr id="C-028"><td>C-028</td><td>Omit only image URL</td><td>OK Create with the required fields and preserve supplied description.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 32
 After: [{&quot;id&quot;:33,&quot;name&quot;:&quot;No Image Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:null,&quot;category_id&quot;:2}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-029"><td>C-029</td><td>Supply only the three required fields</td><td>OK Create the product and read back name, price and the existing category.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (19 ms)
+<tr id="C-029"><td>C-029</td><td>Supply only the three required fields</td><td>OK Create the product and read back name, price and the existing category.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 33
 After: [{&quot;id&quot;:34,&quot;name&quot;:&quot;Required Fields Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:null,&quot;category_id&quot;:3}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-030"><td>C-030</td><td>Explicit null description while providing a URL</td><td>OBSERVE Record whether description can be null, is defaulted, or is rejected.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (9 ms)
+<tr id="C-030"><td>C-030</td><td>Explicit null description while providing a URL</td><td>OBSERVE Record whether description can be null, is defaulted, or is rejected.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 34
 After: [{&quot;id&quot;:35,&quot;name&quot;:&quot;Null Description Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-031"><td>C-031</td><td>Explicit null image URL while providing a description</td><td>OBSERVE Record whether imageUrl can be null, is defaulted, or is rejected.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (7 ms)
+<tr id="C-031"><td>C-031</td><td>Explicit null image URL while providing a description</td><td>OBSERVE Record whether imageUrl can be null, is defaulted, or is rejected.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (12 ms)
 Product created
 Before: 35
 After: [{&quot;id&quot;:36,&quot;name&quot;:&quot;Null Image Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:null,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-032"><td>C-032</td><td>Explicit empty description</td><td>OBSERVE Record accepted empty storage, defaulting or rejection.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (21 ms)
+<tr id="C-032"><td>C-032</td><td>Explicit empty description</td><td>OBSERVE Record accepted empty storage, defaulting or rejection.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (4 ms)
 Product created
 Before: 36
 After: [{&quot;id&quot;:37,&quot;name&quot;:&quot;Empty Description Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-033"><td>C-033</td><td>Relative image reference rather than an absolute URL</td><td>OBSERVE Record acceptance and stored value or rejection without requiring network access.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (7 ms)
+<tr id="C-033"><td>C-033</td><td>Relative image reference rather than an absolute URL</td><td>OBSERVE Record acceptance and stored value or rejection without requiring network access.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (8 ms)
 Product created
 Before: 37
 After: [{&quot;id&quot;:38,&quot;name&quot;:&quot;Relative Image Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;/assets/fixture.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-034"><td>C-034</td><td>Persist all five ordinary product fields together</td><td>OK Create and read back all supplied values, identifying the same record independently of a success message.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (14 ms)
+<tr id="C-034"><td>C-034</td><td>Persist all five ordinary product fields together</td><td>OK Create and read back all supplied values, identifying the same record independently of a success message.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (9 ms)
 Product created
 Before: 38
 After: [{&quot;id&quot;:39,&quot;name&quot;:&quot;Complete Persistence Product&quot;,&quot;price&quot;:120345,&quot;description&quot;:&quot;Ceramic mug, 300 mL&quot;,&quot;imageUrl&quot;:&quot;https://example.com/complete.png&quot;,&quot;category_id&quot;:3}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-035"><td>C-035</td><td>Creation leaves the existing category list unchanged</td><td>OK Create with category 3; compare before and after to verify existing categories retain identifiers and names.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (15 ms)
+<tr id="C-035"><td>C-035</td><td>Creation leaves the existing category list unchanged</td><td>OK Create with category 3; compare before and after to verify existing categories retain identifiers and names.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 39
 After: [{&quot;id&quot;:40,&quot;name&quot;:&quot;Category Isolation Product&quot;,&quot;price&quot;:32001,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:3}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-036"><td>C-036</td><td>Same product name already exists</td><td>OBSERVE Seed the same name at a distinct price and capture prior row before/after plus any new row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (15 ms)
+<tr id="C-036"><td>C-036</td><td>Same product name already exists</td><td>OBSERVE Seed the same name at a distinct price and capture prior row before/after plus any new row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (25 ms)
 Product created
 Before: 41
 After: [{&quot;id&quot;:42,&quot;name&quot;:&quot;Duplicate Name Fixture&quot;,&quot;price&quot;:150000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:2}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-037"><td>C-037</td><td>Characterize response to a normal successful create</td><td>OBSERVE Record exact status, media type and object keys/types; independently confirm creation.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (20 ms)
+<tr id="C-037"><td>C-037</td><td>Characterize response to a normal successful create</td><td>OBSERVE Record exact status, media type and object keys/types; independently confirm creation.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 42
 After: [{&quot;id&quot;:43,&quot;name&quot;:&quot;HW06 Fixture Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-038"><td>C-038</td><td>Characterize validation response with a rejection oracle</td><td>REJECT Reject negative price and create no product; record exact status, media type, and error key/value types as run observations.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (19 ms)
+<tr id="C-038"><td>C-038</td><td>Characterize validation response with a rejection oracle</td><td>REJECT Reject negative price and create no product; record exact status, media type, and error key/value types as run observations.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (9 ms)
 Product created
 Before: 43
 After: [{&quot;id&quot;:44,&quot;name&quot;:&quot;Validation Response Fixture&quot;,&quot;price&quot;:-42,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
@@ -196,22 +196,22 @@ Product created
 Before: 44
 After: [{&quot;id&quot;:45,&quot;name&quot;:&quot;AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&quot;,&quot;price&quot;:1,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:3}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
-<tr id="C-102"><td>C-102</td><td>Reject a 256-character name with positive price one</td><td>REJECT Reject the invalid name despite the valid positive lower integer sample.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (10 ms)
+<tr id="C-102"><td>C-102</td><td>Reject a 256-character name with positive price one</td><td>REJECT Reject the invalid name despite the valid positive lower integer sample.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (8 ms)
 Product created
 Before: 45
 After: [{&quot;id&quot;:46,&quot;name&quot;:&quot;AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&quot;,&quot;price&quot;:1,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-103"><td>C-103</td><td>Reject an empty name and unknown category in the same create</td><td>REJECT Create no row when both requirements fail, regardless of error precedence.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (17 ms)
+<tr id="C-103"><td>C-103</td><td>Reject an empty name and unknown category in the same create</td><td>REJECT Create no row when both requirements fail, regardless of error precedence.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (10 ms)
 Product created
 Before: 46
 After: [{&quot;id&quot;:47,&quot;name&quot;:&quot;&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:999999999}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-104"><td>C-104</td><td>Verify category-table integrity during a rejected create</td><td>REJECT Create no product and preserve the existing category snapshot.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (33 ms)
+<tr id="C-104"><td>C-104</td><td>Verify category-table integrity during a rejected create</td><td>REJECT Create no product and preserve the existing category snapshot.</td><td><b class="FAIL">FAIL</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (5 ms)
 Product created
 Before: 47
 After: [{&quot;id&quot;:48,&quot;name&quot;:&quot;Independent category guard&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:999999999}]
 Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre>Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499</td></tr>
-<tr id="C-105"><td>C-105</td><td>Observe multibyte length at the inclusive business limit</td><td>OBSERVE Record whether character counting treats 255 Unicode letters as 255 characters and whether the value is stored without truncation.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (17 ms)
+<tr id="C-105"><td>C-105</td><td>Observe multibyte length at the inclusive business limit</td><td>OBSERVE Record whether character counting treats 255 Unicode letters as 255 characters and whether the value is stored without truncation.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (6 ms)
 Product created
 Before: 48
 After: [{&quot;id&quot;:49,&quot;name&quot;:&quot;ááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]

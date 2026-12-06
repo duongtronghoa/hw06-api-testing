@@ -26,6 +26,14 @@ const fixtureScript = [
   "const row = pm.iterationData.get('fixtureOrderId');",
   "if (row !== undefined) pm.variables.set('fixtureOrderId', row);",
 ];
+const observedSchemas = {
+  'A-037': { message: 'string' },
+  'B-030': { message: 'string' },
+  'B-031': { error: 'string' },
+  'B-032': { error: 'string' },
+  'B-033': { error: 'string' },
+  'C-037': { message: 'string', id: 'integer' },
+};
 
 function assertionScript(test, expected, injectFailure) {
   const statusAssertions = {
@@ -38,6 +46,18 @@ function assertionScript(test, expected, injectFailure) {
     'const code = pm.response.code;',
     "pm.test('HTTP outcome " + expected + "', () => {" + statusAssertions[expected] + "});",
   ];
+  const fields = observedSchemas[test.id];
+  if (fields) {
+    const schema = {
+      type: 'object',
+      required: Object.keys(fields),
+      properties: Object.fromEntries(Object.entries(fields).map(([key, type]) => [key, { type }])),
+      additionalProperties: false,
+    };
+    script.push("pm.test('Observed baseline JSON Schema (compatibility only)', () => {",
+      "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+      '  pm.response.to.have.jsonSchema(' + JSON.stringify(schema) + ');', '});');
+  }
   if (injectFailure) {
     script.push("pm.test('Controlled CI failure', () => pm.expect(code).to.equal(418));");
   }
