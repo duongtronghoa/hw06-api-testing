@@ -1,0 +1,10 @@
+.sut/
+.runtime/
+node_modules/
+output/
+*.zip
+.env
+*.sqlite
+*.sqlite-*
+ai-audit/local/
+materials/*.pdf

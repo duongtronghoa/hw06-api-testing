@@ -1,0 +1,13 @@
+{
+  "id": "INT-0001",
+  "sentAt": "2026-12-06T03:20:45.195Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "learning",
+  "api": "A/B/C",
+  "purpose": "Establish contract oracles and fixture design",
+  "prompt": "raw/INT-0001.prompt.txt",
+  "output": "raw/INT-0001.output.md"
+}
