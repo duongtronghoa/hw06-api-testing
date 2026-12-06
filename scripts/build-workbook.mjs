@@ -1,6 +1,9 @@
 import fs from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 
+const { requestBody } = await import(pathToFileURL(resolve('scripts/build-collection.mjs')).href);
 const read = async file => JSON.parse((await fs.readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
 const report = await read('evidence/local/full/Newman_Report.json');
 const bugs = await read('design/bugs.json');
@@ -27,6 +30,12 @@ function write(name, columns, rows, sizes, height = 38) {
   sheet.getRange('A1:' + last + '1').format.font = { name: 'Aptos', bold: true, color: '#FFFFFF', size: 10 };
   sheet.getRange('A1:' + last + '1').format.rowHeight = 31;
   sizes.forEach((size, index) => { sheet.getRange(col(index) + ':' + col(index)).format.columnWidth = size; });
+  for (const [index, row] of rows.entries()) {
+    const lines = Math.max(1, ...row.map((value, i) => String(value ?? '').split('\n')
+      .reduce((total, line) => total + Math.max(1, Math.ceil(line.length / Math.max(8, Math.floor(sizes[i] * 0.84)))), 0)));
+    if (lines * 15 + 8 > height) sheet.getRange('A' + (index + 2) + ':' + last + (index + 2)).format.rowHeight =
+      Math.min(409, lines * 15 + 8);
+  }
   for (let i = 3; i <= rows.length + 1; i += 2) sheet.getRange('A' + i + ':' + last + i).format.fill = '#EFF5F9';
   sheet.freezePanes.freezeRows(1);
   return sheet;
@@ -44,16 +53,19 @@ for (const api of apis) {
     bugs: bugs.filter(b => b.api === api).length };
   const final = write(api + ' Final',
     ['Case', 'Technique', 'Scenario', 'Source', 'Audit', 'Outcome', 'Method', 'Endpoint / fixture URL',
-      'Headers', 'Fixture / before', 'Data', 'Steps', 'Expected HTTP', 'Expected behavior', 'Actual HTTP',
-      'Actual evidence', 'Response time ms', 'Business bugs', 'Evidence', 'Requirement'],
+      'Headers', 'Fixture / before', 'Exact JSON body', 'Steps', 'Expected HTTP', 'Expected behavior', 'Actual HTTP',
+      'Actual evidence', 'Response time ms', 'Business bugs', 'Evidence', 'Requirement',
+      'Persisted checks', 'Compatibility check', 'Fixture / after'],
     list.map(test => {
       const reqs = test.requests;
       const url = reqs.map(req => req.url).join('\n');
       const parent = test.kind === 'STATIC';
       return [test.id, test.technique, test.title, test.source, test.audit, test.status,
         reqs[0]?.method || '—', url || 'Source inspection', parent ? '—' : 'X-Student-Id: 23120127\n' +
-          (test.operation === 'anonymous' ? 'No Authorization' : 'Seeded fixture JWT'),
-        JSON.stringify(reqs[0]?.before ?? test.data), JSON.stringify(test.data),
+          (test.operation === 'anonymous' ? 'No Authorization' : test.credential === 'invalid' ? 'Synthetic invalid fixture' :
+            test.actor === 'peer' ? 'Second customer session' : 'Seeded fixture JWT'),
+        parent ? 'Pinned SUT source' : JSON.stringify(reqs[0]?.before),
+        parent ? '—' : JSON.stringify(requestBody(test)) ?? '(omitted)',
         parent ? 'Read the pinned source and compare the conditional guard or parameter binding.' :
           'Restore isolated fixture, send ' + reqs.length + ' request(s), capture persisted state.',
         { OK:'2xx', REJECT:'4xx', AUTH:'401 or 403', OBSERVE:'Observation', STATIC:'Source inspection' }[test.kind],
@@ -63,8 +75,11 @@ for (const api of apis) {
         reqs.length ? reqs.reduce((total,req)=>total+req.durationMs,0) : null,
         bugs.filter(b => b.cases.includes(test.id)).map(b => b.id).join(', '),
         parent ? 'reports/Security_Review.md' : 'evidence/local/full/Newman_Report.html#' + test.id,
-        test.basis];
-    }), widths(13,19,41,22,16,15,10,43,27,43,44,43,17,53,13,54,16,23,48,43), 70);
+        test.basis, [...new Set(reqs.flatMap(req => req.businessChecks ?? []))].join('; '),
+        test.compatibilityFaults?.join('; ') || (reqs.some(req => req.responseMatchesCreatedId === true) ?
+          'Returned product ID matches persisted row' : reqs.length ? 'See captured response shape' : '—'),
+        reqs.map(req => 'Phase ' + req.phase + ': ' + JSON.stringify(req.after)).join('\n')];
+    }), widths(13,19,41,22,16,15,10,43,27,43,44,43,17,53,13,54,16,23,48,43,45,42,50), 64);
   for (const [index, test] of list.entries()) final.getRange('F' + (index + 2)).format.fill = statuses[test.status];
   write(api + ' Original', ['Case','Interaction','Technique','Scenario','Operation','Original input','Original expectation','Basis'],
     original.map(row => {
@@ -102,7 +117,7 @@ summary.getRange('A5:P5').format.fill = '#D3E6F2';
 summary.getRange('A5:P5').format.font = { bold:true, color:'#183755' };
 summary.getRange('A7:B10').values = [
   ['Run host','http://127.0.0.1:3000'],
-  ['Observed','HTTP exercises with no exact contract oracle.'],
+  ['Observed','Input policy is open; applicable persisted invariants were checked.'],
   ['Static','Defensive source-review cases.'],
   ['Authors','Codex Student Proxy AI and AI Testing Assistant.'],
 ];
@@ -123,12 +138,22 @@ write('Bugs', ['ID','Pool','Title','Representative','Cases','Severity','Priority
 
 wb.recalculate();
 const totals = summary.getRange('C5:P5').values[0];
-if (totals.join(',') !== '117,110,0,7,7,15,132,122,45,30,47,10,0,5') {
+const audited = caseIndex.filter(test => test.original);
+const countAudit = label => audited.filter(test => test.audit === label).length;
+const valid = countAudit('VALID');
+const invalid = countAudit('INVALID');
+const incomplete = countAudit('INCOMPLETE');
+const expected = [audited.length, valid, invalid, incomplete, invalid + incomplete,
+  caseIndex.length - audited.length, caseIndex.length,
+  caseIndex.filter(test => test.requests.length).length,
+  ...['PASS','FAIL','OBSERVED','STATIC','BLOCKED'].map(key => report.totals[key]), bugs.length];
+if (totals.join(',') !== expected.join(',')) {
   throw new Error('Unexpected workbook formula totals: ' + JSON.stringify(totals));
 }
 const xlsx = await SpreadsheetFile.exportXlsx(wb);
 await fs.mkdir('reports', {recursive:true});
 await xlsx.save('reports/HW06_Test_Cases.xlsx');
+await fs.mkdir('.runtime', {recursive:true});
 const preview = await wb.render({sheetName:'Test Summary', range:'A1:P10', scale:1, format:'png'});
 await fs.writeFile('.runtime/workbook-preview.png', new Uint8Array(await preview.arrayBuffer()));
 console.log('Verified summary', totals);

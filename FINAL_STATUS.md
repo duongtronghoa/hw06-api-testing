@@ -1,45 +1,27 @@
-# HW06 final status
+# Trạng thái HW06 sau independent remediation
 
-**NOT_READY_FOR_SUBMISSION** · 6 December 2026 · Asia/Saigon
+**NOT_READY_FOR_SUBMISSION** · 06-12-2026 · Asia/Saigon
+**Dương Trọng Hòa · 23120127** · Điểm tự chấm tạm thời **78/100**.
 
-The work is available in the [public repository](https://github.com/duongtronghoa/hw06-api-testing). The archive name records the provisional self-assessment of 80/100 as `080`.
+## Đã xác minh
 
-## Completed
+- Đã đọc đủ tám trang đề gốc và toàn bộ checklist độc lập trong workspace. Giữ lịch sử Git và sáu interaction gốc. Bổ sung bốn lượt thật INT-0007–0010 với prompt, output, thời gian và kiểm duyệt riêng.
+- Review độc lập 117 ca gốc và toàn bộ 47 ca từng OBSERVED. Kết quả review thiết kế là 102 VALID, 15 INCOMPLETE đã sửa và 0 INVALID. Giữ 15 extension gốc và bổ sung tám ca, gồm bốn ca HTTP và bốn review mã nguồn. [Bảng audit](reports/Case_Reaudit.md) · [Nguyên nhân extension](reports/Extension_Causes.md)
+- 30 ca fail cũ vẫn fail. Ba ca mới A-009, A-012, A-013 cùng củng cố BUG-A-01. A-106/B-106 từ chối credential không hợp lệ, A-107/B-107 xác nhận cập nhật hợp lệ chỉ tác động bản ghi fixture của chủ sở hữu. A-036/C-039/C-040 là điểm thiếu kiểm soát xác minh trên source. [SEC Coverage](reports/Security_Review.md)
+- Đã kiểm tra 130 request Newman và bốn request thiết lập đều có mã sinh viên. Xác minh Postman collection import được bằng SDK. Lưu log native Newman và các báo cáo do runner xuất. [Full result](evidence/local/full/Newman_Report.json)
 
-- Read the supplied eight-page brief, pinned EShop revision and verified the three fixed API contracts.
-- Six real exchanges across two distinct Codex agents. The exact prompts, outputs, independent decisions and timestamps are in `ai-audit/`.
-- Designed 117 original cases, audited all 117, corrected seven incomplete cases and added 15 independent extensions. Workbook and final Postman collection are included.
-- Ran Newman against the disposable SUT, verified the header on 129 actual HTTP requests and published five confirmed business issues.
-- Preserved real local and hosted run evidence. The smoke suite has verified green, red with exactly one failure, and restored green runs.
-- Built and demonstrated the reusable generator skill with attributed diagram and pseudocode.
+| API | Gốc | Bổ sung | HTTP | Pass | Fail | Quan sát | Rà nguồn | Lỗi nghiệp vụ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 38 | 9 | 43 | 14 | 13 | 16 | 4 | 1 |
+| B | 38 | 8 | 40 | 32 | 1 | 7 | 6 | 1 |
+| C | 41 | 6 | 43 | 14 | 19 | 10 | 4 | 3 |
+| Tổng | 117 | 23 | 126 | 60 | 33 | 33 | 14 | 5 |
 
-| API | Generated | Valid | Invalid | Incomplete | Corrected | Added | HTTP run | Pass | Fail | Observed | Static | Blocked | Business defects |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| A | 38 | 36 | 0 | 2 | 2 | 5 | 41 | 11 | 10 | 20 | 2 | 0 | 1 |
-| B | 38 | 36 | 0 | 2 | 2 | 5 | 38 | 21 | 1 | 16 | 5 | 0 | 1 |
-| C | 41 | 38 | 0 | 3 | 3 | 5 | 43 | 13 | 19 | 11 | 3 | 0 | 3 |
-| Total | 117 | 110 | 0 | 7 | 7 | 15 | 122 | 45 | 30 | 47 | 10 | 0 | 5 |
+## Còn thiếu
 
-## Agent attribution
+- 13 ảnh theo quy trình đối chiếu Postman Console, hai run và năm issue. Các thao tác GUI được chuyển vào hướng dẫn sinh viên. [Hướng dẫn bổ sung ảnh](HUONG_DAN_BO_SUNG_MINH_CHUNG.md)
+- Full suite trên SUT gốc vẫn đỏ do lỗi thật. Smoke xanh và smoke có một ca fail là minh chứng đúng phạm vi. Cần phiên bản SUT được môn duyệt hoặc xác nhận chấp nhận cách minh chứng thay thế. [Full CI](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47606810007)
+- Chưa có slide API Testing, AI Templates, danh sách nhóm, deadline Moodle hoặc văn bản xác nhận rõ điều kiện self-drawn diagram. Đề đã đọc đủ. Giữ nguyên ghi nhận tác giả AI và đề nghị người nộp xác minh các mục lớp học trong hướng dẫn.
+- Các điểm thiếu kiểm soát đã biết được kiểm tra phòng thủ ở source. Suite giữ phạm vi thực thi thông thường bằng fixture cô lập. Không có transcript bên ngoài được cung cấp để kiểm toán.
 
-Student Proxy: Codex `/root`. AI Testing Assistant: Codex `/root/ai_testing_assistant`. Exact runtime model identifiers were unavailable. Six interactions comprise one learning/contract analysis, three case generation exchanges, one actual-run review follow-up and one skill demo. See B-011 and B-012 for corrected assistant overclaims or incomplete fixtures.
-
-The student authorized full AI substitution. The handout explicitly mentions student review and a self-drawn diagram. The assignment identifies the Student Proxy AI as author of its review, extensions and diagram. The workspace contained no separate lecture slides or written policy update. Main study references the pinned EShop specification and the ISTQB syllabus in lieu of the unavailable slides.
-
-## Remaining
-
-- Mandatory criteria verified: **11 of 17** tracked gates. The reusable Agent Skill is implemented and demonstrated. Optional OpenAPI conversion and YouTube video were omitted. See `REQUIREMENTS_MATRIX.md`.
-- Screenshot evidence: Postman Console / MSSV, both Actions samples and the five posted issues. The student declined interface automation. Newman logs and Actions artifacts are preserved. The manual guide provides all required filenames and exact steps.
-- Full green CI: blocked by confirmed business defects at the pinned SUT revision. The verified demonstration runs contain one stable case per selected API.
-- Defensive security coverage uses source review and routine authentication checks. The suite excludes exploit and vulnerability-reproduction cases.
-- Moodle submission and any oral defense are the student's actions. `Oral_Defense.md` cites the implemented cases.
-
-[Manual evidence guide](HUONG_DAN_BO_SUNG_MINH_CHUNG.md)
-
-## Hosted verification
-
-- [Passing smoke run, b319cd8](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603594223)
-- [Exactly-one-failure smoke run, 7971090](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603623220)
-- [Restored smoke run, 6389da8](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603712368)
-- [Full CI, five defects grouped from 30 failures](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47603594177)
-- [Published issues 1–5](https://github.com/duongtronghoa/hw06-api-testing/issues)
+Nguồn cập nhật và commit theo từng finding nằm trong [Remediation Report](REMEDIATION_REPORT.md). Chưa thực hiện nộp Moodle.

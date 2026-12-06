@@ -1,8 +1,8 @@
 # Bug Report
 
-Five business defects were reproduced with ordinary accounts in the disposable EShop fixture. Each response and before/after trace comes from Newman and the independent local SQLite snapshot. This report groups 30 failed cases by the verified business rules.
+Five business defects were reproduced with ordinary accounts in the disposable EShop fixture. Each response and before/after trace comes from Newman and the independent local SQLite snapshot. This report groups 33 failed cases by the verified business rules.
 
-Environment: Windows, Node.js 25.9.0, 127.0.0.1:3000, EShop commit 85af3ba875c88283615e22cb108f13e2fccaf0e9.
+Environment: Windows, Node.js v25.9.0, http://127.0.0.1:3000, EShop commit 85af3ba875c88283615e22cb108f13e2fccaf0e9.
 
 ## BUG-A-01 · Profile update accepts and persists a phone outside the documented format
 
@@ -20,9 +20,9 @@ Actual: HTTP 200 and SQLite shows the exact nine-digit phone in the updated prof
 
 Severity Medium. Priority High. Case outcomes independently reproduced in per-API and full local runs and the hosted full run.
 
-Related cases: A-001, A-004, A-005, A-006, A-007, A-010, A-011, A-038, A-103, A-105.
+Related cases: A-001, A-004, A-005, A-006, A-007, A-009, A-010, A-011, A-012, A-013, A-038, A-103, A-105.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · [Newman trace](../evidence/bugs/BUG-A-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#A-001). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/1#issuecomment-7451268001) · [Newman trace](../evidence/bugs/BUG-A-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#A-001). Screenshot pending.
 
 ## BUG-B-01 · Order cancellation allows the owner to cancel an order in shipping
 
@@ -42,7 +42,7 @@ Severity High. Priority High. Case outcomes independently reproduced in per-API 
 
 Related cases: B-003.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · [Newman trace](../evidence/bugs/BUG-B-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#B-003). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/2#issuecomment-7451268272) · [Newman trace](../evidence/bugs/BUG-B-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#B-003). Screenshot pending.
 
 ## BUG-C-01 · Product creation persists names outside the required name domain
 
@@ -62,7 +62,7 @@ Severity Medium. Priority High. Case outcomes independently reproduced in per-AP
 
 Related cases: C-003, C-005, C-007, C-008, C-102, C-103.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · [Newman trace](../evidence/bugs/BUG-C-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-003). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/3#issuecomment-7451268601) · [Newman trace](../evidence/bugs/BUG-C-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-003). Screenshot pending.
 
 ## BUG-C-02 · Product creation persists nonpositive, missing, or mistyped prices
 
@@ -82,7 +82,7 @@ Severity High. Priority High. Case outcomes independently reproduced in per-API 
 
 Related cases: C-011, C-013, C-016, C-017, C-018, C-019, C-020, C-038.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · [Newman trace](../evidence/bugs/BUG-C-02.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-011). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/4#issuecomment-7451268945) · [Newman trace](../evidence/bugs/BUG-C-02.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-011). Screenshot pending.
 
 ## BUG-C-03 · Product creation persists absent or missing category references
 
@@ -102,4 +102,10 @@ Severity Medium. Priority High. Case outcomes independently reproduced in per-AP
 
 Related cases: C-022, C-023, C-024, C-026, C-103, C-104.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · [Newman trace](../evidence/bugs/BUG-C-03.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-022). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/5#issuecomment-7451269194) · [Newman trace](../evidence/bugs/BUG-C-03.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-022). Screenshot pending.
+
+## Reaudit notes
+
+A-009, A-012 and A-013 joined BUG-A-01 after adding the populated-phone postcondition. A-014, A-015 and A-026 document clearing or omission without assuming exact semantics. C-016 and C-017 remain grouped under BUG-C-02 because FR-15 applies to the wire input. A coercion policy could change the numeric-string oracle if the course or API contract documents it.
+
+Read-only control discrepancies from the selected source paths are documented in Security Review. This report and its public Issues contain the dynamically verified business defects.

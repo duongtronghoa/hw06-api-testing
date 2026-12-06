@@ -1,21 +1,21 @@
-# Verification checklist
+# Verification checklist after remediation
 
-| Check | Status | Artifact or command |
+This status follows the actual artifacts. See [Remediation Report](REMEDIATION_REPORT.md) for the 40 numbered findings in the supplied independent checklist.
+
+| Check | Status | Evidence |
 |---|---|---|
-| Three API methods, routes and requirements | COMPLETED | reports/Main_Report.md §3; pinned SUT specification |
-| Lecture review | BLOCKED | No separate slides in workspace; Knowledge_Notes.md documents reference study |
-| Original cases, review and extensions | COMPLETED | node scripts/compile-cases.mjs; 117 originals, seven corrections, 15 extensions |
-| Workbook opens and reproduces execution totals | COMPLETED | reports/HW06_Test_Cases.xlsx; cached formulas checked |
-| Latest generated Postman collection and local run | COMPLETED | npm run build; npm test; evidence/local/full/ |
-| All student header values and local host verified | COMPLETED | evidence/local/full/Newman_Report.json and Newman_Console.log |
-| GUI Postman Console evidence | PENDING_STUDENT_ACTION | evidence/screenshots/postman-console.png; manual guide §1 |
-| Five real issue links and matching traces | COMPLETED | evidence/github-issues.json; evidence/bugs/ |
-| Issue screenshots and attachments | PENDING_STUDENT_ACTION | manual guide §3 |
-| Hosted smoke pass/one-fail/restored | COMPLETED | reports/CICD_Report.md; evidence/ci/ |
-| Full all-pass CI | BLOCKED | full commit b319cd8 hosted evidence retains real failures |
-| Hosted screenshots | PENDING_STUDENT_ACTION | manual guide §2 |
-| Agent skill, JSON demo and diagram attribution | COMPLETED | agent-skill/examples/product-validation.json |
-| PDF and Markdown reports | COMPLETED | reports/Main_Report.pdf; ai-audit/ |
-| Actual textual Git log | COMPLETED | git_commit_log.txt inside the package |
-| Correctly named and checked ZIP | COMPLETED | python scripts/package.py --grade 80 |
-| Submission readiness | BLOCKED | Final status and manual capture guide |
+| Three selected APIs and pinned contract | COMPLETED | reports/Main_Report.md §§2–4; installed SUT at 85af3ba |
+| Course slides, templates, group selection and Moodle | PENDING_STUDENT_ACTION | Original brief only under materials; manual guide §4 |
+| 117 originals, 15 corrections and 23 extensions | COMPLETED | reports/Case_Reaudit.md; design/remediation; workbook |
+| Review every formerly OBSERVED and original source case | COMPLETED | Case_Reaudit.md and Security_Review.md |
+| Safe auth, owner binding and known source findings | COMPLETED_WITH_LIMITATIONS | SEC matrix, A-106/A-107/B-106/B-107, A-036/C-039/C-040 |
+| Run all APIs, full and smoke, and verify header | COMPLETED | evidence/local; 126 HTTP cases and 134 requests including setup |
+| Built-in Newman CLI and wrapper exports | COMPLETED | evidence/local/full/Newman_CLI.log, HTML and JSON |
+| Workbook and Postman import/fixtures | COMPLETED | Cached Excel totals; import checked with Collection SDK; fixture setup via wrapper |
+| Confirmed issues and GitHub update comments | COMPLETED | github-issues.json; github-issue-updates.json; evidence/bugs |
+| Full hosted remediation and scoped demo pair | COMPLETED_WITH_LIMITATIONS | reports/CICD_Report.md; full pass absent |
+| Real GUI screenshots | PENDING_STUDENT_ACTION | Manual guide §§1–3 |
+| Actual prototype and diagram | COMPLETED_WITH_LIMITATIONS | Demo lint and semantic review complete; course authorship acceptance pending |
+| Original and remediation interaction records, critique and PDFs | COMPLETED | Ten total exchanges (six original, four remediation); critique 244 words |
+| Real incremental Git history | COMPLETED | Baseline and phase hashes in remediation report; ZIP git log |
+| ZIP with evaluated status | COMPLETED_WITH_LIMITATIONS | output/SUBMISSION_STATUS.md; NOT_READY_FOR_SUBMISSION |

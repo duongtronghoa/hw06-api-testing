@@ -1,31 +1,27 @@
 # Requirements matrix
 
-| ID | Brief | Acceptance criterion | Artifact and evidence | Status |
+| ID | Brief | Acceptance criterion | What was verified | Status |
 |---|---|---|---|---|
-| R01 | pp. 3–4 | One selected endpoint per A/B/C pool | reports/Main_Report.md §3; pinned API spec | COMPLETED |
-| R02 | p. 4 | Review the relevant course lectures | Course slides absent. Knowledge_Notes.md cites ISTQB and SUT sources. | BLOCKED |
-| R03 | p. 4 | Guided AI generation and 35+ candidates per API | AI Audit; workbook Original tabs (38 / 38 / 41) | COMPLETED |
-| R04 | p. 4 | Assess each original and correct incomplete results | Workbook Audit tabs and design/*-audit.json | COMPLETED |
-| R05 | p. 4 | Add at least five independent items per API | design/*-extensions.json, attributed to Student Proxy AI | COMPLETED |
-| R06 | pp. 4, 6–7 | Run the tests with student header and produce Newman evidence | Postman collection; evidence/local/full; 129 total requests | COMPLETED |
-| R07 | pp. 5, 7 | Record features used | reports/Postman_Features.md | COMPLETED |
-| R08 | pp. 5, 7 | Report genuine bugs with issue links | reports/Bug_Report.md; issues 1–5; evidence/bugs | COMPLETED |
-| R09 | pp. 5, 7 | Two CI runs, one all cases passing and one with one failure | Actual smoke pair exists. Full passing is blocked by SUT defects. | BLOCKED |
-| R10 | p. 6 | Postman Console screenshot with MSSV | Manual guide §1 | PENDING_STUDENT_ACTION |
-| R11 | pp. 5, 7 | Actual CI screenshots | Manual guide §2 | PENDING_STUDENT_ACTION |
-| R12 | pp. 5, 7 | Screenshots attached to GitHub issues | Manual guide §3 | PENDING_STUDENT_ACTION |
-| R13 | pp. 5–7 | Generator diagram and pseudocode | agent-skill; Student Proxy AI attribution under student-confirmed substitution | COMPLETED |
-| R14 | pp. 6–7 | Audit and 200–300-word critique in Markdown and PDF | ai-audit; six recorded exchanges; critique 239 words | COMPLETED |
-| R15 | pp. 6–7 | Git history per step and text log | git_commit_log.txt; repository history | COMPLETED |
-| R16 | pp. 7–8 | Main report, public repo, Excel and self-assessment | reports, README.md, GitHub repo | COMPLETED |
-| R17 | pp. 7–8 | Valid submission-ready package | ZIP built and verified; screenshots and full CI gate pending | BLOCKED |
+| R01 | pp. 3–4 | One API per pool; group selection unique | A/B/C routes and FRs verified. Group roster unavailable. | PENDING_STUDENT_ACTION |
+| R02 | p. 4 | Relevant lectures | Course slides absent. Actual standard and SUT sources documented. | BLOCKED |
+| R03 | p. 4 | Guided 35+ per API and techniques | 38/38/41 original; domain/state covered, defensive SEC and compatibility-only schema | COMPLETED_WITH_LIMITATIONS |
+| R04 | p. 4 | Independent review/corrections | 117 checked, 102 VALID, 15 INCOMPLETE corrected, 0 INVALID. Review by Student Proxy AI, attribution recorded. | COMPLETED_WITH_LIMITATIONS |
+| R05 | p. 4 | At least five independent extension cases/API | 9/8/6 with prompt/coverage gap analysis; AI authorship declared | COMPLETED_WITH_LIMITATIONS |
+| R06 | pp. 4, 6–7 | HTTP tests, student header and Newman | 126 HTTP cases, 130 Newman + 4 setup requests, built-in CLI and wrapper exports | COMPLETED |
+| R07 | pp. 5, 7 | List actual features | Postman_Features.md and SDK import check | COMPLETED |
+| R08 | pp. 5, 7 | Bugs, live issue reports and screenshots | Five business defects, five links/comments verified. Screenshots pending. | COMPLETED_WITH_LIMITATIONS |
+| R09 | pp. 5, 7 | Full passing and one-failure CI evidence | The full suite reproduces 33 fail. Historical one-failure demo is scoped smoke. | BLOCKED |
+| R10 | p. 6 | Student ID Postman screenshot | Exact instructions, filename and local command provided. | PENDING_STUDENT_ACTION |
+| R11 | pp. 5, 7 | Hosted screenshots | Exact runs, labels and filenames provided. | PENDING_STUDENT_ACTION |
+| R12 | pp. 5, 7 | Screenshots attached to issues | Full trace links exist. Student attaches screenshots and captures issue pages. | PENDING_STUDENT_ACTION |
+| R13 | pp. 5–7 | Self-drawn diagram and pseudocode | Skill/demo/pseudocode verified, AI diagram attribution explicit. Formal course exception absent. | PENDING_STUDENT_ACTION |
+| R14 | pp. 6–7 | Complete audit and 200–300-word critique | Six preserved + four new interactions, 244 words, Markdown/PDF. No outside-session transcript provided. | COMPLETED_WITH_LIMITATIONS |
+| R15 | pp. 6–7 | Real Git history and text log | Original hashes preserved; remediation commits and actual generated log. | COMPLETED |
+| R16 | pp. 7–8 | Main report, public repo, Excel and grade | Verified live repo, refreshed PDFs/workbook, 78 provisional. | COMPLETED |
+| R17 | pp. 7–8 | Submission-ready package | Dynamic packaging gates produce NOT_READY_FOR_SUBMISSION. | BLOCKED |
 
-Counts are 11 COMPLETED, 3 BLOCKED and 3 PENDING_STUDENT_ACTION. R03 includes defensive security coverage and observational response schemas. See Main Report and Security Review for scope.
-
-| Optional or external | Status | Evidence |
+| Optional or external | Status | File |
 |---|---|---|
-| Reusable skill and genuine demo | COMPLETED | agent-skill/examples/ |
-| YouTube demonstration | OPTIONAL_NOT_IMPLEMENTED | Prototype output and validation are included |
-| OpenAPI conversion | OPTIONAL_NOT_IMPLEMENTED | Pinned Markdown contract used |
-| Oral defense if selected | PENDING_STUDENT_ACTION | Oral_Defense.md |
-| Submit via Moodle | PENDING_STUDENT_ACTION | Student submits after course checks |
+| Skill implementation and live design demo | COMPLETED | agent-skill/examples/ |
+| OpenAPI conversion and video | OPTIONAL_NOT_IMPLEMENTED | Pinned Markdown and actual skill demo retained. |
+| Oral defense and Moodle | PENDING_STUDENT_ACTION | Oral_Defense.md and manual guide |

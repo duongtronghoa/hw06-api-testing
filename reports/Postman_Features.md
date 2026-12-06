@@ -1,9 +1,8 @@
-# Postman features exercised
+# Postman and Newman features actually used
 
-- Collection format 2.1, three endpoint folders, structured request names and contract references.
-- Local environment variables for base URL, disposable user and admin session tokens, and fixture order ID.
-- Collection-level pre-request hook to insert and log X-Student-Id.
-- Test scripts for status outcomes and six observed-response JSON Schema checks. The schema cases retain observational status because the contract does not provide response schemas.
-- Newman data-generated request entries, API authentication with real fixture login, fixture chaining in the harness, repeated requests and source-pinned setup.
-- Local readback/verification, automated execution reports and GitHub Actions artifact upload. The workspace also contains importable Postman environment and collection files for manual use.
-- Postman Console screenshot, GUI Collection Runner and remote monitors are unverified in this run. The required screenshot is listed in the manual evidence guide.
+- Postman collection v2.1 imported via Postman Collection SDK validation, with documented case IDs, three folders, typed request methods, bodies and fixture variable placeholders. Desktop import remains a student GUI task.
+- Environment and collection variables provide the local host, user/admin/second-customer fixture tokens and B order ID placeholder. The wrapper supplies ephemeral values and distinct order IDs per case. The stored collection has no live tokens.
+- The collection pre-request script sets and logs the student header. Per-request assertions check HTTP outcomes and six labeled compatibility schemas.
+- The Node runner uses Newman programmatically for the generated collection and the built-in Newman CLI reporter for stdout. It independently prepares and reads the fixture DB, counts case results, redacts secrets, and exports HTML, JSON and a compact event log.
+- Requests are generated from case JSON ahead of the run. The Postman Desktop Collection Runner with CSV/JSON iterations, cloud monitors and mock servers were not exercised. The `fixtureOrderId` fallback exists only for a targeted manual example; it cannot reproduce the seeded full run by itself.
+- Hosted Actions artifacts and the local wrapper evidence use the same case IDs. The student guide uses one safe A request to capture the original Postman Console requirement.
