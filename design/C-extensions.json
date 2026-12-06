@@ -1,0 +1,68 @@
+[
+  {
+    "technique": "Domain and persistence",
+    "title": "Combine a 255-character name with price one and category three",
+    "operation": "post",
+    "data": {
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "price": 1,
+      "category_id": 3
+    },
+    "kind": "OK",
+    "expectation": "OK A single row persists the three valid boundary/reference values.",
+    "basis": "FR-15 required fields and name/price bounds",
+    "reason": "INT-0004 independently varied the three fields and did not combine their edges."
+  },
+  {
+    "technique": "Domain combination",
+    "title": "Reject a 256-character name with positive price one",
+    "operation": "post",
+    "data": {
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "price": 1
+    },
+    "kind": "REJECT",
+    "expectation": "REJECT Reject the invalid name despite the valid positive lower integer sample.",
+    "basis": "FR-15 name maximum, price > 0",
+    "reason": "INT-0004 isolated the name failure against default price."
+  },
+  {
+    "technique": "Domain combination",
+    "title": "Reject an empty name and unknown category in the same create",
+    "operation": "post",
+    "data": {
+      "name": "",
+      "category_id": 999999999
+    },
+    "kind": "REJECT",
+    "expectation": "REJECT Create no row when both requirements fail, regardless of error precedence.",
+    "basis": "FR-15 name/category required",
+    "reason": "INT-0004 did not combine failures in two required fields."
+  },
+  {
+    "technique": "State integrity",
+    "title": "Verify category-table integrity during a rejected create",
+    "operation": "post",
+    "data": {
+      "name": "Independent category guard",
+      "category_id": 999999999
+    },
+    "verifyCategories": true,
+    "kind": "REJECT",
+    "expectation": "REJECT Create no product and preserve the existing category snapshot.",
+    "basis": "FR-15 category integrity and FR-14 category management",
+    "reason": "INT-0004 observed category integrity only on a valid product create."
+  },
+  {
+    "technique": "Schema and domain",
+    "title": "Observe multibyte length at the inclusive business limit",
+    "operation": "post",
+    "data": {
+      "name": "ááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá"
+    },
+    "kind": "OBSERVE",
+    "expectation": "OBSERVE Record whether character counting treats 255 Unicode letters as 255 characters and whether the value is stored without truncation.",
+    "basis": "FR-15 name bound with no documented encoding-length semantics",
+    "reason": "INT-0004 covered ASCII at the boundary and Unicode only at a short length."
+  }
+]

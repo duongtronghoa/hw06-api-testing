@@ -1,0 +1,1424 @@
+[
+  {
+    "id": "C-001",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Product name has exactly 254 ASCII characters",
+    "operation": "post",
+    "data": {
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "expectation": "OK Create the product and read back the unchanged 254-character name.",
+    "basis": "FR-15 maximum of 255 characters",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "ASCII makes the 254-character three-point boundary unambiguous.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-001",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Product name has exactly 254 ASCII characters",
+      "operation": "post",
+      "data": {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "expectation": "OK Create the product and read back the unchanged 254-character name.",
+      "basis": "FR-15 maximum of 255 characters",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-002",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Product name has exactly 255 ASCII characters",
+    "operation": "post",
+    "data": {
+      "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "expectation": "OK Create the product and read back the unchanged 255-character name.",
+    "basis": "FR-15 inclusive upper name boundary",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "255 is the inclusive maximum explicitly stated in FR-15.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-002",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Product name has exactly 255 ASCII characters",
+      "operation": "post",
+      "data": {
+        "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      },
+      "expectation": "OK Create the product and read back the unchanged 255-character name.",
+      "basis": "FR-15 inclusive upper name boundary",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-003",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Product name has exactly 256 ASCII characters",
+    "operation": "post",
+    "data": {
+      "name": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "expectation": "REJECT Return a client-visible validation error and create no product.",
+    "basis": "FR-15 maximum of 255 characters",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "256 is one beyond the stated maximum; any inserted row proves a breach.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-003",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Product name has exactly 256 ASCII characters",
+      "operation": "post",
+      "data": {
+        "name": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "expectation": "REJECT Return a client-visible validation error and create no product.",
+      "basis": "FR-15 maximum of 255 characters",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-004",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Single-character product name",
+    "operation": "post",
+    "data": {
+      "name": "P"
+    },
+    "expectation": "OK Create a product named P and read it back.",
+    "basis": "FR-15 requires a nonempty name and specifies no larger minimum",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "A nonempty one-character name meets the explicit constraints.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-004",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Single-character product name",
+      "operation": "post",
+      "data": {
+        "name": "P"
+      },
+      "expectation": "OK Create a product named P and read it back.",
+      "basis": "FR-15 requires a nonempty name and specifies no larger minimum",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-005",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Empty product name",
+    "operation": "post",
+    "data": {
+      "name": ""
+    },
+    "expectation": "REJECT Reject the empty required name and create no product.",
+    "basis": "FR-15 required product name",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "An empty string does not satisfy the required product name.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-005",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Empty product name",
+      "operation": "post",
+      "data": {
+        "name": ""
+      },
+      "expectation": "REJECT Reject the empty required name and create no product.",
+      "basis": "FR-15 required product name",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-006",
+    "api": "C",
+    "technique": "Domain",
+    "title": "Whitespace-only product name",
+    "operation": "post",
+    "data": {
+      "name": "   "
+    },
+    "expectation": "OBSERVE Record rejection, trimming or exact storage and retain evidence of the prior and resulting records.",
+    "basis": "FR-15 gives no whitespace normalization rule",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Whitespace normalization and treatment of blank-looking text are unspecified.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-006",
+      "api": "C",
+      "technique": "Domain",
+      "title": "Whitespace-only product name",
+      "operation": "post",
+      "data": {
+        "name": "   "
+      },
+      "expectation": "OBSERVE Record rejection, trimming or exact storage and retain evidence of the prior and resulting records.",
+      "basis": "FR-15 gives no whitespace normalization rule",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-007",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Missing product name",
+    "operation": "raw",
+    "data": {
+      "price": 100000,
+      "category_id": 1
+    },
+    "expectation": "REJECT Reject with a client-visible validation error and create no product.",
+    "basis": "FR-15 required product name",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "The request deliberately omits one explicitly required field.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-007",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Missing product name",
+      "operation": "raw",
+      "data": {
+        "price": 100000,
+        "category_id": 1
+      },
+      "expectation": "REJECT Reject with a client-visible validation error and create no product.",
+      "basis": "FR-15 required product name",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-008",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Null product name",
+    "operation": "post",
+    "data": {
+      "name": null
+    },
+    "expectation": "REJECT Reject absent meaningful name value and create no product.",
+    "basis": "FR-15 required product name",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Null does not provide a required product name.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-008",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Null product name",
+      "operation": "post",
+      "data": {
+        "name": null
+      },
+      "expectation": "REJECT Reject absent meaningful name value and create no product.",
+      "basis": "FR-15 required product name",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-009",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "JSON number used as a product name",
+    "operation": "post",
+    "data": {
+      "name": 417
+    },
+    "expectation": "OBSERVE Record rejection or coercion and verify actual representation if a row exists.",
+    "basis": "API §3.3 gives a JSON string example without an explicit coercion policy",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Name is illustrated as a string but coercion rules are undocumented.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-009",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "JSON number used as a product name",
+      "operation": "post",
+      "data": {
+        "name": 417
+      },
+      "expectation": "OBSERVE Record rejection or coercion and verify actual representation if a row exists.",
+      "basis": "API §3.3 gives a JSON string example without an explicit coercion policy",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-010",
+    "api": "C",
+    "technique": "Domain",
+    "title": "Unicode letters in product name",
+    "operation": "post",
+    "data": {
+      "name": "Bình trà gốm Bát Tràng"
+    },
+    "expectation": "OK Create the product with the submitted name preserved exactly.",
+    "basis": "FR-15 permits product names within length limit, with no alphabet restriction",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Ordinary Unicode letters form a legitimate in-domain name with no stated ASCII restriction.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-010",
+      "api": "C",
+      "technique": "Domain",
+      "title": "Unicode letters in product name",
+      "operation": "post",
+      "data": {
+        "name": "Bình trà gốm Bát Tràng"
+      },
+      "expectation": "OK Create the product with the submitted name preserved exactly.",
+      "basis": "FR-15 permits product names within length limit, with no alphabet restriction",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-011",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Zero price",
+    "operation": "post",
+    "data": {
+      "name": "Zero Price Fixture",
+      "price": 0
+    },
+    "expectation": "REJECT Reject zero and create no product.",
+    "basis": "FR-15 price must be greater than zero",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Zero is excluded by the strictly positive-price rule.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-011",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Zero price",
+      "operation": "post",
+      "data": {
+        "name": "Zero Price Fixture",
+        "price": 0
+      },
+      "expectation": "REJECT Reject zero and create no product.",
+      "basis": "FR-15 price must be greater than zero",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-012",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Positive integer immediately above zero",
+    "operation": "post",
+    "data": {
+      "name": "Unit Price Fixture",
+      "price": 1
+    },
+    "expectation": "OK Create the product and read back a numeric price of one.",
+    "basis": "FR-15 positive price",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "One is a minimal positive integer sample; FR-15 does not require integer-only pricing.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-012",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Positive integer immediately above zero",
+      "operation": "post",
+      "data": {
+        "name": "Unit Price Fixture",
+        "price": 1
+      },
+      "expectation": "OK Create the product and read back a numeric price of one.",
+      "basis": "FR-15 positive price",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-013",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Negative integer immediately below zero",
+    "operation": "post",
+    "data": {
+      "name": "Negative Price Fixture",
+      "price": -1
+    },
+    "expectation": "REJECT Reject the negative price and create no product.",
+    "basis": "FR-15 price must be positive",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Negative one directly tests the negative partition next to zero.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-013",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Negative integer immediately below zero",
+      "operation": "post",
+      "data": {
+        "name": "Negative Price Fixture",
+        "price": -1
+      },
+      "expectation": "REJECT Reject the negative price and create no product.",
+      "basis": "FR-15 price must be positive",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-014",
+    "api": "C",
+    "technique": "Domain/BVA",
+    "title": "Positive fractional price near zero",
+    "operation": "post",
+    "data": {
+      "name": "Fractional Price Fixture",
+      "price": 0.01
+    },
+    "expectation": "OBSERVE Record whether the service accepts and preserves fractional precision, rounds, or rejects.",
+    "basis": "FR-15 states positive number without currency precision",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "FR-15 specifies a positive number. Exact handling near zero is exploratory where currency precision is absent.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-014",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Positive fractional price near zero",
+      "operation": "post",
+      "data": {
+        "name": "Fractional Price Fixture",
+        "price": 0.01
+      },
+      "expectation": "OBSERVE Record whether the service accepts and preserves fractional precision, rounds, or rejects.",
+      "basis": "FR-15 states positive number without currency precision",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-015",
+    "api": "C",
+    "technique": "Domain",
+    "title": "Larger positive whole-unit price",
+    "operation": "post",
+    "data": {
+      "name": "Larger Price Fixture",
+      "price": 987654321
+    },
+    "expectation": "OK Create the product with the positive price preserved exactly.",
+    "basis": "FR-15 gives no upper price limit",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "A substantial positive price works within ordinary representable values; no upper limit is assumed.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-015",
+      "api": "C",
+      "technique": "Domain",
+      "title": "Larger positive whole-unit price",
+      "operation": "post",
+      "data": {
+        "name": "Larger Price Fixture",
+        "price": 987654321
+      },
+      "expectation": "OK Create the product with the positive price preserved exactly.",
+      "basis": "FR-15 gives no upper price limit",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-016",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Valid-looking price expressed as JSON string",
+    "operation": "post",
+    "data": {
+      "name": "String Price Fixture",
+      "price": "100000"
+    },
+    "expectation": "REJECT Reject the nonnumeric JSON type and create no product.",
+    "basis": "FR-15 requires a number; API §3.3 depicts a JSON number",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "A JSON string is not a JSON number under the documented requirement.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-016",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Valid-looking price expressed as JSON string",
+      "operation": "post",
+      "data": {
+        "name": "String Price Fixture",
+        "price": "100000"
+      },
+      "expectation": "REJECT Reject the nonnumeric JSON type and create no product.",
+      "basis": "FR-15 requires a number; API §3.3 depicts a JSON number",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-017",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Boolean price",
+    "operation": "post",
+    "data": {
+      "name": "Boolean Price Fixture",
+      "price": true
+    },
+    "expectation": "REJECT Reject the nonnumeric JSON type and create no product.",
+    "basis": "FR-15 price is required to be a positive number",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "A Boolean does not satisfy the required price type.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-017",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Boolean price",
+      "operation": "post",
+      "data": {
+        "name": "Boolean Price Fixture",
+        "price": true
+      },
+      "expectation": "REJECT Reject the nonnumeric JSON type and create no product.",
+      "basis": "FR-15 price is required to be a positive number",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-018",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Structured price object",
+    "operation": "post",
+    "data": {
+      "name": "Object Price Fixture",
+      "price": {
+        "amount": 100000
+      }
+    },
+    "expectation": "REJECT Reject the object as invalid price and create no product.",
+    "basis": "FR-15 positive numeric price; API §3.3 primitive price field",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "An object does not satisfy the required price type.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-018",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Structured price object",
+      "operation": "post",
+      "data": {
+        "name": "Object Price Fixture",
+        "price": {
+          "amount": 100000
+        }
+      },
+      "expectation": "REJECT Reject the object as invalid price and create no product.",
+      "basis": "FR-15 positive numeric price; API §3.3 primitive price field",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-019",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Missing price",
+    "operation": "raw",
+    "data": {
+      "name": "Missing Price Fixture",
+      "category_id": 1
+    },
+    "expectation": "REJECT Reject missing price and create no product.",
+    "basis": "FR-15 required price",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Price is explicitly required; missing price provides no numeric value.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-019",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Missing price",
+      "operation": "raw",
+      "data": {
+        "name": "Missing Price Fixture",
+        "category_id": 1
+      },
+      "expectation": "REJECT Reject missing price and create no product.",
+      "basis": "FR-15 required price",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-020",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Null price",
+    "operation": "post",
+    "data": {
+      "name": "Null Price Fixture",
+      "price": null
+    },
+    "expectation": "REJECT Reject null price and create no product.",
+    "basis": "FR-15 required positive price",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Null cannot satisfy the positive-number predicate.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-020",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Null price",
+      "operation": "post",
+      "data": {
+        "name": "Null Price Fixture",
+        "price": null
+      },
+      "expectation": "REJECT Reject null price and create no product.",
+      "basis": "FR-15 required positive price",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-021",
+    "api": "C",
+    "technique": "Domain",
+    "title": "Associate a product with a different existing category",
+    "operation": "post",
+    "data": {
+      "name": "Category Two Product",
+      "category_id": 2
+    },
+    "expectation": "OK Create the product with category reference 2 and verify the persisted foreign-key value.",
+    "basis": "FR-15 product categories must be from the existing list",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "INCOMPLETE",
+    "reason": "The name checks category 2 but the expected result adds an otherwise unimplemented category preservation comparison.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-021",
+      "api": "C",
+      "technique": "Domain",
+      "title": "Associate a product with a different existing category",
+      "operation": "post",
+      "data": {
+        "name": "Category Two Product",
+        "category_id": 2
+      },
+      "expectation": "OK Create the product with category reference 2 and preserve stock fixture categories.",
+      "basis": "FR-15 product categories must be from the existing list",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-022",
+    "api": "C",
+    "technique": "Domain/State",
+    "title": "Reject an absent category reference",
+    "operation": "post",
+    "data": {
+      "name": "Absent Category Fixture",
+      "category_id": 999999999
+    },
+    "expectation": "REJECT Reject the nonexistent category reference and create no orphan product.",
+    "basis": "FR-15 requires an existing category",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "An existing-category requirement excludes a reference verified absent in the fixture.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-022",
+      "api": "C",
+      "technique": "Domain/State",
+      "title": "Reject an absent category reference",
+      "operation": "post",
+      "data": {
+        "name": "Absent Category Fixture",
+        "category_id": 999999999
+      },
+      "expectation": "REJECT Reject the nonexistent category reference and create no orphan product.",
+      "basis": "FR-15 requires an existing category",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-023",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Missing category reference",
+    "operation": "raw",
+    "data": {
+      "name": "Missing Category Fixture",
+      "price": 100000
+    },
+    "expectation": "REJECT Reject missing category reference and create no product.",
+    "basis": "FR-15 required category",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Category is expressly required.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-023",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Missing category reference",
+      "operation": "raw",
+      "data": {
+        "name": "Missing Category Fixture",
+        "price": 100000
+      },
+      "expectation": "REJECT Reject missing category reference and create no product.",
+      "basis": "FR-15 required category",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-024",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Null category reference",
+    "operation": "post",
+    "data": {
+      "name": "Null Category Fixture",
+      "category_id": null
+    },
+    "expectation": "REJECT Reject null category reference and create no product.",
+    "basis": "FR-15 requires a reference to an existing category",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "A null category reference cannot map to an existing category.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-024",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Null category reference",
+      "operation": "post",
+      "data": {
+        "name": "Null Category Fixture",
+        "category_id": null
+      },
+      "expectation": "REJECT Reject null category reference and create no product.",
+      "basis": "FR-15 requires a reference to an existing category",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-025",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Alternate JSON string encoding of an existing numeric category",
+    "operation": "post",
+    "data": {
+      "name": "String Category Fixture",
+      "category_id": "2"
+    },
+    "expectation": "OBSERVE Record whether the reference is normalized to category 2 or rejected.",
+    "basis": "API §3.3 depicts a numeric category ID without a formal binding type",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Request examples do not determine string-to-ID coercion semantics.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-025",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Alternate JSON string encoding of an existing numeric category",
+      "operation": "post",
+      "data": {
+        "name": "String Category Fixture",
+        "category_id": "2"
+      },
+      "expectation": "OBSERVE Record whether the reference is normalized to category 2 or rejected.",
+      "basis": "API §3.3 depicts a numeric category ID without a formal binding type",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-026",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Fractional category reference absent from category fixtures",
+    "operation": "post",
+    "data": {
+      "name": "Fractional Category Fixture",
+      "category_id": 1.5
+    },
+    "expectation": "REJECT Reject the unmatched category reference and create no product.",
+    "basis": "FR-15 requires a category from the existing list",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "A fractional value verified absent does not address a listed category.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-026",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Fractional category reference absent from category fixtures",
+      "operation": "post",
+      "data": {
+        "name": "Fractional Category Fixture",
+        "category_id": 1.5
+      },
+      "expectation": "REJECT Reject the unmatched category reference and create no product.",
+      "basis": "FR-15 requires a category from the existing list",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-027",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Omit only description",
+    "operation": "raw",
+    "data": {
+      "name": "No Description Product",
+      "price": 100000,
+      "imageUrl": "https://example.com/one.png",
+      "category_id": 1
+    },
+    "expectation": "OK Create with the required fields and preserve supplied image URL.",
+    "basis": "FR-15 identifies the required fields without description",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "The description is outside the explicit required-field set; verify supplied URL.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-027",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Omit only description",
+      "operation": "raw",
+      "data": {
+        "name": "No Description Product",
+        "price": 100000,
+        "imageUrl": "https://example.com/one.png",
+        "category_id": 1
+      },
+      "expectation": "OK Create with the required fields and preserve supplied image URL.",
+      "basis": "FR-15 identifies the required fields without description",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-028",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Omit only image URL",
+    "operation": "raw",
+    "data": {
+      "name": "No Image Product",
+      "price": 100000,
+      "description": "Fictional QA product",
+      "category_id": 2
+    },
+    "expectation": "OK Create with the required fields and preserve supplied description.",
+    "basis": "FR-15 identifies the required fields without imageUrl",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "The image URL is outside the required-field set; verify supplied description.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-028",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Omit only image URL",
+      "operation": "raw",
+      "data": {
+        "name": "No Image Product",
+        "price": 100000,
+        "description": "Fictional QA product",
+        "category_id": 2
+      },
+      "expectation": "OK Create with the required fields and preserve supplied description.",
+      "basis": "FR-15 identifies the required fields without imageUrl",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-029",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Supply only the three required fields",
+    "operation": "raw",
+    "data": {
+      "name": "Required Fields Product",
+      "price": 100000,
+      "category_id": 3
+    },
+    "expectation": "OK Create the product and read back name, price and the existing category.",
+    "basis": "FR-15 required-field set",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Tests the minimum documented valid field set without claiming optional defaults.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-029",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Supply only the three required fields",
+      "operation": "raw",
+      "data": {
+        "name": "Required Fields Product",
+        "price": 100000,
+        "category_id": 3
+      },
+      "expectation": "OK Create the product and read back name, price and the existing category.",
+      "basis": "FR-15 required-field set",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-030",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Explicit null description while providing a URL",
+    "operation": "post",
+    "data": {
+      "name": "Null Description Product",
+      "description": null
+    },
+    "expectation": "OBSERVE Record whether description can be null, is defaulted, or is rejected.",
+    "basis": "API §3.3 gives no description nullability",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Null handling for description is not described.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-030",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Explicit null description while providing a URL",
+      "operation": "post",
+      "data": {
+        "name": "Null Description Product",
+        "description": null
+      },
+      "expectation": "OBSERVE Record whether description can be null, is defaulted, or is rejected.",
+      "basis": "API §3.3 gives no description nullability",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-031",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Explicit null image URL while providing a description",
+    "operation": "post",
+    "data": {
+      "name": "Null Image Product",
+      "imageUrl": null
+    },
+    "expectation": "OBSERVE Record whether imageUrl can be null, is defaulted, or is rejected.",
+    "basis": "API §3.3 gives no image URL nullability",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Null handling for imageUrl is not described.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-031",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Explicit null image URL while providing a description",
+      "operation": "post",
+      "data": {
+        "name": "Null Image Product",
+        "imageUrl": null
+      },
+      "expectation": "OBSERVE Record whether imageUrl can be null, is defaulted, or is rejected.",
+      "basis": "API §3.3 gives no image URL nullability",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-032",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Explicit empty description",
+    "operation": "post",
+    "data": {
+      "name": "Empty Description Product",
+      "description": ""
+    },
+    "expectation": "OBSERVE Record accepted empty storage, defaulting or rejection.",
+    "basis": "API §3.3 gives no description minimum length",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "FR-15 has no minimum description length.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-032",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Explicit empty description",
+      "operation": "post",
+      "data": {
+        "name": "Empty Description Product",
+        "description": ""
+      },
+      "expectation": "OBSERVE Record accepted empty storage, defaulting or rejection.",
+      "basis": "API §3.3 gives no description minimum length",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-033",
+    "api": "C",
+    "technique": "Domain/Schema",
+    "title": "Relative image reference rather than an absolute URL",
+    "operation": "post",
+    "data": {
+      "name": "Relative Image Product",
+      "imageUrl": "/assets/fixture.png"
+    },
+    "expectation": "OBSERVE Record acceptance and stored value or rejection without requiring network access.",
+    "basis": "API §3.3 illustrates an absolute URL but specifies no syntax or retrieval requirement",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "The example illustrates a URL but does not impose a scheme or require fetching.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-033",
+      "api": "C",
+      "technique": "Domain/Schema",
+      "title": "Relative image reference rather than an absolute URL",
+      "operation": "post",
+      "data": {
+        "name": "Relative Image Product",
+        "imageUrl": "/assets/fixture.png"
+      },
+      "expectation": "OBSERVE Record acceptance and stored value or rejection without requiring network access.",
+      "basis": "API §3.3 illustrates an absolute URL but specifies no syntax or retrieval requirement",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-034",
+    "api": "C",
+    "technique": "State Persistence",
+    "title": "Persist all five ordinary product fields together",
+    "operation": "post",
+    "data": {
+      "name": "Complete Persistence Product",
+      "price": 120345,
+      "description": "Ceramic mug, 300 mL",
+      "imageUrl": "https://example.com/complete.png",
+      "category_id": 3
+    },
+    "expectation": "OK Create and read back all supplied values, identifying the same record independently of a success message.",
+    "basis": "FR-15 create behavior; API §3.3 request fields",
+    "kind": "OK",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "An independent SQLite row verifies the fields rather than trusting a success message.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-034",
+      "api": "C",
+      "technique": "State Persistence",
+      "title": "Persist all five ordinary product fields together",
+      "operation": "post",
+      "data": {
+        "name": "Complete Persistence Product",
+        "price": 120345,
+        "description": "Ceramic mug, 300 mL",
+        "imageUrl": "https://example.com/complete.png",
+        "category_id": 3
+      },
+      "expectation": "OK Create and read back all supplied values, identifying the same record independently of a success message.",
+      "basis": "FR-15 create behavior; API §3.3 request fields",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-035",
+    "api": "C",
+    "technique": "State Isolation",
+    "title": "Creation leaves the existing category list unchanged",
+    "operation": "post",
+    "data": {
+      "name": "Category Isolation Product",
+      "price": 32001,
+      "category_id": 3
+    },
+    "expectation": "OK Create with category 3; compare before and after to verify existing categories retain identifiers and names.",
+    "basis": "FR-15 selects an existing category; FR-14 governs category mutations",
+    "kind": "OK",
+    "source": "INT-0004",
+    "verifyCategories": true,
+    "audit": "INCOMPLETE",
+    "reason": "Independent category snapshot was requested but the original operation does not enable it.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-035",
+      "api": "C",
+      "technique": "State Isolation",
+      "title": "Creation leaves the existing category list unchanged",
+      "operation": "post",
+      "data": {
+        "name": "Category Isolation Product",
+        "price": 32001,
+        "category_id": 3
+      },
+      "expectation": "OK Create with category 3; compare before and after to verify existing categories retain identifiers and names.",
+      "basis": "FR-15 selects an existing category; FR-14 governs category mutations",
+      "kind": "OK",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-036",
+    "api": "C",
+    "technique": "State",
+    "title": "Same product name already exists",
+    "operation": "duplicate",
+    "data": {
+      "name": "Duplicate Name Fixture",
+      "price": 150000,
+      "category_id": 2
+    },
+    "expectation": "OBSERVE Seed the same name at a distinct price and capture prior row before/after plus any new row.",
+    "basis": "FR-15 does not define name uniqueness or collision semantics",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "INCOMPLETE",
+    "reason": "The duplicate setup requires a distinguishable pre-existing record and observation of prior-row modifications.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-036",
+      "api": "C",
+      "technique": "State",
+      "title": "Same product name already exists",
+      "operation": "duplicate",
+      "data": {
+        "name": "Duplicate Name Fixture",
+        "price": 150000,
+        "category_id": 2
+      },
+      "expectation": "OBSERVE Seed the same name with a different price, then record whether the second row is accepted, rejected or causes a prior-row change.",
+      "basis": "FR-15 does not define name uniqueness or collision semantics",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-037",
+    "api": "C",
+    "technique": "Response Schema",
+    "title": "Characterize response to a normal successful create",
+    "operation": "post",
+    "data": {},
+    "expectation": "OBSERVE Record exact status, media type and object keys/types; independently confirm creation.",
+    "basis": "API §3.3 gives no success status or response schema",
+    "kind": "OBSERVE",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Status and field shape are observable metadata, lacking an exact response contract.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-037",
+      "api": "C",
+      "technique": "Response Schema",
+      "title": "Characterize response to a normal successful create",
+      "operation": "post",
+      "data": {},
+      "expectation": "OBSERVE Record exact status, media type and object keys/types; independently confirm creation.",
+      "basis": "API §3.3 gives no success status or response schema",
+      "kind": "OBSERVE",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-038",
+    "api": "C",
+    "technique": "Response Schema",
+    "title": "Characterize validation response with a rejection oracle",
+    "operation": "post",
+    "data": {
+      "name": "Validation Response Fixture",
+      "price": -42
+    },
+    "expectation": "REJECT Reject negative price and create no product; record exact status, media type, and error key/value types as run observations.",
+    "basis": "FR-15 positive-price rule; API §3.3 gives no error schema",
+    "kind": "REJECT",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Negative price provides a valid rejection oracle while the error shape remains informational.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-038",
+      "api": "C",
+      "technique": "Response Schema",
+      "title": "Characterize validation response with a rejection oracle",
+      "operation": "post",
+      "data": {
+        "name": "Validation Response Fixture",
+        "price": -42
+      },
+      "expectation": "REJECT Reject negative price and create no product; record exact status, media type, and error key/value types as run observations.",
+      "basis": "FR-15 positive-price rule; API §3.3 gives no error schema",
+      "kind": "REJECT",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-039",
+    "api": "C",
+    "technique": "Security Review",
+    "title": "Inspect create-product route authentication",
+    "operation": "review",
+    "data": {},
+    "expectation": "STATIC Confirm the route requires authenticated identity before writing product data.",
+    "basis": "FR-12 requires a valid JWT on product writes; SEC-02",
+    "kind": "STATIC",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Authentication is explicitly required and can be reviewed through route middleware.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-039",
+      "api": "C",
+      "technique": "Security Review",
+      "title": "Inspect create-product route authentication",
+      "operation": "review",
+      "data": {},
+      "expectation": "STATIC Confirm the route requires authenticated identity before writing product data.",
+      "basis": "FR-12 requires a valid JWT on product writes; SEC-02",
+      "kind": "STATIC",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-040",
+    "api": "C",
+    "technique": "Security Review",
+    "title": "Inspect create-product route admin authorization",
+    "operation": "review",
+    "data": {},
+    "expectation": "STATIC Confirm the route requires the authenticated admin role before writing product data.",
+    "basis": "FR-12 admin role requirement; SEC-03",
+    "kind": "STATIC",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Authorization is an explicit admin guard and is best assessed here from source.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-040",
+      "api": "C",
+      "technique": "Security Review",
+      "title": "Inspect create-product route admin authorization",
+      "operation": "review",
+      "data": {},
+      "expectation": "STATIC Confirm the route requires the authenticated admin role before writing product data.",
+      "basis": "FR-12 admin role requirement; SEC-03",
+      "kind": "STATIC",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-041",
+    "api": "C",
+    "technique": "Security Review",
+    "title": "Inspect create-product value binding to database parameters",
+    "operation": "review",
+    "data": {},
+    "expectation": "STATIC Confirm user-controlled field values are passed as bound database parameters.",
+    "basis": "SEC-05 parameterized query requirement",
+    "kind": "STATIC",
+    "source": "INT-0004",
+    "audit": "VALID",
+    "reason": "Bound parameter handling is verifiable without sending attack inputs.",
+    "reviewer": "Student Proxy AI (Codex)",
+    "original": {
+      "id": "C-041",
+      "api": "C",
+      "technique": "Security Review",
+      "title": "Inspect create-product value binding to database parameters",
+      "operation": "review",
+      "data": {},
+      "expectation": "STATIC Confirm user-controlled field values are passed as bound database parameters.",
+      "basis": "SEC-05 parameterized query requirement",
+      "kind": "STATIC",
+      "source": "INT-0004"
+    }
+  },
+  {
+    "id": "C-101",
+    "api": "C",
+    "technique": "Domain and persistence",
+    "title": "Combine a 255-character name with price one and category three",
+    "operation": "post",
+    "data": {
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "price": 1,
+      "category_id": 3
+    },
+    "kind": "OK",
+    "expectation": "OK A single row persists the three valid boundary/reference values.",
+    "basis": "FR-15 required fields and name/price bounds",
+    "reason": "INT-0004 independently varied the three fields and did not combine their edges.",
+    "source": "Student Proxy AI extension",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "C-102",
+    "api": "C",
+    "technique": "Domain combination",
+    "title": "Reject a 256-character name with positive price one",
+    "operation": "post",
+    "data": {
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "price": 1
+    },
+    "kind": "REJECT",
+    "expectation": "REJECT Reject the invalid name despite the valid positive lower integer sample.",
+    "basis": "FR-15 name maximum, price > 0",
+    "reason": "INT-0004 isolated the name failure against default price.",
+    "source": "Student Proxy AI extension",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "C-103",
+    "api": "C",
+    "technique": "Domain combination",
+    "title": "Reject an empty name and unknown category in the same create",
+    "operation": "post",
+    "data": {
+      "name": "",
+      "category_id": 999999999
+    },
+    "kind": "REJECT",
+    "expectation": "REJECT Create no row when both requirements fail, regardless of error precedence.",
+    "basis": "FR-15 name/category required",
+    "reason": "INT-0004 did not combine failures in two required fields.",
+    "source": "Student Proxy AI extension",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "C-104",
+    "api": "C",
+    "technique": "State integrity",
+    "title": "Verify category-table integrity during a rejected create",
+    "operation": "post",
+    "data": {
+      "name": "Independent category guard",
+      "category_id": 999999999
+    },
+    "verifyCategories": true,
+    "kind": "REJECT",
+    "expectation": "REJECT Create no product and preserve the existing category snapshot.",
+    "basis": "FR-15 category integrity and FR-14 category management",
+    "reason": "INT-0004 observed category integrity only on a valid product create.",
+    "source": "Student Proxy AI extension",
+    "audit": "EXTENDED"
+  },
+  {
+    "id": "C-105",
+    "api": "C",
+    "technique": "Schema and domain",
+    "title": "Observe multibyte length at the inclusive business limit",
+    "operation": "post",
+    "data": {
+      "name": "ááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá"
+    },
+    "kind": "OBSERVE",
+    "expectation": "OBSERVE Record whether character counting treats 255 Unicode letters as 255 characters and whether the value is stored without truncation.",
+    "basis": "FR-15 name bound with no documented encoding-length semantics",
+    "reason": "INT-0004 covered ASCII at the boundary and Unicode only at a short length.",
+    "source": "Student Proxy AI extension",
+    "audit": "EXTENDED"
+  }
+]
