@@ -1,0 +1,21 @@
+{
+  "id": "INT-0005",
+  "sentAt": "2026-12-06T03:29:37.821Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "review follow-up",
+  "api": "A/B",
+  "purpose": "Challenge actual failures and CI smoke scope",
+  "prompt": "raw/INT-0005.prompt.txt",
+  "output": "raw/INT-0005.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:29:37+07:00",
+  "outputSavedLocal": "2026-12-06T10:30:02+07:00",
+  "review": "Verified both confirmed examples against Newman, persisted snapshots and the actual CI results.",
+  "decision": "Report two separate smoke demos and the genuine red full run. Keep all original oracles.",
+  "verification": "Pinned API spec and functional requirements; design audit records and actual evidence where applicable.",
+  "followup": null,
+  "deliverable": "reports/Bug_Report.md and reports/CICD_Report.md"
+}

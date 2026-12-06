@@ -1,1 +1,21 @@
-{"id":"INT-0003","sentAt":"2026-12-06T03:24:09.010Z","courseTimezone":"Asia/Saigon","tool":"OpenAI Codex collaboration","sender":"STUDENT_PROXY (/root)","receiver":"AI_TESTING_ASSISTANT (/root/ai_testing_assistant)","phase":"case generation","api":"B","purpose":"Generate owner state, ID and response cases after checking FR-10","prompt":"raw/INT-0003.prompt.txt","output":"raw/INT-0003.output.md"}
+{
+  "id": "INT-0003",
+  "sentAt": "2026-12-06T03:24:09.010Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "case generation",
+  "api": "B",
+  "purpose": "Generate owner state, ID and response cases after checking FR-10",
+  "prompt": "raw/INT-0003.prompt.txt",
+  "output": "raw/INT-0003.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:24:09+07:00",
+  "outputSavedLocal": "2026-12-06T10:25:16+07:00",
+  "review": "Read all 38 B cases. B-011 claimed a history HTTP check without an HTTP read. B-012 lacked the promised control fixture.",
+  "decision": "Accept 36 originals and apply 2 corrections. Use the explicit FR-10 rule for B-003.",
+  "verification": "Pinned API spec and functional requirements; design audit records and actual evidence where applicable.",
+  "followup": "INT-0005",
+  "deliverable": "cases/B.json"
+}

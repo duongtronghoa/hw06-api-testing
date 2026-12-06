@@ -1,0 +1,21 @@
+{
+  "id": "INT-0006",
+  "sentAt": "2026-12-06T03:32:58.987Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "skill demo",
+  "api": "C",
+  "purpose": "Execute real AI semantic generation with the extracted spec packet",
+  "prompt": "raw/INT-0006.prompt.txt",
+  "output": "raw/INT-0006.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:32:58+07:00",
+  "outputSavedLocal": "2026-12-06T10:33:32+07:00",
+  "review": "Ran the shipped validator on five real candidates. Confirmed one literal 255-character name and two conservative oracle labels.",
+  "decision": "Preserve the original, extracted JSON and validator output. Keep this skill sample independent of suite totals.",
+  "verification": "Pinned API spec and functional requirements; design audit records and actual evidence where applicable.",
+  "followup": null,
+  "deliverable": "agent-skill/examples/"
+}

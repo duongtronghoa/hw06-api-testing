@@ -9,5 +9,13 @@
   "api": "A/B/C",
   "purpose": "Establish contract oracles and fixture design",
   "prompt": "raw/INT-0001.prompt.txt",
-  "output": "raw/INT-0001.output.md"
+  "output": "raw/INT-0001.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:20:45+07:00",
+  "outputSavedLocal": "2026-12-06T10:21:22+07:00",
+  "review": "Verified the rule hierarchy and display examples against API §§2.2, 3.3 and 4.6 and FR-04/10/12/15.",
+  "decision": "Use state changes and business constraints for verdicts. Exact responses remain observations.",
+  "verification": "Pinned API spec and functional requirements; design audit records and actual evidence where applicable.",
+  "followup": "INT-0002",
+  "deliverable": "Knowledge_Notes.md"
 }

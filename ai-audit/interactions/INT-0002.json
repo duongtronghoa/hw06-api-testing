@@ -1,1 +1,21 @@
-{"id":"INT-0002","sentAt":"2026-12-06T03:21:48.979Z","courseTimezone":"Asia/Saigon","tool":"OpenAI Codex collaboration","sender":"STUDENT_PROXY (/root)","receiver":"AI_TESTING_ASSISTANT (/root/ai_testing_assistant)","phase":"case generation","api":"A","purpose":"Generate profile cases using contract versus exploratory oracles","prompt":"raw/INT-0002.prompt.txt","output":"raw/INT-0002.output.md"}
+{
+  "id": "INT-0002",
+  "sentAt": "2026-12-06T03:21:48.979Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "case generation",
+  "api": "A",
+  "purpose": "Generate profile cases using contract versus exploratory oracles",
+  "prompt": "raw/INT-0002.prompt.txt",
+  "output": "raw/INT-0002.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:21:48+07:00",
+  "outputSavedLocal": "2026-12-06T10:22:46+07:00",
+  "review": "Read all 38 A cases; verified literal boundaries. A-031 and A-033 needed wording and phase-specific readback.",
+  "decision": "Accept 36 originals and apply 2 corrections; extend separately.",
+  "verification": "Pinned API spec and functional requirements; design audit records and actual evidence where applicable.",
+  "followup": "INT-0005",
+  "deliverable": "cases/A.json"
+}

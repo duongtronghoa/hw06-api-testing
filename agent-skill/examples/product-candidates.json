@@ -1,0 +1,93 @@
+[
+  {
+    "id": "DEMO-C-01",
+    "technique": "Domain boundary",
+    "scenario": "Create with a name at the inclusive 255-character limit.",
+    "input": {
+      "method": "POST",
+      "path": "/api/products",
+      "actor": "authenticated admin",
+      "body": {
+        "name": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+        "price": 100000,
+        "category_id": 1
+      }
+    },
+    "outcome": "One product is created with the supplied finite positive price, seeded category reference, and exact 255-character name.",
+    "evidence": "Capture request and result. Independently read the new row and verify its name length and value.",
+    "oracle": "contract",
+    "source": "FR-15 name limit and required data; API §3.3 create request"
+  },
+  {
+    "id": "DEMO-C-02",
+    "technique": "Required-field validation",
+    "scenario": "Submit a product without its required price.",
+    "input": {
+      "method": "POST",
+      "path": "/api/products",
+      "actor": "authenticated admin",
+      "body": {
+        "name": "Demo Missing Price",
+        "category_id": 1
+      }
+    },
+    "outcome": "The create is rejected and the product set is unchanged.",
+    "evidence": "Capture the response and verify that the uniquely named fixture does not exist after the request.",
+    "oracle": "contract",
+    "source": "FR-15 required positive price"
+  },
+  {
+    "id": "DEMO-C-03",
+    "technique": "Persistence and reference integrity",
+    "scenario": "Persist a new product against an independently verified seeded category.",
+    "input": {
+      "method": "POST",
+      "path": "/api/products",
+      "actor": "authenticated admin",
+      "body": {
+        "name": "Demo Category Integrity",
+        "price": 23,
+        "category_id": 1
+      }
+    },
+    "outcome": "The new product persists with the requested name, positive price and reference to the seeded existing category.",
+    "evidence": "Before sending, verify category 1 exists and the named product does not. Afterward, independently read the product and category, and verify the new product references the same existing category.",
+    "oracle": "contract",
+    "source": "FR-15 create and existing-category requirements; API §3.3 category_id example"
+  },
+  {
+    "id": "DEMO-C-04",
+    "technique": "Response observation",
+    "scenario": "Characterize the response to a routine admin create.",
+    "input": {
+      "method": "POST",
+      "path": "/api/products",
+      "actor": "authenticated admin",
+      "body": {
+        "name": "Demo Response Product",
+        "price": 48000,
+        "description": "Ceramic cup",
+        "imageUrl": "https://example.com/cup.png",
+        "category_id": 1
+      }
+    },
+    "outcome": "Record actual response status, media type and body shape as observations.",
+    "evidence": "Keep the response status, media type and top-level field names and types if JSON parses. Use a separate fixture read to distinguish the response from persistence.",
+    "oracle": "observation",
+    "source": "API §3.3 gives the request example and omits a response schema or exact status"
+  },
+  {
+    "id": "DEMO-C-05",
+    "technique": "Defensive access-control review",
+    "scenario": "Review the authentication and admin authorization gates on the create handler.",
+    "input": {
+      "method": "POST",
+      "path": "/api/products",
+      "execution": "source review only"
+    },
+    "outcome": "The route should require a valid signed identity with admin role before any product write can occur.",
+    "evidence": "Record route registration and gate references, and verify their ordering on every write path by source inspection.",
+    "oracle": "source-review",
+    "source": "FR-12 valid JWT and admin role requirements"
+  }
+]

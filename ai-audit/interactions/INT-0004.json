@@ -1,1 +1,21 @@
-{"id":"INT-0004","sentAt":"2026-12-06T03:25:48.756Z","courseTimezone":"Asia/Saigon","tool":"OpenAI Codex collaboration","sender":"STUDENT_PROXY (/root)","receiver":"AI_TESTING_ASSISTANT (/root/ai_testing_assistant)","phase":"case generation","api":"C","purpose":"Generate product cases with three required fields and explicit exploratory dimensions","prompt":"raw/INT-0004.prompt.txt","output":"raw/INT-0004.output.md"}
+{
+  "id": "INT-0004",
+  "sentAt": "2026-12-06T03:25:48.756Z",
+  "courseTimezone": "Asia/Saigon",
+  "tool": "OpenAI Codex collaboration",
+  "sender": "STUDENT_PROXY (/root)",
+  "receiver": "AI_TESTING_ASSISTANT (/root/ai_testing_assistant)",
+  "phase": "case generation",
+  "api": "C",
+  "purpose": "Generate product cases with three required fields and explicit exploratory dimensions",
+  "prompt": "raw/INT-0004.prompt.txt",
+  "output": "raw/INT-0004.output.md",
+  "model": "OpenAI Codex; exact runtime model not exposed",
+  "timeLocal": "2026-12-06T10:25:48+07:00",
+  "outputSavedLocal": "2026-12-06T10:26:52+07:00",
+  "review": "Read all 41 C cases. Checked literal name lengths. C-021, C-035 and C-036 originally lacked fully supported fixtures or checks.",
+  "decision": "Accept 38 originals and apply 3 corrections. Use readback to distinguish successful insertion from a response-only anomaly.",
+  "verification": "Pinned API spec and functional requirements; design audit records and actual evidence where applicable.",
+  "followup": "INT-0006",
+  "deliverable": "cases/C.json"
+}
