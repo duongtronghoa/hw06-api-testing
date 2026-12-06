@@ -1,0 +1,42 @@
+{
+  "upstreamCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "patchAuthor": {
+    "name": "Codex Student Proxy",
+    "email": "240400110+duongtronghoa@users.noreply.github.com"
+  },
+  "stages": {
+    "passing": "a70ced2220e0df4a1bd9be4fbd6d8015ac6771da",
+    "failing": "9ad1fd0e8af5cd45be06e7034442ca5f98bed7f4",
+    "restored": "f0520d9baa355f29b21611d8087fd4cf5a9aa967"
+  },
+  "patches": [
+    {
+      "file": "01-profile.patch",
+      "commit": "cc707ffc3a047624a9b7238d68b6a5e887253420"
+    },
+    {
+      "file": "02-orders.patch",
+      "commit": "3ec7effc43f498fb3c0c11da2aa63f675f6b2a3f"
+    },
+    {
+      "file": "03-products.patch",
+      "commit": "e16849fa3ba29c7677570f5ae3a020d8266959e4"
+    },
+    {
+      "file": "04-rendering.patch",
+      "commit": "73c856404c4c94f5561f5f54864f88a175551c31"
+    },
+    {
+      "file": "05-admin-terminal.patch",
+      "commit": "a70ced2220e0df4a1bd9be4fbd6d8015ac6771da"
+    },
+    {
+      "file": "06-controlled-regression.patch",
+      "commit": "9ad1fd0e8af5cd45be06e7034442ca5f98bed7f4"
+    },
+    {
+      "file": "07-restore-validation.patch",
+      "commit": "f0520d9baa355f29b21611d8087fd4cf5a9aa967"
+    }
+  ]
+}

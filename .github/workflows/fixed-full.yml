@@ -1,0 +1,38 @@
+name: EShop fixed SUT full contract suite
+on:
+  push:
+    branches: [sut-fixed-ci]
+    paths: ['fixed-sut/active-stage.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixed-contract:
+    if: github.ref_name == 'sut-fixed-ci'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Reconstruct and install selected fixed SUT
+        run: |
+          node scripts/materialize-fixed-sut.mjs
+          npm ci --prefix .sut-fixed/backend
+          npm ci
+      - name: Execute full fixed-SUT contract suite
+        shell: bash
+        run: |
+          set -o pipefail
+          stage=$(cat fixed-sut/active-stage.txt)
+          directory="output/execution/fixed-$stage/full"
+          mkdir -p "$directory"
+          node scripts/run-newman.mjs full --fixed "$stage" | tee "$directory/Newman_CLI.log"
+      - name: Upload full-suite artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixed-full-evidence
+          path: output/execution/fixed-*/full/
+          if-no-files-found: error

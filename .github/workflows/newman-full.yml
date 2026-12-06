@@ -1,6 +1,7 @@
 name: EShop Newman full contract suite
 on:
   push:
+    branches: [main]
     paths: ['cases/**', 'scripts/**', 'postman/**', 'package*.json', '.github/workflows/newman-full.yml']
   workflow_dispatch:
 permissions:

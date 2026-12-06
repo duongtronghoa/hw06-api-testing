@@ -1,0 +1,23 @@
+From 9ad1fd0e8af5cd45be06e7034442ca5f98bed7f4 Mon Sep 17 00:00:00 2001
+From: Codex Student Proxy <240400110+duongtronghoa@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 04:38:44 +0000
+Subject: [PATCH] Demonstrate an over-restrictive second digit in profile phone
+ validation
+
+---
+ backend/server.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/backend/server.js b/backend/server.js
+index cd3ea9d..a38fb57 100644
+--- a/backend/server.js
++++ b/backend/server.js
+@@ -118,7 +118,7 @@ app.get("/api/users/me", authenticateToken, (req, res) => {
+ app.put("/api/users/me", authenticateToken, (req, res) => {
+   const { name, shipping_address, phone } = req.body;
+   const populated = phone !== undefined && phone !== null && phone !== "";
+-  if (populated && (typeof phone !== "string" || !/^0\p{Nd}{9,10}$/u.test(phone))) {
++  if (populated && (typeof phone !== "string" || !/^0[1-9]\p{Nd}{8,9}$/u.test(phone))) {
+     return res.status(400).json({ error: "Invalid phone number." });
+   }
+ 
