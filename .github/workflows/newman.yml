@@ -1,4 +1,4 @@
-name: EShop Newman
+name: EShop Newman smoke
 on:
   push:
   workflow_dispatch:
@@ -7,10 +7,6 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [demo, full]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,11 +20,11 @@ jobs:
           npm ci --prefix .sut/backend
           npm ci
       - name: Execute Newman and verify persisted state
-        run: node scripts/run-newman.mjs ${{ matrix.suite }}
+        run: npm run demo
       - name: Upload Newman evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: newman-${{ matrix.suite }}
-          path: output/execution/${{ matrix.suite }}
+          name: newman-demo
+          path: output/execution/demo
           if-no-files-found: warn

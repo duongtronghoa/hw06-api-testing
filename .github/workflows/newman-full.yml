@@ -1,0 +1,31 @@
+name: EShop Newman full contract suite
+on:
+  push:
+    paths: ['cases/**', 'scripts/**', 'postman/**', 'package*.json', '.github/workflows/newman-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned backend and Newman
+        run: |
+          git clone --quiet https://github.com/ttbhanh/eshop-sut.git .sut
+          git -C .sut checkout --quiet 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          npm ci --prefix .sut/backend
+          npm ci
+      - name: Execute full contract suite
+        run: npm test
+      - name: Upload results even on failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-full
+          path: output/execution/full
+          if-no-files-found: warn
