@@ -1,0 +1,180 @@
+{
+  "C-001": {
+    "verdict": "VALID",
+    "reason": "ASCII makes the 254-character three-point boundary unambiguous."
+  },
+  "C-002": {
+    "verdict": "VALID",
+    "reason": "255 is the inclusive maximum explicitly stated in FR-15."
+  },
+  "C-003": {
+    "verdict": "VALID",
+    "reason": "256 is one beyond the stated maximum; any inserted row proves a breach."
+  },
+  "C-004": {
+    "verdict": "VALID",
+    "reason": "A nonempty one-character name meets the explicit constraints."
+  },
+  "C-005": {
+    "verdict": "VALID",
+    "reason": "An empty string does not satisfy the required product name."
+  },
+  "C-006": {
+    "verdict": "VALID",
+    "reason": "Whitespace normalization and treatment of blank-looking text are unspecified."
+  },
+  "C-007": {
+    "verdict": "VALID",
+    "reason": "The request deliberately omits one explicitly required field."
+  },
+  "C-008": {
+    "verdict": "VALID",
+    "reason": "Null does not provide a required product name."
+  },
+  "C-009": {
+    "verdict": "VALID",
+    "reason": "Name is illustrated as a string but coercion rules are undocumented."
+  },
+  "C-010": {
+    "verdict": "VALID",
+    "reason": "Ordinary Unicode letters form a legitimate in-domain name with no stated ASCII restriction."
+  },
+  "C-011": {
+    "verdict": "VALID",
+    "reason": "Zero is excluded by the strictly positive-price rule."
+  },
+  "C-012": {
+    "verdict": "VALID",
+    "reason": "One is a minimal positive integer sample; FR-15 does not require integer-only pricing."
+  },
+  "C-013": {
+    "verdict": "VALID",
+    "reason": "Negative one directly tests the negative partition next to zero."
+  },
+  "C-014": {
+    "verdict": "VALID",
+    "reason": "FR-15 specifies a positive number. Exact handling near zero is exploratory where currency precision is absent."
+  },
+  "C-015": {
+    "verdict": "VALID",
+    "reason": "A substantial positive price works within ordinary representable values; no upper limit is assumed."
+  },
+  "C-016": {
+    "verdict": "VALID",
+    "reason": "A JSON string is not a JSON number under the documented requirement."
+  },
+  "C-017": {
+    "verdict": "VALID",
+    "reason": "A Boolean does not satisfy the required price type."
+  },
+  "C-018": {
+    "verdict": "VALID",
+    "reason": "An object does not satisfy the required price type."
+  },
+  "C-019": {
+    "verdict": "VALID",
+    "reason": "Price is explicitly required; missing price provides no numeric value."
+  },
+  "C-020": {
+    "verdict": "VALID",
+    "reason": "Null cannot satisfy the positive-number predicate."
+  },
+  "C-021": {
+    "verdict": "INCOMPLETE",
+    "reason": "The name checks category 2 but the expected result adds an otherwise unimplemented category preservation comparison.",
+    "correction": {
+      "expectation": "OK Create the product with category reference 2 and verify the persisted foreign-key value."
+    }
+  },
+  "C-022": {
+    "verdict": "VALID",
+    "reason": "An existing-category requirement excludes a reference verified absent in the fixture."
+  },
+  "C-023": {
+    "verdict": "VALID",
+    "reason": "Category is expressly required."
+  },
+  "C-024": {
+    "verdict": "VALID",
+    "reason": "A null category reference cannot map to an existing category."
+  },
+  "C-025": {
+    "verdict": "VALID",
+    "reason": "Request examples do not determine string-to-ID coercion semantics."
+  },
+  "C-026": {
+    "verdict": "VALID",
+    "reason": "A fractional value verified absent does not address a listed category."
+  },
+  "C-027": {
+    "verdict": "VALID",
+    "reason": "The description is outside the explicit required-field set; verify supplied URL."
+  },
+  "C-028": {
+    "verdict": "VALID",
+    "reason": "The image URL is outside the required-field set; verify supplied description."
+  },
+  "C-029": {
+    "verdict": "VALID",
+    "reason": "Tests the minimum documented valid field set without claiming optional defaults."
+  },
+  "C-030": {
+    "verdict": "VALID",
+    "reason": "Null handling for description is not described."
+  },
+  "C-031": {
+    "verdict": "VALID",
+    "reason": "Null handling for imageUrl is not described."
+  },
+  "C-032": {
+    "verdict": "VALID",
+    "reason": "FR-15 has no minimum description length."
+  },
+  "C-033": {
+    "verdict": "VALID",
+    "reason": "The example illustrates a URL but does not impose a scheme or require fetching."
+  },
+  "C-034": {
+    "verdict": "VALID",
+    "reason": "An independent SQLite row verifies the fields rather than trusting a success message."
+  },
+  "C-035": {
+    "verdict": "INCOMPLETE",
+    "reason": "Independent category snapshot was requested but the original operation does not enable it.",
+    "correction": {
+      "verifyCategories": true
+    }
+  },
+  "C-036": {
+    "verdict": "INCOMPLETE",
+    "reason": "The duplicate setup requires a distinguishable pre-existing record and observation of prior-row modifications.",
+    "correction": {
+      "data": {
+        "name": "Duplicate Name Fixture",
+        "price": 150000,
+        "category_id": 2
+      },
+      "expectation": "OBSERVE Seed the same name at a distinct price and capture prior row before/after plus any new row."
+    }
+  },
+  "C-037": {
+    "verdict": "VALID",
+    "reason": "Status and field shape are observable metadata, lacking an exact response contract."
+  },
+  "C-038": {
+    "verdict": "VALID",
+    "reason": "Negative price provides a valid rejection oracle while the error shape remains informational."
+  },
+  "C-039": {
+    "verdict": "VALID",
+    "reason": "Authentication is explicitly required and can be reviewed through route middleware."
+  },
+  "C-040": {
+    "verdict": "VALID",
+    "reason": "Authorization is an explicit admin guard and is best assessed here from source."
+  },
+  "C-041": {
+    "verdict": "VALID",
+    "reason": "Bound parameter handling is verifiable without sending attack inputs."
+  }
+}
