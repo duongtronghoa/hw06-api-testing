@@ -1,0 +1,71 @@
+[
+  {
+    "technique": "State and isolation",
+    "title": "Cancel a confirmed order while a second pending order remains untouched",
+    "operation": "cancel",
+    "data": {
+      "state": "confirmed",
+      "amount": 200123
+    },
+    "verifyPeer": true,
+    "kind": "OK",
+    "expectation": "OK Only the confirmed order becomes canceled; confirm the other order remains pending.",
+    "basis": "FR-10 and API §4.6 single-target mutation",
+    "reason": "INT-0003 has a pending selected/control pair, with no confirmed selected row against pending control."
+  },
+  {
+    "technique": "State and isolation",
+    "title": "Keep an independent pending order unchanged when a delivered order is rejected",
+    "operation": "cancel",
+    "data": {
+      "state": "delivered"
+    },
+    "verifyPeer": true,
+    "kind": "REJECT",
+    "expectation": "REJECT Preserve both the delivered target and independent pending control.",
+    "basis": "FR-10 terminal guard and API §4.6 single-target mutation",
+    "reason": "INT-0003 tested rejections and isolation in separate cases."
+  },
+  {
+    "technique": "State and persistence",
+    "title": "Verify the same order data across both confirmed cancel attempts",
+    "operation": "repeat",
+    "data": {
+      "state": "confirmed",
+      "amount": 200123,
+      "address": "Room 12, 91 Fixture Road"
+    },
+    "verifyPeer": true,
+    "kind": "REJECT",
+    "expectation": "REJECT First succeeds and second rejects; order data and independent control remain intact.",
+    "basis": "FR-10 valid confirmed transition followed by terminal rejection",
+    "reason": "INT-0003 repeated the transition without a non-default fixture and an independent control."
+  },
+  {
+    "technique": "Identifier and isolation",
+    "title": "Reject an absent identifier with a live control order",
+    "operation": "cancel",
+    "data": {
+      "id": "unknown",
+      "state": "confirmed"
+    },
+    "verifyPeer": true,
+    "kind": "REJECT",
+    "expectation": "REJECT Preserve both addressable orders when the request targets a known absent identifier.",
+    "basis": "API §4.6 existing-target rule",
+    "reason": "INT-0003 did not seed and assert a separately tracked control in its absent-reference case."
+  },
+  {
+    "technique": "Request schema",
+    "title": "Observe cancel with an explicit Boolean false body",
+    "operation": "cancel",
+    "data": {
+      "state": "confirmed",
+      "body": false
+    },
+    "kind": "OBSERVE",
+    "expectation": "OBSERVE Capture parser handling of a Boolean scalar and observe the order state.",
+    "basis": "API §4.6 does not define a cancellation request body",
+    "reason": "INT-0003 included string, null and array but omitted the Boolean class."
+  }
+]
