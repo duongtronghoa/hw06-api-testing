@@ -1,0 +1,263 @@
+EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T03:29:44.279Z
+GET http://127.0.0.1:3000/api/categories HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+A-001 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-001 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-002 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-002 PASS
+A-003 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-003 PASS
+A-004 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-004 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-005 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-005 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-006 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-006 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-007 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-007 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-008 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-008 OBSERVED
+A-009 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-009 OBSERVED
+A-010 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-010 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-011 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-011 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-012 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-012 OBSERVED
+A-013 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-013 OBSERVED
+A-014 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-014 OBSERVED
+A-015 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-015 OBSERVED
+A-016 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-016 PASS
+A-017 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-017 PASS
+A-018 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-018 OBSERVED
+A-019 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-019 OBSERVED
+A-020 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-020 OBSERVED
+A-021 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-021 OBSERVED
+A-022 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-022 PASS
+A-023 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-023 OBSERVED
+A-024 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-024 OBSERVED
+A-025 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-025 OBSERVED
+A-026 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-026 OBSERVED
+A-027 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-027 OBSERVED
+A-028 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-028 OBSERVED
+A-029 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-029 OBSERVED
+A-030 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-030 OBSERVED
+A-031 PUT http://127.0.0.1:3000/api/users/me HTTP 400 X-Student-Id: 23120127
+A-031 OBSERVED
+A-032 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-032 PASS
+A-033 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-033 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-033 PASS
+A-034 PUT http://127.0.0.1:3000/api/users/me HTTP 401 X-Student-Id: 23120127
+A-034 PASS
+A-035 STATIC
+A-036 STATIC
+A-037 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-037 OBSERVED
+A-038 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-038 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-101 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-101 PASS
+A-102 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-102 PASS
+A-103 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-103 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+A-104 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-104 PASS
+A-105 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-105 FAIL | Profile snapshot differs from expected | HTTP outcome REJECT: expected 200 to be within 400..499
+B-001 PUT http://127.0.0.1:3000/api/orders/1/cancel HTTP 200 X-Student-Id: 23120127
+B-001 PASS
+B-002 PUT http://127.0.0.1:3000/api/orders/2/cancel HTTP 200 X-Student-Id: 23120127
+B-002 PASS
+B-003 PUT http://127.0.0.1:3000/api/orders/3/cancel HTTP 200 X-Student-Id: 23120127
+B-003 FAIL | Unexpected order state or other order fields changed | HTTP outcome REJECT: expected 200 to be within 400..499
+B-004 PUT http://127.0.0.1:3000/api/orders/4/cancel HTTP 400 X-Student-Id: 23120127
+B-004 PASS
+B-005 PUT http://127.0.0.1:3000/api/orders/5/cancel HTTP 400 X-Student-Id: 23120127
+B-005 PASS
+B-006 PUT http://127.0.0.1:3000/api/orders/6/cancel HTTP 200 X-Student-Id: 23120127
+B-006 PUT http://127.0.0.1:3000/api/orders/6/cancel HTTP 400 X-Student-Id: 23120127
+B-006 PASS
+B-007 PUT http://127.0.0.1:3000/api/orders/7/cancel HTTP 200 X-Student-Id: 23120127
+B-007 PUT http://127.0.0.1:3000/api/orders/7/cancel HTTP 400 X-Student-Id: 23120127
+B-007 PASS
+B-008 PUT http://127.0.0.1:3000/api/orders/8/cancel HTTP 200 X-Student-Id: 23120127
+B-008 PASS
+B-009 PUT http://127.0.0.1:3000/api/orders/9/cancel HTTP 200 X-Student-Id: 23120127
+B-009 PASS
+B-010 PUT http://127.0.0.1:3000/api/orders/10/cancel HTTP 400 X-Student-Id: 23120127
+B-010 PASS
+B-011 PUT http://127.0.0.1:3000/api/orders/11/cancel HTTP 200 X-Student-Id: 23120127
+B-011 PASS
+B-012 PUT http://127.0.0.1:3000/api/orders/12/cancel HTTP 200 X-Student-Id: 23120127
+B-012 PASS
+B-013 PUT http://127.0.0.1:3000/api/orders/14/cancel HTTP 401 X-Student-Id: 23120127
+B-013 PASS
+B-014 PUT http://127.0.0.1:3000/api/orders/15/cancel HTTP 401 X-Student-Id: 23120127
+B-014 PASS
+B-015 PUT http://127.0.0.1:3000/api/orders/999999999/cancel HTTP 404 X-Student-Id: 23120127
+B-015 PASS
+B-016 PUT http://127.0.0.1:3000/api/orders/0/cancel HTTP 404 X-Student-Id: 23120127
+B-016 PASS
+B-017 PUT http://127.0.0.1:3000/api/orders/018/cancel HTTP 200 X-Student-Id: 23120127
+B-017 OBSERVED
+B-018 PUT http://127.0.0.1:3000/api/orders/order/cancel HTTP 404 X-Student-Id: 23120127
+B-018 OBSERVED
+B-019 PUT http://127.0.0.1:3000/api/orders/1order/cancel HTTP 404 X-Student-Id: 23120127
+B-019 OBSERVED
+B-020 PUT http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel HTTP 404 X-Student-Id: 23120127
+B-020 OBSERVED
+B-021 PUT http://127.0.0.1:3000/api/orders/2e3/cancel HTTP 404 X-Student-Id: 23120127
+B-021 OBSERVED
+B-022 PUT http://127.0.0.1:3000/api/orders/9007199254740991/cancel HTTP 404 X-Student-Id: 23120127
+B-022 OBSERVED
+B-023 PUT http://127.0.0.1:3000/api/orders/24/cancel HTTP 200 X-Student-Id: 23120127
+B-023 OBSERVED
+B-024 PUT http://127.0.0.1:3000/api/orders/25/cancel HTTP 200 X-Student-Id: 23120127
+B-024 OBSERVED
+B-025 PUT http://127.0.0.1:3000/api/orders/26/cancel HTTP 400 X-Student-Id: 23120127
+B-025 OBSERVED
+B-026 PUT http://127.0.0.1:3000/api/orders/27/cancel HTTP 200 X-Student-Id: 23120127
+B-026 OBSERVED
+B-027 PUT http://127.0.0.1:3000/api/orders/28/cancel HTTP 400 X-Student-Id: 23120127
+B-027 OBSERVED
+B-028 PUT http://127.0.0.1:3000/api/orders/29/cancel HTTP 400 X-Student-Id: 23120127
+B-028 PASS
+B-029 PUT http://127.0.0.1:3000/api/orders/30/cancel HTTP 400 X-Student-Id: 23120127
+B-029 PASS
+B-030 PUT http://127.0.0.1:3000/api/orders/31/cancel HTTP 200 X-Student-Id: 23120127
+B-030 OBSERVED
+B-031 PUT http://127.0.0.1:3000/api/orders/32/cancel HTTP 400 X-Student-Id: 23120127
+B-031 OBSERVED
+B-032 PUT http://127.0.0.1:3000/api/orders/33/cancel HTTP 401 X-Student-Id: 23120127
+B-032 OBSERVED
+B-033 PUT http://127.0.0.1:3000/api/orders/999999999/cancel HTTP 404 X-Student-Id: 23120127
+B-033 OBSERVED
+B-034 STATIC
+B-035 STATIC
+B-036 STATIC
+B-037 STATIC
+B-038 STATIC
+B-101 PUT http://127.0.0.1:3000/api/orders/35/cancel HTTP 200 X-Student-Id: 23120127
+B-101 PASS
+B-102 PUT http://127.0.0.1:3000/api/orders/37/cancel HTTP 400 X-Student-Id: 23120127
+B-102 PASS
+B-103 PUT http://127.0.0.1:3000/api/orders/39/cancel HTTP 200 X-Student-Id: 23120127
+B-103 PUT http://127.0.0.1:3000/api/orders/39/cancel HTTP 400 X-Student-Id: 23120127
+B-103 PASS
+B-104 PUT http://127.0.0.1:3000/api/orders/999999999/cancel HTTP 404 X-Student-Id: 23120127
+B-104 PASS
+B-105 PUT http://127.0.0.1:3000/api/orders/43/cancel HTTP 400 X-Student-Id: 23120127
+B-105 OBSERVED
+C-001 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-001 PASS
+C-002 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-002 PASS
+C-003 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-003 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-004 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-004 PASS
+C-005 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-005 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-006 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-006 OBSERVED
+C-007 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-007 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-008 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-008 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-009 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-009 OBSERVED
+C-010 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-010 PASS
+C-011 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-011 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-012 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-012 PASS
+C-013 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-013 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-014 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-014 OBSERVED
+C-015 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-015 PASS
+C-016 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-016 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-017 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-017 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-018 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-018 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-019 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-019 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-020 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-020 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-021 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-021 PASS
+C-022 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-022 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-023 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-023 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-024 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-024 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-025 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-025 OBSERVED
+C-026 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-026 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-027 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-027 PASS
+C-028 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-028 PASS
+C-029 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-029 PASS
+C-030 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-030 OBSERVED
+C-031 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-031 OBSERVED
+C-032 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-032 OBSERVED
+C-033 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-033 OBSERVED
+C-034 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-034 PASS
+C-035 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-035 PASS
+C-036 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-036 OBSERVED
+C-037 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-037 OBSERVED
+C-038 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-038 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-039 STATIC
+C-040 STATIC
+C-041 STATIC
+C-101 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-101 PASS
+C-102 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-102 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-103 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-103 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-104 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-104 FAIL | Rejected product created a database row | HTTP outcome REJECT: expected 200 to be within 400..499
+C-105 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-105 OBSERVED
+{"PASS":45,"FAIL":30,"OBSERVED":47,"STATIC":10,"BLOCKED":0}
