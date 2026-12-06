@@ -1,0 +1,842 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>EShop Newman report</title><style>body{font:15px system-ui;color:#10263b;margin:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd7df;padding:10px;text-align:left;vertical-align:top}th{background:#ebf2f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}.FAIL{color:#a51d2a}.PASS{color:#146544}.STATIC,.OBSERVED{color:#534d83}</style><body><h1>EShop Newman report</h1><p>full | http://127.0.0.1:3000 | 2026-12-06T04:40:11.459Z | X-Student-Id: 23120127</p><p>SUT: passing · a70ced2220e0df4a1bd9be4fbd6d8015ac6771da · suite 321f339da6e31841d72f45daa5388a409755939c726032168b627ecfc981bf21</p><p>{&quot;PASS&quot;:92,&quot;FAIL&quot;:0,&quot;OBSERVED&quot;:36,&quot;STATIC&quot;:14,&quot;BLOCKED&quot;:0}</p><p></p><table><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Newman and persisted result</th></tr></thead><tbody><tr id="A-001"><td>A-001</td><td>Leading-zero phone of nine digits</td><td>REJECT Reject the nine-digit value and preserve the prior profile.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (16 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-002"><td>A-002</td><td>Leading-zero phone of ten digits</td><td>OK Succeed and preserve all ten digits on readback, including the leading zero.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (5 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0901234567&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-003"><td>A-003</td><td>Leading-zero phone of eleven digits</td><td>OK Succeed and preserve all eleven digits on readback, including the leading zero.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;09012345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-004"><td>A-004</td><td>Leading-zero phone of twelve digits</td><td>REJECT Reject the twelve-digit value and preserve the prior profile.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-005"><td>A-005</td><td>Ten-digit phone without leading zero</td><td>REJECT Reject the nonzero prefix without modifying profile data.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-006"><td>A-006</td><td>Alphabetic character inside phone</td><td>REJECT Reject the embedded letter without modifying profile data.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (3 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-007"><td>A-007</td><td>Separator inside phone</td><td>REJECT Reject the internal separator without modifying profile data.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-008"><td>A-008</td><td>Non-ASCII phone digits after the leading zero</td><td>If accepted, store a phone starting with 0 and containing 10–11 decimal digits. Observe the Unicode normalization policy.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (4 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0１２３４５６７８９&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted shipping_address; Persisted scalar phone satisfies FR-04
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-009"><td>A-009</td><td>Phone with outer whitespace</td><td>If accepted, persist a valid phone without surrounding whitespace. Rejection and trimming are both allowed; the stored invalid value is a failure.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (3 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-010"><td>A-010</td><td>Phone supplied as JSON number</td><td>REJECT Reject the representation, which cannot preserve the required leading zero.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-011"><td>A-011</td><td>Phone supplied as JSON boolean</td><td>REJECT Reject a boolean as it cannot represent a conforming phone.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-012"><td>A-012</td><td>Phone supplied as a singleton JSON array</td><td>If accepted, persist a valid scalar phone. Observe whether equivalent normalization or rejection is chosen.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-013"><td>A-013</td><td>Phone supplied as a JSON object</td><td>If accepted, persist a valid scalar phone. Record coercion policy separately.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-014"><td>A-014</td><td>Null phone in otherwise complete profile</td><td>Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:null,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted shipping_address; Persisted scalar phone satisfies FR-04
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-015"><td>A-015</td><td>Empty phone in otherwise complete profile</td><td>Observe explicit clear acceptance and representation. If accepted, verify the other supplied, valid fields and identity invariants. A non-cleared phone must still satisfy FR-04.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (2 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted shipping_address; Persisted scalar phone satisfies FR-04
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-016"><td>A-016</td><td>Profile name with Vietnamese accents</td><td>OK Succeed and read back the submitted name and other valid profile fields.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (2 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Nguyễn Minh Anh&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-017"><td>A-017</td><td>Profile name with standard apostrophe</td><td>OK Succeed and read back the submitted full name.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Anne O’Neill&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-018"><td>A-018</td><td>Profile name at an exploratory long length</td><td>Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu Nguyen Thi Minh Anh Tran Le Hoang Phuong Vu&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted phone; Persisted shipping_address
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-019"><td>A-019</td><td>Empty name</td><td>Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted phone; Persisted shipping_address
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-020"><td>A-020</td><td>Null name</td><td>Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:null,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted phone; Persisted shipping_address
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-021"><td>A-021</td><td>Numeric name</td><td>Observe treatment of the name variation. Verify the unaffected contract for supplied phone, address and identity on success.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (2 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;12345&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted phone; Persisted shipping_address
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-022"><td>A-022</td><td>Shipping address with Vietnamese punctuation</td><td>OK Succeed and read back the submitted address and other valid profile fields.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;Căn 10B, 123 Lê Lợi, Q.1&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-023"><td>A-023</td><td>Empty shipping address</td><td>Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted phone
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-024"><td>A-024</td><td>Null shipping address</td><td>Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (2 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted phone
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-025"><td>A-025</td><td>Structured address instead of text</td><td>Observe treatment of the address variation. If accepted, verify supplied name, phone and identity.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;[object Object]&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted phone
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-026"><td>A-026</td><td>Omit phone while updating name and address</td><td>Observe phone omission semantics. If accepted, verify the submitted name and address and record the prior phone clearing separately. A non-cleared phone must still satisfy FR-04.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;No Phone Fixture&quot;,&quot;phone&quot;:null,&quot;shipping_address&quot;:&quot;11 Fixture Road&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted shipping_address; Persisted scalar phone satisfies FR-04
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-027"><td>A-027</td><td>Omit name while updating phone and address</td><td>Observe name omission semantics. If accepted, verify the supplied phone and address and retain identity.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:null,&quot;phone&quot;:&quot;0912121212&quot;,&quot;shipping_address&quot;:&quot;12 Fixture Road&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted phone; Persisted shipping_address
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-028"><td>A-028</td><td>Omit address while updating name and phone</td><td>Observe address omission semantics. If accepted, verify the supplied name and phone and retain identity.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (2 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;No Address Fixture&quot;,&quot;phone&quot;:&quot;0913131313&quot;,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained; Persisted name; Persisted phone
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-029"><td>A-029</td><td>Submit empty JSON object</td><td>Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:null,&quot;phone&quot;:null,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-030"><td>A-030</td><td>Submit JSON array instead of object</td><td>Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:null,&quot;phone&quot;:null,&quot;shipping_address&quot;:null,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Identity retained
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-031"><td>A-031</td><td>Submit JSON null at the root</td><td>Observe incomplete or non-object request semantics and all profile changes. Preserve identity always and require unchanged profile on rejection.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (3 ms)
+
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {}</pre></td></tr>
+<tr id="A-032"><td>A-032</td><td>Overwrite all three stored profile fields</td><td>OK Succeed and read back all three new values against a seeded valid profile with different values.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Second Profile Name&quot;,&quot;phone&quot;:&quot;0923456789&quot;,&quot;shipping_address&quot;:&quot;88 New Fixture Avenue&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-033"><td>A-033</td><td>Repeat identical complete update</td><td>OK Both requests succeed. Snapshot all three stored fields after each and verify both match the submitted values.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Repeated Profile&quot;,&quot;phone&quot;:&quot;0945678901&quot;,&quot;shipping_address&quot;:&quot;42 Repeat Fixture Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}
+
+PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (1 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Repeated Profile&quot;,&quot;phone&quot;:&quot;0945678901&quot;,&quot;shipping_address&quot;:&quot;42 Repeat Fixture Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-034"><td>A-034</td><td>Missing Authorization header</td><td>AUTH Request is rejected for missing authentication and the stored profile remains unchanged.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 401 (1 ms)
+Unauthorized
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: AUTH
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-035"><td>A-035</td><td>Inspect route authentication and own-record selection</td><td>STATIC Verify protection by authenticated identity and the ownership condition in the write path.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="A-036"><td>A-036</td><td>Inspect the profile write allowlist</td><td>STATIC Verify that the write path distinguishes permitted personal fields from privileged account attributes.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="A-037"><td>A-037</td><td>Observe JSON and headers on successful baseline</td><td>A valid update succeeds and persists the three requested fields. Record and check the compatibility envelope separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-038"><td>A-038</td><td>Observe error envelope for signed phone input</td><td>REJECT Reject international notation under the local leading-zero rule; record actual status, media type and response fields as observations.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-101"><td>A-101</td><td>Preserve multiple leading zeros in a valid phone</td><td>OK Preserve all digits as entered; FR-04 states no restriction on the second digit.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Fixture&quot;,&quot;phone&quot;:&quot;0001234567&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-102"><td>A-102</td><td>Change the name, shipping address and upper-bound phone together</td><td>OK All three independent valid values are present in the same stored profile.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Dương Minh&quot;,&quot;phone&quot;:&quot;09700000001&quot;,&quot;shipping_address&quot;:&quot;Unit 2 / 13 Test Road&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-103"><td>A-103</td><td>Reject an internal newline in the phone</td><td>REJECT Do not persist a phone containing an internal line break.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-104"><td>A-104</td><td>Preserve the independent fixture profile during a valid update</td><td>OK Apply the update to the signed-in fixture; the independent profile snapshot remains equal.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (3 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;Independent Row Check&quot;,&quot;phone&quot;:&quot;0912345678&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-105"><td>A-105</td><td>Reject an invalid phone alongside two otherwise valid new fields</td><td>REJECT Preserve the existing profile during rejection; verify all three fields.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 400 (2 ms)
+Invalid phone number.
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-106"><td>A-106</td><td>Invalid credential rejected without profile changes</td><td>Reject a plainly invalid bearer credential and preserve both fixture profiles.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 403 (2 ms)
+Forbidden
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;test@eshop.com&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: AUTH
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-107"><td>A-107</td><td>Second signed-in customer updates only their own profile</td><td>The second customer&#39;s profile changes and the other fixture profiles remain unchanged.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/users/me → HTTP 200 (2 ms)
+Profile updated
+Before: {&quot;name&quot;:&quot;HW06 Prior&quot;,&quot;phone&quot;:&quot;09876543210&quot;,&quot;shipping_address&quot;:&quot;99 Prior Street&quot;,&quot;email&quot;:&quot;peer-test@eshop.invalid&quot;,&quot;role&quot;:&quot;user&quot;}
+After: {&quot;name&quot;:&quot;HW06 Second Customer&quot;,&quot;phone&quot;:&quot;0934567890&quot;,&quot;shipping_address&quot;:&quot;101 Test Street&quot;,&quot;email&quot;:&quot;peer-test@eshop.invalid&quot;,&quot;role&quot;:&quot;user&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="A-108"><td>A-108</td><td>Check binding of profile write values</td><td>The reviewed profile write binds values separately from SQL text.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="A-109"><td>A-109</td><td>Review UI rendering of the profile display name</td><td>User-supplied profile names are rendered as text in a related frontend surface.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="B-001"><td>B-001</td><td>Cancel an owned pending order</td><td>OK Report success and set the same order to canceled.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/1/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:1,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:1,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-002"><td>B-002</td><td>Cancel an owned confirmed order</td><td>OK Report success and set the same order to canceled.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/2/cancel → HTTP 200 (2 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:2,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:2,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-003"><td>B-003</td><td>Reject owner cancellation once the order is shipping</td><td>REJECT Report an appropriate error and leave the order shipping.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/3/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:3,&quot;user_id&quot;:2,&quot;status&quot;:&quot;shipping&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:3,&quot;user_id&quot;:2,&quot;status&quot;:&quot;shipping&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-004"><td>B-004</td><td>Reject cancellation of an owned delivered order</td><td>REJECT Report an appropriate error and leave the order delivered.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/4/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:4,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:4,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-005"><td>B-005</td><td>Reject cancellation of an already canceled fixture</td><td>REJECT Report an appropriate error and preserve the canceled state.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/5/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:5,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:5,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-006"><td>B-006</td><td>Repeat cancellation after a pending order is canceled</td><td>REJECT First request succeeds and reaches canceled; second reports an appropriate invalid-transition error and leaves canceled.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/6/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:6,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:6,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;message&quot;:&quot;string&quot;}
+
+PUT http://127.0.0.1:3000/api/orders/6/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:6,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:6,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-007"><td>B-007</td><td>Repeat cancellation after a confirmed order is canceled</td><td>REJECT First request succeeds and reaches canceled; second reports an appropriate invalid-transition error and leaves canceled.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/7/cancel → HTTP 200 (2 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:7,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:7,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;message&quot;:&quot;string&quot;}
+
+PUT http://127.0.0.1:3000/api/orders/7/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:7,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:7,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-008"><td>B-008</td><td>Preserve the total during a successful cancellation</td><td>OK Report success and read back canceled with the same distinctive total and order ID.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/8/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:8,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:123457,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:8,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:123457,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-009"><td>B-009</td><td>Preserve the destination during a successful cancellation</td><td>OK Report success and read back canceled with the original shipping address.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/9/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:9,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;92 Nguyen Trai, Quan 5&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:9,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;92 Nguyen Trai, Quan 5&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-010"><td>B-010</td><td>Preserve delivered order data on rejected cancellation</td><td>REJECT Report an appropriate error and preserve the prior state, total and address.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/10/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:10,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:711231,&quot;shipping_address&quot;:&quot;18 Fixture Avenue&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:10,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:711231,&quot;shipping_address&quot;:&quot;18 Fixture Avenue&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-011"><td>B-011</td><td>Keep the canceled order record after cancellation</td><td>OK Verify the same order record still exists with unchanged order properties and status canceled. History API visibility is outside this case.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/11/cancel → HTTP 200 (2 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:11,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;41 Fixture Court&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:11,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;41 Fixture Court&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-012"><td>B-012</td><td>A later fixture remains independent of the selected fixture</td><td>OK Create an independent pending order for the same fixture owner. The selected order is canceled and the control order remains pending.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/12/cancel → HTTP 200 (2 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:12,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:100503,&quot;shipping_address&quot;:&quot;52 Fixture Avenue&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:12,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:100503,&quot;shipping_address&quot;:&quot;52 Fixture Avenue&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-013"><td>B-013</td><td>No Authorization header for an eligible owned fixture</td><td>AUTH Reject the request and keep the existing order pending.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/14/cancel → HTTP 401 (1 ms)
+Unauthorized
+Before: {&quot;id&quot;:14,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:14,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: AUTH
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-014"><td>B-014</td><td>No Authorization header for a delivered fixture</td><td>AUTH Reject the request on the authentication boundary and keep the existing order delivered.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/15/cancel → HTTP 401 (1 ms)
+Unauthorized
+Before: {&quot;id&quot;:15,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:15,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: AUTH
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-015"><td>B-015</td><td>Known-absent order reference</td><td>Reject the known-absent reference and verify all seeded order IDs and values are unchanged.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/999999999/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:16,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:16,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-016"><td>B-016</td><td>Zero ID with a verified absent fixture reference</td><td>Reject the known-absent reference and verify all seeded order IDs and values are unchanged.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/0/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:17,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:17,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-017"><td>B-017</td><td>Leading-zero spelling of the fixture ID</td><td>Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/orders/018/cancel → HTTP 200 (2 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:18,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:18,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Accepted cancel changes only the order status
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-018"><td>B-018</td><td>Alphabetic order identifier</td><td>Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/order/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:19,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:19,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-019"><td>B-019</td><td>Mixed digit and letter order identifier</td><td>Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/1order/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:20,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:20,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-020"><td>B-020</td><td>Digit string beyond ordinary integer precision</td><td>Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/999999999999999999999999999999/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:21,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:21,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-021"><td>B-021</td><td>Exponent-looking order identifier syntax</td><td>Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/2e3/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:22,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:22,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-022"><td>B-022</td><td>Digit string at JavaScript safe-integer boundary</td><td>Verify this spelling resolves to no seeded ID. Reject cancellation and preserve all existing fixture orders; record exact status and parsing behavior separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/9007199254740991/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:23,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:23,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-023"><td>B-023</td><td>Explicit empty object on an eligible order</td><td>Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/orders/24/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:24,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:24,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Accepted cancel changes only the order status
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-024"><td>B-024</td><td>Nonempty harmless object on an eligible order</td><td>Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/orders/25/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:25,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:25,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Accepted cancel changes only the order status
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-025"><td>B-025</td><td>Root JSON null</td><td>Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/orders/26/cancel → HTTP 400 (2 ms)
+
+Before: {&quot;id&quot;:26,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:26,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {}</pre></td></tr>
+<tr id="B-026"><td>B-026</td><td>Root JSON array</td><td>Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/orders/27/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:27,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:27,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Accepted cancel changes only the order status
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-027"><td>B-027</td><td>Root JSON scalar string</td><td>Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/orders/28/cancel → HTTP 400 (1 ms)
+
+Before: {&quot;id&quot;:28,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:28,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {}</pre></td></tr>
+<tr id="B-028"><td>B-028</td><td>Empty JSON object on a delivered order</td><td>REJECT Report an appropriate error and preserve the delivered state regardless of the empty object.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/29/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:29,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:29,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-029"><td>B-029</td><td>Harmless annotation on a canceled order</td><td>REJECT Report an appropriate error and preserve canceled state regardless of the annotation.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/30/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:30,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:30,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-030"><td>B-030</td><td>Record success response independently of state readback</td><td>The owned confirmed order must become canceled. Record and check the compatibility envelope independently.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/31/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:31,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:110091,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:31,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:110091,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-031"><td>B-031</td><td>Record the business-rule error envelope independently of state readback</td><td>The delivered order must remain delivered and unchanged. Record and check the compatibility error envelope separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/32/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:32,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:110092,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:32,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:110092,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-032"><td>B-032</td><td>Record authentication error structure</td><td>Reject unauthenticated cancellation, preserve the confirmed order, and check compatibility shape separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/33/cancel → HTTP 401 (2 ms)
+Unauthorized
+Before: {&quot;id&quot;:33,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:110093,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:33,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:110093,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: AUTH
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-033"><td>B-033</td><td>Record response shape for a missing fixture without relying on message text</td><td>The fixture&#39;s absent target cannot cancel another order. Verify the existing fixture remains unchanged and check compatibility shape separately.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/999999999/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:34,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:110094,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:34,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:110094,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-034"><td>B-034</td><td>Inspect main cancellation route authentication</td><td>STATIC Verify that the route requires authenticated identity before loading or modifying orders.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="B-035"><td>B-035</td><td>Inspect scope of order retrieval by owner</td><td>STATIC Verify that the customer path restricts target lookup to the authenticated owner.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="B-036"><td>B-036</td><td>Inspect parameter binding for the order lookup</td><td>STATIC Verify that request-controlled IDs remain parameters in database operations.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="B-037"><td>B-037</td><td>Review the transition matrix against customer path and admin path</td><td>STATIC Verify that the customer route implements the documented owner guards independently of admin status changes.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="B-038"><td>B-038</td><td>Review cancelled-state verification and mutation order</td><td>STATIC Verify the invalid-state return prevents a write and the success response follows a successful commit.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="B-039"><td>B-039</td><td>Accepted cancellation remains visible in owner history</td><td>Match the exact confirmed fixture in owner history; cancel it, independently verify the SQLite transition, then find the same record as canceled with its original total and order date.</td><td><b class="PASS">PASS</b><pre>GET http://127.0.0.1:3000/api/orders/my-orders → HTTP 200 (2 ms)
+
+Before: {&quot;id&quot;:35,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:217391,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:35,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:217391,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Owner history returns exactly one matching ID with expected status, total and date; History lookup preserves the independent order row
+History projection: {&quot;id&quot;:35,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:217391,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Response fields: {&quot;root&quot;:&quot;array&quot;}
+
+PUT http://127.0.0.1:3000/api/orders/35/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:35,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:217391,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:35,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:217391,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}
+
+GET http://127.0.0.1:3000/api/orders/my-orders → HTTP 200 (1 ms)
+
+Before: {&quot;id&quot;:35,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:217391,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:35,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:217391,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Owner history returns exactly one matching ID with expected status, total and date; History lookup preserves the independent order row
+History projection: {&quot;id&quot;:35,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:217391,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Response fields: {&quot;root&quot;:&quot;array&quot;}</pre></td></tr>
+<tr id="B-040"><td>B-040</td><td>Terminal refusal preserves the delivered order in owner history</td><td>Match the exact delivered fixture in owner history, reject cancellation, verify unchanged SQLite fields, and compare the same delivered order, total and order date in fresh owner history.</td><td><b class="PASS">PASS</b><pre>GET http://127.0.0.1:3000/api/orders/my-orders → HTTP 200 (2 ms)
+
+Before: {&quot;id&quot;:36,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:36,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Owner history returns exactly one matching ID with expected status, total and date; History lookup preserves the independent order row
+History projection: {&quot;id&quot;:36,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Response fields: {&quot;root&quot;:&quot;array&quot;}
+
+PUT http://127.0.0.1:3000/api/orders/36/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:36,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:36,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}
+
+GET http://127.0.0.1:3000/api/orders/my-orders → HTTP 200 (2 ms)
+
+Before: {&quot;id&quot;:36,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:36,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Owner history returns exactly one matching ID with expected status, total and date; History lookup preserves the independent order row
+History projection: {&quot;id&quot;:36,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:217492,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Response fields: {&quot;root&quot;:&quot;array&quot;}</pre></td></tr>
+<tr id="B-101"><td>B-101</td><td>Cancel a confirmed order while a second pending order remains untouched</td><td>OK Only the confirmed order becomes canceled; confirm the other order remains pending.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/37/cancel → HTTP 200 (3 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:37,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200123,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:37,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200123,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-102"><td>B-102</td><td>Keep an independent pending order unchanged when a delivered order is rejected</td><td>REJECT Preserve both the delivered target and independent pending control.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/39/cancel → HTTP 400 (2 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:39,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:39,&quot;user_id&quot;:2,&quot;status&quot;:&quot;delivered&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-103"><td>B-103</td><td>Verify the same order data across both confirmed cancel attempts</td><td>REJECT First succeeds and second rejects; order data and independent control remain intact.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/41/cancel → HTTP 200 (2 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:41,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200123,&quot;shipping_address&quot;:&quot;Room 12, 91 Fixture Road&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:41,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200123,&quot;shipping_address&quot;:&quot;Room 12, 91 Fixture Road&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;message&quot;:&quot;string&quot;}
+
+PUT http://127.0.0.1:3000/api/orders/41/cancel → HTTP 400 (1 ms)
+Cannot cancel this order.
+Before: {&quot;id&quot;:41,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200123,&quot;shipping_address&quot;:&quot;Room 12, 91 Fixture Road&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:41,&quot;user_id&quot;:2,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200123,&quot;shipping_address&quot;:&quot;Room 12, 91 Fixture Road&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-104"><td>B-104</td><td>Reject an absent identifier with a live control order</td><td>REJECT Preserve both addressable orders when the request targets a known absent identifier.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/999999999/cancel → HTTP 404 (2 ms)
+Order not found
+Before: {&quot;id&quot;:43,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:43,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-105"><td>B-105</td><td>Observe cancel with an explicit Boolean false body</td><td>Observe route/body representation acceptance. If accepted, the single eligible order becomes canceled; if rejected, it remains unchanged.</td><td><b class="OBSERVED">OBSERVED</b><pre>PUT http://127.0.0.1:3000/api/orders/45/cancel → HTTP 400 (1 ms)
+
+Before: {&quot;id&quot;:45,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:45,&quot;user_id&quot;:2,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {}</pre></td></tr>
+<tr id="B-106"><td>B-106</td><td>Invalid credential rejected for an eligible order</td><td>Reject a plainly invalid bearer credential and preserve the order.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/46/cancel → HTTP 403 (1 ms)
+Forbidden
+Before: {&quot;id&quot;:46,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:46,&quot;user_id&quot;:2,&quot;status&quot;:&quot;pending&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: AUTH
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-107"><td>B-107</td><td>Second signed-in customer cancels their own confirmed order</td><td>Only the second customer&#39;s confirmed order moves to canceled. Verify another customer&#39;s pending order remains intact.</td><td><b class="PASS">PASS</b><pre>PUT http://127.0.0.1:3000/api/orders/47/cancel → HTTP 200 (2 ms)
+Order canceled successfully
+Before: {&quot;id&quot;:47,&quot;user_id&quot;:3,&quot;status&quot;:&quot;confirmed&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+After: {&quot;id&quot;:47,&quot;user_id&quot;:3,&quot;status&quot;:&quot;canceled&quot;,&quot;total_amount&quot;:200000,&quot;shipping_address&quot;:&quot;201 Fixture Street&quot;,&quot;created_at&quot;:&quot;2026-12-06 04:40:11&quot;}
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="B-108"><td>B-108</td><td>Review the order-address UI rendering surface</td><td>User-supplied order addresses are rendered as text in the reviewed admin surface.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="C-001"><td>C-001</td><td>Product name has exactly 254 ASCII characters</td><td>OK Create the product and read back the unchanged 254-character name.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 5
+After: [{&quot;id&quot;:6,&quot;name&quot;:&quot;AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-002"><td>C-002</td><td>Product name has exactly 255 ASCII characters</td><td>OK Create the product and read back the unchanged 255-character name.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 6
+After: [{&quot;id&quot;:7,&quot;name&quot;:&quot;BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-003"><td>C-003</td><td>Product name has exactly 256 ASCII characters</td><td>REJECT Return a client-visible validation error and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid product name.
+Before: 7
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-004"><td>C-004</td><td>Single-character product name</td><td>OK Create a product named P and read it back.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 7
+After: [{&quot;id&quot;:8,&quot;name&quot;:&quot;P&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-005"><td>C-005</td><td>Empty product name</td><td>REJECT Reject the empty required name and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid product name.
+Before: 8
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-006"><td>C-006</td><td>Whitespace-only product name</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 8
+After: [{&quot;id&quot;:9,&quot;name&quot;:&quot;   &quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: One new product; Required product fields remain valid; Persisted price; Persisted description; Persisted imageUrl; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-007"><td>C-007</td><td>Missing product name</td><td>REJECT Reject with a client-visible validation error and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid product name.
+Before: 9
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-008"><td>C-008</td><td>Null product name</td><td>REJECT Reject absent meaningful name value and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid product name.
+Before: 9
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-009"><td>C-009</td><td>JSON number used as a product name</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid product name.
+Before: 9
+After: []
+Business checks: Unsuccessful request leaves the target unchanged
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-010"><td>C-010</td><td>Unicode letters in product name</td><td>OK Create the product with the submitted name preserved exactly.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 9
+After: [{&quot;id&quot;:10,&quot;name&quot;:&quot;Bình trà gốm Bát Tràng&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-011"><td>C-011</td><td>Zero price</td><td>REJECT Reject zero and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid price.
+Before: 10
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-012"><td>C-012</td><td>Positive integer immediately above zero</td><td>OK Create the product and read back a numeric price of one.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 10
+After: [{&quot;id&quot;:11,&quot;name&quot;:&quot;Unit Price Fixture&quot;,&quot;price&quot;:1,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-013"><td>C-013</td><td>Negative integer immediately below zero</td><td>REJECT Reject the negative price and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid price.
+Before: 11
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-014"><td>C-014</td><td>Positive fractional price near zero</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 11
+After: [{&quot;id&quot;:12,&quot;name&quot;:&quot;Fractional Price Fixture&quot;,&quot;price&quot;:0.01,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: One new product; Required product fields remain valid; Persisted name; Persisted description; Persisted imageUrl; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-015"><td>C-015</td><td>Larger positive whole-unit price</td><td>OK Create the product with the positive price preserved exactly.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 12
+After: [{&quot;id&quot;:13,&quot;name&quot;:&quot;Larger Price Fixture&quot;,&quot;price&quot;:987654321,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-016"><td>C-016</td><td>Valid-looking price expressed as JSON string</td><td>REJECT Reject the nonnumeric JSON type and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid price.
+Before: 13
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-017"><td>C-017</td><td>Boolean price</td><td>REJECT Reject the nonnumeric JSON type and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid price.
+Before: 13
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-018"><td>C-018</td><td>Structured price object</td><td>REJECT Reject the object as invalid price and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid price.
+Before: 13
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-019"><td>C-019</td><td>Missing price</td><td>REJECT Reject missing price and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid price.
+Before: 13
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-020"><td>C-020</td><td>Null price</td><td>REJECT Reject null price and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid price.
+Before: 13
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-021"><td>C-021</td><td>Associate a product with a different existing category</td><td>OK Create the product with category reference 2 and verify the persisted foreign-key value.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 13
+After: [{&quot;id&quot;:14,&quot;name&quot;:&quot;Category Two Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:2}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-022"><td>C-022</td><td>Reject an absent category reference</td><td>REJECT Reject the nonexistent category reference and create no orphan product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid category.
+Before: 14
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-023"><td>C-023</td><td>Missing category reference</td><td>REJECT Reject missing category reference and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid category.
+Before: 14
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-024"><td>C-024</td><td>Null category reference</td><td>REJECT Reject null category reference and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid category.
+Before: 14
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-025"><td>C-025</td><td>Alternate JSON string encoding of an existing numeric category</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 14
+After: [{&quot;id&quot;:15,&quot;name&quot;:&quot;String Category Fixture&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:2}]
+Business checks: One new product; Required product fields remain valid; Persisted name; Persisted price; Persisted description; Persisted imageUrl; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-026"><td>C-026</td><td>Fractional category reference absent from category fixtures</td><td>REJECT Reject the unmatched category reference and create no product.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid category.
+Before: 15
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-027"><td>C-027</td><td>Omit only description</td><td>OK Create with the required fields and preserve supplied image URL.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 15
+After: [{&quot;id&quot;:16,&quot;name&quot;:&quot;No Description Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:&quot;https://example.com/one.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-028"><td>C-028</td><td>Omit only image URL</td><td>OK Create with the required fields and preserve supplied description.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 16
+After: [{&quot;id&quot;:17,&quot;name&quot;:&quot;No Image Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:null,&quot;category_id&quot;:2}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-029"><td>C-029</td><td>Supply only the three required fields</td><td>OK Create the product and read back name, price and the existing category.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 17
+After: [{&quot;id&quot;:18,&quot;name&quot;:&quot;Required Fields Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:null,&quot;category_id&quot;:3}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-030"><td>C-030</td><td>Explicit null description while providing a URL</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 18
+After: [{&quot;id&quot;:19,&quot;name&quot;:&quot;Null Description Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:null,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: One new product; Required product fields remain valid; Persisted name; Persisted price; Persisted imageUrl; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-031"><td>C-031</td><td>Explicit null image URL while providing a description</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 19
+After: [{&quot;id&quot;:20,&quot;name&quot;:&quot;Null Image Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:null,&quot;category_id&quot;:1}]
+Business checks: One new product; Required product fields remain valid; Persisted name; Persisted price; Persisted description; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-032"><td>C-032</td><td>Explicit empty description</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 20
+After: [{&quot;id&quot;:21,&quot;name&quot;:&quot;Empty Description Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: One new product; Required product fields remain valid; Persisted name; Persisted price; Persisted imageUrl; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-033"><td>C-033</td><td>Relative image reference rather than an absolute URL</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 21
+After: [{&quot;id&quot;:22,&quot;name&quot;:&quot;Relative Image Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;/assets/fixture.png&quot;,&quot;category_id&quot;:1}]
+Business checks: One new product; Required product fields remain valid; Persisted name; Persisted price; Persisted description; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-034"><td>C-034</td><td>Persist all five ordinary product fields together</td><td>OK Create and read back all supplied values, identifying the same record independently of a success message.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 22
+After: [{&quot;id&quot;:23,&quot;name&quot;:&quot;Complete Persistence Product&quot;,&quot;price&quot;:120345,&quot;description&quot;:&quot;Ceramic mug, 300 mL&quot;,&quot;imageUrl&quot;:&quot;https://example.com/complete.png&quot;,&quot;category_id&quot;:3}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-035"><td>C-035</td><td>Creation leaves the existing category list unchanged</td><td>OK Create with category 3; compare before and after to verify existing categories retain identifiers and names.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 23
+After: [{&quot;id&quot;:24,&quot;name&quot;:&quot;Category Isolation Product&quot;,&quot;price&quot;:32001,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:3}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-036"><td>C-036</td><td>Same product name already exists</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 25
+After: [{&quot;id&quot;:26,&quot;name&quot;:&quot;Duplicate Name Fixture&quot;,&quot;price&quot;:150000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:2}]
+Business checks: One new product; Required product fields remain valid; Persisted name; Persisted price; Persisted description; Persisted imageUrl; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-037"><td>C-037</td><td>Characterize response to a normal successful create</td><td>A valid admin create succeeds and persists exactly one product with the submitted values. Record and check the compatibility envelope separately.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 26
+After: [{&quot;id&quot;:27,&quot;name&quot;:&quot;HW06 Fixture Product&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-038"><td>C-038</td><td>Characterize validation response with a rejection oracle</td><td>REJECT Reject negative price and create no product; record exact status, media type, and error key/value types as run observations.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid price.
+Before: 27
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-039"><td>C-039</td><td>Inspect create-product route authentication</td><td>STATIC Confirm the route requires authenticated identity before writing product data.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="C-040"><td>C-040</td><td>Inspect create-product route admin authorization</td><td>STATIC Confirm the route requires the authenticated admin role before writing product data.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="C-041"><td>C-041</td><td>Inspect create-product value binding to database parameters</td><td>STATIC Confirm user-controlled field values are passed as bound database parameters.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr>
+<tr id="C-101"><td>C-101</td><td>Combine a 255-character name with price one and category three</td><td>OK A single row persists the three valid boundary/reference values.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (2 ms)
+Product created
+Before: 27
+After: [{&quot;id&quot;:28,&quot;name&quot;:&quot;AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&quot;,&quot;price&quot;:1,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:3}]
+Business checks: Persisted contract outcome: OK
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-102"><td>C-102</td><td>Reject a 256-character name with positive price one</td><td>REJECT Reject the invalid name despite the valid positive lower integer sample.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid product name.
+Before: 28
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-103"><td>C-103</td><td>Reject an empty name and unknown category in the same create</td><td>REJECT Create no row when both requirements fail, regardless of error precedence.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (1 ms)
+Invalid product name.
+Before: 28
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-104"><td>C-104</td><td>Verify category-table integrity during a rejected create</td><td>REJECT Create no product and preserve the existing category snapshot.</td><td><b class="PASS">PASS</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 400 (2 ms)
+Invalid category.
+Before: 28
+After: []
+Business checks: Persisted contract outcome: REJECT
+Response fields: {&quot;error&quot;:&quot;string&quot;}</pre></td></tr>
+<tr id="C-105"><td>C-105</td><td>Observe multibyte length at the inclusive business limit</td><td>Observe the ambiguous input policy. A successful create must add one product with a nonempty name, positive numeric price, existing category, and the applicable supplied values; a rejection adds no row.</td><td><b class="OBSERVED">OBSERVED</b><pre>POST http://127.0.0.1:3000/api/products → HTTP 200 (3 ms)
+Product created
+Before: 28
+After: [{&quot;id&quot;:29,&quot;name&quot;:&quot;ááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá&quot;,&quot;price&quot;:100000,&quot;description&quot;:&quot;Fictional QA product&quot;,&quot;imageUrl&quot;:&quot;https://example.com/product.png&quot;,&quot;category_id&quot;:1}]
+Business checks: One new product; Required product fields remain valid; Persisted price; Persisted description; Persisted imageUrl; Persisted category_id
+Response fields: {&quot;message&quot;:&quot;string&quot;,&quot;id&quot;:&quot;number&quot;}</pre></td></tr>
+<tr id="C-106"><td>C-106</td><td>Review product detail text rendering</td><td>The reviewed product detail component renders name and description as text.</td><td><b class="STATIC">STATIC</b><pre>No HTTP request</pre></td></tr></tbody></table></body></html>
