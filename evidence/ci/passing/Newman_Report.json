@@ -1,0 +1,271 @@
+{
+  "suite": "demo",
+  "started": "2026-12-06T03:30:33.481Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "node": "v24.22.3",
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/categories",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "studentId": "23120127",
+      "status": 200
+    }
+  ],
+  "cases": {
+    "A-002": {
+      "id": "A-002",
+      "api": "A",
+      "technique": "Domain/BVA",
+      "title": "Leading-zero phone of ten digits",
+      "operation": "put",
+      "data": {
+        "phone": "0901234567"
+      },
+      "expectation": "OK Succeed and preserve all ten digits on readback, including the leading zero.",
+      "basis": "FR-04 phone lower accepted length",
+      "kind": "OK",
+      "source": "INT-0002",
+      "audit": "VALID",
+      "reason": "Ten is the inclusive lower boundary and a stored string preserves its leading zero.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "A-002",
+        "api": "A",
+        "technique": "Domain/BVA",
+        "title": "Leading-zero phone of ten digits",
+        "operation": "put",
+        "data": {
+          "phone": "0901234567"
+        },
+        "expectation": "OK Succeed and preserve all ten digits on readback, including the leading zero.",
+        "basis": "FR-04 phone lower accepted length",
+        "kind": "OK",
+        "source": "INT-0002"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/users/me",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 24,
+          "before": {
+            "name": "HW06 Prior",
+            "phone": "09876543210",
+            "shipping_address": "99 Prior Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "after": {
+            "name": "HW06 Fixture",
+            "phone": "0901234567",
+            "shipping_address": "101 Test Street",
+            "email": "test@eshop.com",
+            "role": "user"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseMessage": "Profile updated"
+        }
+      ],
+      "faults": [],
+      "status": "PASS"
+    },
+    "B-001": {
+      "id": "B-001",
+      "api": "B",
+      "technique": "State",
+      "title": "Cancel an owned pending order",
+      "operation": "cancel",
+      "data": {
+        "state": "pending"
+      },
+      "expectation": "OK Report success and set the same order to canceled.",
+      "basis": "FR-10 pending to canceled transition; API §4.6",
+      "kind": "OK",
+      "source": "INT-0003",
+      "audit": "VALID",
+      "reason": "Valid pending owner transition; fixture targets the ordinary owner.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "B-001",
+        "api": "B",
+        "technique": "State",
+        "title": "Cancel an owned pending order",
+        "operation": "cancel",
+        "data": {
+          "state": "pending"
+        },
+        "expectation": "OK Report success and set the same order to canceled.",
+        "basis": "FR-10 pending to canceled transition; API §4.6",
+        "kind": "OK",
+        "source": "INT-0003"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "PUT",
+          "url": "http://127.0.0.1:3000/api/orders/1/cancel",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 7,
+          "before": {
+            "id": 1,
+            "user_id": 2,
+            "status": "pending",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 03:30:33"
+          },
+          "after": {
+            "id": 1,
+            "user_id": 2,
+            "status": "canceled",
+            "total_amount": 200000,
+            "shipping_address": "201 Fixture Street",
+            "created_at": "2026-12-06 03:30:33"
+          },
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string"
+          },
+          "responseMessage": "Order canceled successfully"
+        }
+      ],
+      "faults": [],
+      "status": "PASS"
+    },
+    "C-001": {
+      "id": "C-001",
+      "api": "C",
+      "technique": "Domain/BVA",
+      "title": "Product name has exactly 254 ASCII characters",
+      "operation": "post",
+      "data": {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "expectation": "OK Create the product and read back the unchanged 254-character name.",
+      "basis": "FR-15 maximum of 255 characters",
+      "kind": "OK",
+      "source": "INT-0004",
+      "audit": "VALID",
+      "reason": "ASCII makes the 254-character three-point boundary unambiguous.",
+      "reviewer": "Student Proxy AI (Codex)",
+      "original": {
+        "id": "C-001",
+        "api": "C",
+        "technique": "Domain/BVA",
+        "title": "Product name has exactly 254 ASCII characters",
+        "operation": "post",
+        "data": {
+          "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "expectation": "OK Create the product and read back the unchanged 254-character name.",
+        "basis": "FR-15 maximum of 255 characters",
+        "kind": "OK",
+        "source": "INT-0004"
+      },
+      "requests": [
+        {
+          "phase": 1,
+          "method": "POST",
+          "url": "http://127.0.0.1:3000/api/products",
+          "studentId": "23120127",
+          "code": 200,
+          "durationMs": 5,
+          "before": 5,
+          "after": [
+            {
+              "id": 6,
+              "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "price": 100000,
+              "description": "Fictional QA product",
+              "imageUrl": "https://example.com/product.png",
+              "category_id": 1
+            }
+          ],
+          "contentType": "application/json; charset=utf-8",
+          "responseFields": {
+            "message": "string",
+            "id": "number"
+          },
+          "responseMessage": "Product created"
+        }
+      ],
+      "faults": [],
+      "status": "PASS"
+    }
+  },
+  "infrastructure": [],
+  "newman": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 9,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 6,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "finished": "2026-12-06T03:30:34.072Z",
+  "totals": {
+    "PASS": 3,
+    "FAIL": 0,
+    "OBSERVED": 0,
+    "STATIC": 0,
+    "BLOCKED": 0
+  }
+}

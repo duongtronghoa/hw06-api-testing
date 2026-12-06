@@ -1,0 +1,11 @@
+EShop 85af3ba875c88283615e22cb108f13e2fccaf0e9 | http://127.0.0.1:3000 | 2026-12-06T03:30:52.946Z
+GET http://127.0.0.1:3000/api/categories HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+POST http://127.0.0.1:3000/api/login HTTP 200 X-Student-Id: 23120127
+A-002 PUT http://127.0.0.1:3000/api/users/me HTTP 200 X-Student-Id: 23120127
+A-002 FAIL | Controlled CI failure: expected 200 to equal 418
+B-001 PUT http://127.0.0.1:3000/api/orders/1/cancel HTTP 200 X-Student-Id: 23120127
+B-001 PASS
+C-001 POST http://127.0.0.1:3000/api/products HTTP 200 X-Student-Id: 23120127
+C-001 PASS
+{"PASS":2,"FAIL":1,"OBSERVED":0,"STATIC":0,"BLOCKED":0}
