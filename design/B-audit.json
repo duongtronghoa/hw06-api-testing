@@ -1,0 +1,162 @@
+{
+  "B-001": {
+    "verdict": "VALID",
+    "reason": "Valid pending owner transition; fixture targets the ordinary owner."
+  },
+  "B-002": {
+    "verdict": "VALID",
+    "reason": "Confirmed is the second explicit cancellable state."
+  },
+  "B-003": {
+    "verdict": "VALID",
+    "reason": "The owner cannot cancel shipping orders under the specific FR-10 rule."
+  },
+  "B-004": {
+    "verdict": "VALID",
+    "reason": "Delivered is an explicit terminal state."
+  },
+  "B-005": {
+    "verdict": "VALID",
+    "reason": "Terminal state requires rejection of the invalid repeat under the invalid-transition rule."
+  },
+  "B-006": {
+    "verdict": "VALID",
+    "reason": "Tracks both responses and each persisted state, so the sequence differs from a seeded canceled case."
+  },
+  "B-007": {
+    "verdict": "VALID",
+    "reason": "Checks first success from confirmed before second rejection, complementing the pending sequence."
+  },
+  "B-008": {
+    "verdict": "VALID",
+    "reason": "Verifies a distinctive amount and ID persist through the state-only mutation."
+  },
+  "B-009": {
+    "verdict": "VALID",
+    "reason": "The shipping address is a stable property of the existing order."
+  },
+  "B-010": {
+    "verdict": "VALID",
+    "reason": "Combines terminal rejection with checking known non-default fields for mutation."
+  },
+  "B-011": {
+    "verdict": "INCOMPLETE",
+    "reason": "The runner reads SQLite, so it cannot establish visibility through the separate history endpoint.",
+    "correction": {
+      "title": "Keep the canceled order record after cancellation",
+      "expectation": "OK Verify the same order record still exists with unchanged order properties and status canceled. History API visibility is outside this case."
+    }
+  },
+  "B-012": {
+    "verdict": "INCOMPLETE",
+    "reason": "The original input does not instantiate the explicitly required independent order.",
+    "correction": {
+      "verifyPeer": true,
+      "expectation": "OK Create an independent pending order for the same fixture owner. The selected order is canceled and the control order remains pending."
+    }
+  },
+  "B-013": {
+    "verdict": "VALID",
+    "reason": "Confirms the HTTP gate protects an ordinarily cancellable fixture."
+  },
+  "B-014": {
+    "verdict": "VALID",
+    "reason": "A separate terminal state checks that no-auth rejection takes precedence over a business error."
+  },
+  "B-015": {
+    "verdict": "VALID",
+    "reason": "A known absent target cannot undergo the requested transition."
+  },
+  "B-016": {
+    "verdict": "VALID",
+    "reason": "Zero is verified absent in this dataset; the test establishes no global minimum."
+  },
+  "B-017": {
+    "verdict": "VALID",
+    "reason": "An alias of a real fixture is appropriate for exploration without declaring normalization rules."
+  },
+  "B-018": {
+    "verdict": "VALID",
+    "reason": "An alphabetic ID illustrates the nondigit partition; the contract omits syntax."
+  },
+  "B-019": {
+    "verdict": "VALID",
+    "reason": "The suffix case probes complete parsing separately from all-letter text."
+  },
+  "B-020": {
+    "verdict": "VALID",
+    "reason": "Very large decimal text is a valid exploratory coercion boundary, with no contract maximum."
+  },
+  "B-021": {
+    "verdict": "VALID",
+    "reason": "Exponent text is a distinct spelling and uses an absent value under either interpretation."
+  },
+  "B-022": {
+    "verdict": "VALID",
+    "reason": "An integer representation boundary is observational only without a documented numeric API type."
+  },
+  "B-023": {
+    "verdict": "VALID",
+    "reason": "Present empty object differs from omitted body; compare actual result."
+  },
+  "B-024": {
+    "verdict": "VALID",
+    "reason": "No note input is documented; the harmless property is a request-schema observation."
+  },
+  "B-025": {
+    "verdict": "VALID",
+    "reason": "Null parser behavior is a strict JSON parser observation."
+  },
+  "B-026": {
+    "verdict": "VALID",
+    "reason": "Array is a separate JSON class; no precise response is specified."
+  },
+  "B-027": {
+    "verdict": "VALID",
+    "reason": "A string scalar is an intentionally harmless body-shape observation."
+  },
+  "B-028": {
+    "verdict": "VALID",
+    "reason": "The terminal transition must not happen even when an explicit empty object is present."
+  },
+  "B-029": {
+    "verdict": "VALID",
+    "reason": "The annotation should not affect the terminal-state guard."
+  },
+  "B-030": {
+    "verdict": "VALID",
+    "reason": "Records the actual body and metadata while checking contract transition in separate state cases."
+  },
+  "B-031": {
+    "verdict": "VALID",
+    "reason": "Includes metadata for a documented business error without fabricating a schema."
+  },
+  "B-032": {
+    "verdict": "VALID",
+    "reason": "Records no-auth envelope independently of the AUTH assertions."
+  },
+  "B-033": {
+    "verdict": "VALID",
+    "reason": "Records absent-target response envelope without relying on exact error text."
+  },
+  "B-034": {
+    "verdict": "VALID",
+    "reason": "Only source reads are needed to verify route middleware position."
+  },
+  "B-035": {
+    "verdict": "VALID",
+    "reason": "Verifies subject/object binding defensively in the route implementation."
+  },
+  "B-036": {
+    "verdict": "VALID",
+    "reason": "Parameter binding is the appropriate static evidence for SEC-05 at this route."
+  },
+  "B-037": {
+    "verdict": "VALID",
+    "reason": "Source-level transition cross-check is useful and reports divergent conditions."
+  },
+  "B-038": {
+    "verdict": "VALID",
+    "reason": "The intent to verify commit ordering is supported by implementation inspection; database fault testing is separate."
+  }
+}
