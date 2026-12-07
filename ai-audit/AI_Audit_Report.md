@@ -12,7 +12,20 @@ INT-0011 and INT-0012 concern the subsequent separate fixed-SUT decision. The sa
 
 INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. These timestamps distinguish execution, later commit time and full-suite execution.
 
-The local archive also contains the supplied master prompt and student directions from this session. The student must supplement this record with any AI history used outside Codex, if applicable. No external transcripts were supplied for review. Original messages and outputs recorded here contain no reusable credentials. No hidden reasoning was collected.
+The local workspace retains the supplied master prompt and student directions. During final packaging the student confirmed there was no external AI history to add.
+
+## Timeline
+
+The timestamps below are in UTC+07:00. Interaction ranges show the first recorded prompt and the final saved output in each phase. Git commits identify later evidence and packaging work.
+
+| Date and time | Work | Evidence |
+|---|---|---|
+| 06 Dec 2026, 10:20:45–10:33:32 | Contract discussion, case design, execution review and generator design | INT-0001 through INT-0006 |
+| 06 Dec 2026, 10:55:17–11:08:20 | Review of business assertions, defensive coverage and additional case proposals | INT-0007 through INT-0010 |
+| 06 Dec 2026, 11:34:00–11:42:53 | Suite freeze and diagnosis of the preliminary Fixed SUT regression | INT-0011 and INT-0012 |
+| 06 Dec 2026, 12:33:46 | Separation of local and hosted Original artifacts | Git commit `b1d87d1` |
+| 07 Dec 2026, 09:15:57 | Student-supplied screenshots verified and indexed | Git commit `fcfc169` |
+| 07 Dec 2026 | Final packaging and Vietnamese critique | [Final checklist](../CHECKLIST.md) |
 
 ## INT-0001 · Learning · API A/B/C
 

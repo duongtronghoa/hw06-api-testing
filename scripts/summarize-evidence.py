@@ -70,10 +70,19 @@ def audit():
         "INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, "
         "preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. "
         "These timestamps distinguish execution, later commit time and full-suite execution.", "",
-        "The local archive also contains the supplied master prompt and student directions from this session. "
-        "The student must supplement this record with any AI history used outside Codex, if applicable. "
-        "No external transcripts were supplied for review. Original messages and outputs recorded here contain "
-        "no reusable credentials. No hidden reasoning was collected.", "",
+        "The local workspace retains the supplied master prompt and student directions. During final packaging the "
+        "student confirmed there was no external AI history to add.", "",
+        "## Timeline", "",
+        "The timestamps below are in UTC+07:00. Interaction ranges show the first recorded prompt and the final "
+        "saved output in each phase. Git commits identify later evidence and packaging work.", "",
+        "| Date and time | Work | Evidence |",
+        "|---|---|---|",
+        "| 06 Dec 2026, 10:20:45–10:33:32 | Contract discussion, case design, execution review and generator design | INT-0001 through INT-0006 |",
+        "| 06 Dec 2026, 10:55:17–11:08:20 | Review of business assertions, defensive coverage and additional case proposals | INT-0007 through INT-0010 |",
+        "| 06 Dec 2026, 11:34:00–11:42:53 | Suite freeze and diagnosis of the preliminary Fixed SUT regression | INT-0011 and INT-0012 |",
+        "| 06 Dec 2026, 12:33:46 | Separation of local and hosted Original artifacts | Git commit `b1d87d1` |",
+        "| 07 Dec 2026, 09:15:57 | Student-supplied screenshots verified and indexed | Git commit `fcfc169` |",
+        "| 07 Dec 2026 | Final packaging and Vietnamese critique | [Final checklist](../CHECKLIST.md) |", "",
     ]
     index = []
     for path in sorted((AUDIT / "interactions").glob("INT-*.json")):
@@ -111,7 +120,9 @@ def bugs():
     updates = get_json(Path("evidence/github-issue-updates.json"))
     screen_review = Path("evidence/screenshots/review.json")
     attachments = get_json(screen_review)["issueAttachments"] if screen_review.is_file() else {}
-    full = get_json(Path("evidence/local/full/Newman_Report.json"))
+    original = Path("evidence/original-sut/full/Newman_Report.json")
+    local = original if original.is_file() else Path("evidence/local/full/Newman_Report.json")
+    full = get_json(local)
     out = ["# Bug Report", "", "Five business defects were reproduced with ordinary accounts in the disposable "
            "EShop fixture. Each response and before/after trace comes from Newman and the independent local SQLite "
            f"snapshot. This report groups {full['totals']['FAIL']} failed cases by the verified business rules.", "",
@@ -124,8 +135,7 @@ def bugs():
             images = (f"[Newman screenshot](../evidence/screenshots/{proof['bugScreenshot']}) · "
                       f"[Issue page with attachment](../evidence/screenshots/{proof['issueScreenshot']}) · "
                       f"[Live attachment]({proof['attachmentUrl']})")
-        evidence = get_json(Path("evidence/bugs") / (key + ".json"))
-        req = evidence["observations"][0]
+        req = full["cases"][row["caseId"]]["requests"][0]
         out += [f"## {key} · {row['title']}", "", f"Requirement: {row['ref']}.", "",
                 f"Precondition: {row['setup']}", "", f"Procedure: {row['steps']}", "",
                 f"Representative request: {req['method']} {req['url']}. Case: {row['caseId']}.", "",
@@ -135,16 +145,14 @@ def bugs():
                 "Related cases: " + ", ".join(row["cases"]) + ".", "",
                 f"[GitHub Issue]({links[key]}) · [Remediation comment]({updates[key]}) · "
                 f"[Newman trace](../evidence/bugs/{key}.json) · "
-                f"[Full run row](../evidence/local/full/Newman_Report.html#{row['caseId']}). " + images, ""]
+                f"[Local full run row](../{local.with_suffix('.html').as_posix()}#{row['caseId']}) · " + images, ""]
     out += ["## Reaudit notes", "", "A-009, A-012 and A-013 joined BUG-A-01 after adding the populated-phone "
             "postcondition. A-014, A-015 and A-026 document clearing or omission without assuming exact semantics. "
             "C-016 and C-017 remain grouped under BUG-C-02 because FR-15 applies to the wire input. "
             "A coercion policy could change the numeric-string oracle if the course or API contract documents it.", "",
             "Read-only control discrepancies from the selected source paths are documented in Security Review. "
             "This report and its public Issues contain the dynamically verified business defects.", ""]
-    original = Path("evidence/original-sut/full/Newman_Report.json")
     if original.is_file():
-        final = get_json(original)
         out += ["## Fixed SUT verification, with Original SUT evidence preserved", "",
                 "The pinned Original still reproduced all 33 failing business cases. The five existing Issues "
                 "remain evidence about that revision. The separately patched SUT was used to verify fixes only. "
@@ -152,7 +160,7 @@ def bugs():
                 "Representative requests from the local Original execution and complete recorded JSON envelopes are below. Tokens are "
                 "redacted. Request paths use the fixture order ID allocated in that run.", ""]
         for row in rows:
-            req = final["cases"][row["caseId"]]["requests"][0]
+            req = full["cases"][row["caseId"]]["requests"][0]
             trace = f"../evidence/original-sut/full/Newman_Report.html#{row['caseId']}"
             out += [f"### {row['id']} · {row['caseId']}", "",
                     f"{req['method']} {req['url']}  ",

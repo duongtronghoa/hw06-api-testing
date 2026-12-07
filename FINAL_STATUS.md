@@ -1,7 +1,7 @@
-# Trạng thái HW06 sau triển khai Fixed SUT
+# Trạng thái cuối của gói HW06
 
 **NOT_READY_FOR_SUBMISSION** · Dương Trọng Hòa · 23120127 · 07-12-2026 · UTC+07:00
-Điểm tự chấm tạm thời **78/100**. Kết quả đánh giá môn học vẫn lấy từ Original SUT.
+Điểm tự chấm tạm thời **76/100** (A 23, B 24, C 23, Agent Skill 6). Phần Agent Skill ghi nhận giả mã, prototype và demo, với tiêu chí sơ đồ tự vẽ còn chờ. Tên ZIP là `23120127_HW06_AI_API_076.zip`.
 
 | Phiên bản | HTTP | PASS | FAIL | OBSERVED | STATIC | Hosted evidence |
 |---|---:|---:|---:|---:|---:|---|
@@ -21,10 +21,12 @@ Lượt Original local (04:37:44.982 UTC, Node.js v25.9.0) và hosted 4760931171
 - Regression cố ý chỉ đổi hành vi của A-101 trong lượt cuối. GitHub trả job đỏ và upload đủ Newman artifacts; commit sau khôi phục. [Báo cáo CI/CD](reports/CICD_Report.md)
 - **Đã xác minh 13 ảnh bắt buộc và ba ảnh CI bổ sung.** Postman Console có MSSV và HTTP 401 của A-034. Hai lượt Fixed cho thấy 0 fail và đúng 1 fail ở A-101. Năm ảnh Newman đã đính kèm trên Issues #1–#5 và trùng SHA-256 với ảnh trong ZIP. [Danh mục ảnh](evidence/screenshots/README.md)
 
-### Các mục cần sinh viên xác nhận
+### Các yêu cầu còn thiếu
 
-- **Giảng viên chưa xác nhận** cách dùng Fixed SUT để đáp ứng yêu cầu minh chứng CI. Package xác minh kỹ thuật cả ba lượt riêng nhưng giữ gate course acceptance ở trạng thái chờ.
-- Bổ sung lịch sử AI đã sử dụng ngoài Codex, nếu có. Cả 12 tương tác Codex được giữ nguyên.
-- Xác nhận quy định Human Review/Extend/sơ đồ tự vẽ, tài liệu lớp, lựa chọn API không trùng nhóm, hạn Moodle và review cuối. Chưa nộp Moodle.
+- Xin xác nhận phương án dùng Fixed SUT riêng cho cặp CI passing/failing. Đây là phương án do sinh viên chọn. Cả ba lượt Fixed đã được kiểm tra kỹ thuật.
+- Xác nhận việc đọc bài giảng API Testing và đối chiếu tổ hợp ba API với nhóm. Thực hiện Human Review và tự bổ sung ca theo đề, hoặc kèm quy định môn cho phép AI thay các phần đó. Sơ đồ cần bản do sinh viên tự thiết kế hoặc ngoại lệ ghi rõ điều kiện này.
+- Tự đọc bản cuối, ghi xác nhận và kiểm tra hạn nộp Moodle. [Hướng dẫn chốt hồ sơ](HUONG_DAN_BO_SUNG_MINH_CHUNG.md)
 
-[Báo cáo remediation](REMEDIATION_REPORT.md) · [Repo công khai](https://github.com/duongtronghoa/hw06-api-testing)
+Sinh viên xác nhận không có lịch sử AI bên ngoài Codex cần bổ sung. Đã giữ nguyên 12 lượt tương tác và thêm timeline theo mốc thật. [AI Audit](ai-audit/AI_Audit_Report.md)
+
+[Checklist theo đề](CHECKLIST.md) · [Báo cáo remediation](REMEDIATION_REPORT.md) · [Repo công khai](https://github.com/duongtronghoa/hw06-api-testing)

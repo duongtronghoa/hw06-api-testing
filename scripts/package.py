@@ -15,7 +15,7 @@ REQUIRED = [
     "reports/Main_Report.md", "reports/Main_Report.pdf", "reports/CICD_Report.md",
     "reports/Bug_Report.md", "reports/Postman_Features.md", "reports/HW06_Test_Cases.xlsx",
     "postman/HW06.postman_collection.json", "evidence/original-sut/full/Newman_Report.html",
-    "evidence/github-issues.json", "evidence/ci/passing/run.json", "evidence/ci/failing/run.json",
+    "evidence/github-issues.json",
     "agent-skill/Generator_Diagram.md", "agent-skill/Pseudocode.md",
     "ai-audit/AI_Audit_Report.md", "ai-audit/AI_Audit_Report.pdf",
     "ai-audit/AI_Critique.md", "ai-audit/AI_Critique.pdf",
@@ -27,6 +27,31 @@ REQUIRED = [
     "evidence/original-sut/run.json", "reports/Fixed_SUT_Fixes.md", "reports/Static_Case_Review.md",
     "reports/Source_Defect_Register.md", "fixed-sut/series.json",
 ]
+SUBMISSION_FILES = {
+    ".github/workflows/fixed-full.yml", ".github/workflows/newman-full.yml", "CHECKLIST.md",
+    "REQUIREMENTS_MATRIX.md", "Oral_Defense.md", "git_commit_log.txt", "package.json", "package-lock.json",
+    "ai-audit/README.md", "ai-audit/interaction_index.json", "postman/HW06.local.postman_environment.json",
+    "evidence/github-repo.json", "evidence/github-issue-updates.json", "evidence/original-sut/public-availability.json",
+    "evidence/local/full/Newman_CLI.log", "evidence/local/full/Newman_Report.json",
+    "evidence/fixed-sut-trial-failing/run.json", "evidence/fixed-sut-trial-restored/run.json",
+    "evidence/screenshots/README.md", "evidence/screenshots/review.json",
+    "evidence/screenshots/actions-passing-log.png", "evidence/screenshots/actions-failing-log.png",
+    "evidence/screenshots/actions-fixed-restored.png",
+    "scripts/build-collection.mjs", "scripts/compile-cases.mjs", "scripts/loopback.cjs",
+    "scripts/materialize-fixed-sut.mjs", "scripts/run-newman.mjs", "scripts/serve-local.mjs",
+    "scripts/package.py", "scripts/render-reports.py",
+}
+SUBMISSION_PATTERNS = (
+    "ai-audit/interactions/INT-*.json", "ai-audit/raw/INT-*", "agent-skill/*.md", "agent-skill/examples/*",
+    "agent-skill/scripts/*.py", "cases/*.json", "design/*.json", "design/remediation/*.json",
+    "fixed-sut/*.patch", "fixed-sut/*.txt", "evidence/bugs/BUG-*.json",
+)
+LOCAL_DOCUMENTS = {
+    "ai-audit/local/Original_Master_Prompt.txt", "ai-audit/local/Student_Directions.md",
+    "ai-audit/local/Student_Fixed_CI_Decision.txt", "ai-audit/local/readiness-review.json",
+    "ai-audit/local/Instructor_AI_Permission.pdf", "ai-audit/local/Instructor_Fixed_SUT_CI_Permission.pdf",
+}
+RUN_FILES = ("Newman_Report.html", "Newman_Report.json", "Newman_CLI.log", "Test_Manifest.json")
 FIXED_STAGES = {"passing": ("success", set()), "failing": ("failure", {"A-101"}),
                 "restored": ("success", set())}
 HOSTED_ORIGINAL = "evidence/original-sut/hosted-47609311711"
@@ -189,6 +214,10 @@ def evaluate():
     gates = []
     missing = [path for path in REQUIRED if not artifact(path)]
     gates.append(("Submission artifacts", not missing, ", ".join(missing) or "Required files and basic format checks verified"))
+    critique = ROOT / "ai-audit/AI_Critique.md"
+    critique_words = len(critique.read_text(encoding="utf-8-sig").partition("\n\n")[2].split()) if critique.is_file() else 0
+    gates.append(("AI Critique length", 200 <= critique_words <= 300,
+                  f"{critique_words} whitespace-delimited words, excluding the title"))
 
     local = read_json("evidence/original-sut/full/Newman_Report.json")
     baseline_manifest = read_json("evidence/original-sut/full/Test_Manifest.json")
@@ -272,11 +301,18 @@ def evaluate():
     gates.append(("Relevant course lectures reviewed", lecture_ok, "Student names the course lecture and notes what was verified"))
     gates.append(("Group API selection is unique", review_identity and course.get("groupSelectionUnique") is True,
                   "Student confirms the comparison with the group selections"))
+    exception = artifact("ai-audit/local/Instructor_AI_Permission.pdf")
+    review_and_extend_ok = review_identity and (
+        (course.get("studentReviewedCases") is True and course.get("studentOwnedExtensions") is True)
+        or (exception and course.get("aiReviewAndExtendApproved") is True)
+    )
+    gates.append(("Human Review and student extensions or course exception", review_and_extend_ok,
+                  "The brief requires student review and at least five student additions per API"))
     diagram = ROOT / "agent-skill/Generator_Diagram.md"
     diagram_ok = (review_identity and diagram.is_file() and course.get("diagramHash") == sha256(diagram)
                   and (course.get("diagramAuthor") == "student" and "Student Proxy AI" not in diagram.read_text(encoding="utf-8")
                        or course.get("diagramAuthor") == "course-exception"
-                       and artifact("ai-audit/local/Instructor_AI_Permission.pdf")))
+                       and exception))
     gates.append(("Self-drawn diagram or documented course exception", diagram_ok,
                   "Current diagram is attributed to the Student Proxy AI; course acceptance requires verification"))
     gates.append(("Student final review", review_identity and review.get("finalReview") is True,
@@ -286,7 +322,7 @@ def evaluate():
 
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
-    arg.add_argument("--grade", type=int, default=78)
+    arg.add_argument("--grade", type=int, default=76)
     grade = arg.parse_args().grade
     if not 0 <= grade <= 100:
         arg.error("Grade must be between 0 and 100.")
@@ -303,12 +339,14 @@ def main():
         cwd=ROOT,
     )
     (ROOT / "git_commit_log.txt").write_bytes(log + b"\n")
-    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
-    payload = set(filter(None, tracked)) | set(REQUIRED) | {"git_commit_log.txt"}
-    for directory in ("ai-audit/local", "evidence/screenshots"):
-        root = ROOT / directory
-        payload.update(item.relative_to(ROOT).as_posix() for item in root.glob("*")
-                       if item.is_file() and not item.is_symlink())
+    payload = set(REQUIRED) | SUBMISSION_FILES | LOCAL_DOCUMENTS
+    payload.update(f"evidence/screenshots/{name}" for name in SCREENSHOTS)
+    payload.update(f"evidence/original-sut/{pool}/{name}" for pool in ("A", "B", "C", "full") for name in RUN_FILES)
+    for stage in FIXED_STAGES:
+        payload.add(f"evidence/fixed-sut-{stage}/run.json")
+        payload.update(f"evidence/fixed-sut-{stage}/fixed-{stage}/full/{name}" for name in RUN_FILES)
+    for pattern in (*SUBMISSION_PATTERNS, f"{HOSTED_ORIGINAL}/*"):
+        payload.update(item.relative_to(ROOT).as_posix() for item in ROOT.glob(pattern))
     output = ROOT / "output"
     output.mkdir(exist_ok=True)
     destination = output / f"23120127_HW06_AI_API_{grade:03}.zip"

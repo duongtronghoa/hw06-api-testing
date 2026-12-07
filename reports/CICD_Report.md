@@ -31,7 +31,7 @@ A preliminary demonstration also affected the HTTP outcome of A-008 without fail
 - Fixed regression: [HTML](../evidence/fixed-sut-failing/fixed-failing/full/Newman_Report.html), [JSON](../evidence/fixed-sut-failing/fixed-failing/full/Newman_Report.json), [native Newman log](../evidence/fixed-sut-failing/fixed-failing/full/Newman_CLI.log), [manifest](../evidence/fixed-sut-failing/fixed-failing/full/Test_Manifest.json).
 - Fixed restored: [HTML](../evidence/fixed-sut-restored/fixed-restored/full/Newman_Report.html), [JSON](../evidence/fixed-sut-restored/fixed-restored/full/Newman_Report.json), [native Newman log](../evidence/fixed-sut-restored/fixed-restored/full/Newman_CLI.log), [manifest](../evidence/fixed-sut-restored/fixed-restored/full/Test_Manifest.json).
 
-The hosted Original and local Original match on manifest bytes, case statuses, failing IDs, request counts and assertion totals. Timestamps, runtime versions and individual execution records preserve their separate provenance. [Comparison and artifact metadata](../evidence/original-sut/hosted-47609311711/README.md)
+The hosted Original and local Original match on manifest bytes, case statuses, failing IDs, request counts and assertion totals. Timestamps, runtime versions and individual execution records preserve their separate provenance. Final packaging downloaded artifact `15970746846` again and confirmed all four files match the submitted copies byte for byte. [Comparison and artifact metadata](../evidence/original-sut/hosted-47609311711/README.md)
 
 ## GitHub Actions screenshots
 

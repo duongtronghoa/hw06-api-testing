@@ -78,4 +78,4 @@ The student supplied the Postman Console, GitHub Actions and issue screenshots. 
 
 ## 8. AI audit appendix
 
-I use AI tools for domain analysis, coverage review, test generation, test implementation, execution support and documentation. All 12 Codex interactions retain their original prompts, answers, decisions and evidence. The student must add any applicable AI history from outside Codex. [AI Audit Report](../ai-audit/AI_Audit_Report.md) · [AI Critique](../ai-audit/AI_Critique.md) · [Independent remediation findings](../REMEDIATION_REPORT.md)
+I use AI tools for domain analysis, coverage review, test generation, test implementation, execution support and documentation. All 12 Codex interactions retain their original prompts, answers, decisions and evidence. The student confirmed there is no external AI history to add. The audit timeline uses the recorded interaction and Git timestamps. [AI Audit Report](../ai-audit/AI_Audit_Report.md) · [Vietnamese AI Critique](../ai-audit/AI_Critique.md) · [Independent remediation findings](../REMEDIATION_REPORT.md)

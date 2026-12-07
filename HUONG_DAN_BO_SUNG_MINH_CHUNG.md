@@ -48,6 +48,7 @@
 ## 5. Làm mới tài liệu và ZIP
 
 - Tạo `ai-audit/local/readiness-review.json` sau khi chính bạn kiểm tra hồ sơ. Ghi `reviewedBy` là `Dương Trọng Hòa (23120127)`. Trong object `course`, ghi `lectureReview` với tên tài liệu và ghi chú thật, `groupSelectionUnique` sau khi xác nhận, `diagramHash` là SHA-256 chữ thường của `agent-skill/Generator_Diagram.md`, và `diagramAuthor` là `student` hoặc `course-exception` theo thực tế. Chỉ đặt `finalReview: true` sau khi bạn đọc bản cuối.
+- Với Human Review và Extend, ghi `course.studentReviewedCases: true` và `course.studentOwnedExtensions: true` sau khi bạn thực sự rà soát và tự bổ sung ít nhất 5 ca mỗi API. Nếu có quy định cho phép AI thực hiện cả hai phần này, lưu nguồn ở `ai-audit/local/Instructor_AI_Permission.pdf` và ghi `course.aiReviewAndExtendApproved: true` theo phạm vi xác nhận.
 - Gói đối chiếu ảnh hiện tại với [hash đã rà](evidence/screenshots/review.json). Nếu thay ảnh, tự kiểm tra nội dung ảnh mới và điền object `screenshots` trong `ai-audit/local/readiness-review.json` với tên file và SHA-256 chữ thường. Lấy hash bằng `Get-FileHash -Algorithm SHA256 .\evidence\screenshots\*.png`. Khi thay ảnh đính kèm Issue, cập nhật ảnh trên GitHub và đối chiếu lại ảnh trang Issue.
 - Khi có chấp nhận chính thức cho Fixed SUT, ghi `course.fixedSutCiApproved: true` và `course.fixedSutCiApprovalSha256` bằng SHA-256 chữ thường của đúng file PDF nêu trên. Quyết định của sinh viên chọn phương án này chưa phải xác nhận của giảng viên.
 - Chạy các lệnh sau trong bản checkout Git. Nếu đang ở thư mục giải nén không có `.git`, clone [repo công khai](https://github.com/duongtronghoa/hw06-api-testing), rồi chép ảnh, các bản Markdown đã cập nhật và `ai-audit/local/` từ thư mục bài làm sang bản clone. Gói cập nhật sẽ nằm trong `output/`.
@@ -58,7 +59,7 @@
    git add reports FINAL_STATUS.md REQUIREMENTS_MATRIX.md CHECKLIST.md evidence/screenshots
    git commit -m "Attach actual Postman, CI and issue screenshots"
    git push
-   python scripts/package.py --grade 78
+   python scripts/package.py --grade 76
    ```
 
 - Nếu thay đổi điểm tự chấm, đồng bộ bảng README và tham số `--grade`. Mở ZIP kiểm tra `SUBMISSION_STATUS.md`. Suite đầy đủ vẫn đỏ khi chạy trên SUT gốc do năm lỗi nghiệp vụ. Cần xác nhận với lớp nếu điều kiện chấm yêu cầu workflow chạy xanh trọn bộ trên một phiên bản SUT đã sửa. Kiểm tra deadline Moodle trước khi nộp.
