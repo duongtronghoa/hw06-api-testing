@@ -27,6 +27,6 @@ Lượt Original local (04:37:44.982 UTC, Node.js v25.9.0) và hosted 4760931171
 - Xác nhận việc đọc bài giảng API Testing và đối chiếu tổ hợp ba API với nhóm. Thực hiện Human Review và tự bổ sung ca theo đề, hoặc kèm quy định môn cho phép AI thay các phần đó. Sơ đồ cần bản do sinh viên tự thiết kế hoặc ngoại lệ ghi rõ điều kiện này.
 - Tự đọc bản cuối, ghi xác nhận và kiểm tra hạn nộp Moodle. [Hướng dẫn chốt hồ sơ](HUONG_DAN_BO_SUNG_MINH_CHUNG.md)
 
-Sinh viên xác nhận không có lịch sử AI bên ngoài Codex cần bổ sung. Đã giữ nguyên 12 lượt tương tác và thêm timeline theo mốc thật. [AI Audit](ai-audit/AI_Audit_Report.md)
+Đã giữ nguyên 12 lượt tương tác Codex và dòng thời gian theo mốc thật. Lịch sử ChatGPT ngoài Codex đang chờ transcript gốc. [AI Audit](ai-audit/AI_Audit_Report.md)
 
 [Checklist theo đề](CHECKLIST.md) · [Báo cáo remediation](REMEDIATION_REPORT.md) · [Repo công khai](https://github.com/duongtronghoa/hw06-api-testing)

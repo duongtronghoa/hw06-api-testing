@@ -16,9 +16,9 @@ This status follows the actual artifacts. See [Remediation Report](REMEDIATION_R
 | Full Fixed-SUT hosted pass, one failure and restore | COMPLETED_WITH_LIMITATIONS | reports/CICD_Report.md; technical evidence verified; instructor acceptance pending. |
 | Real GUI screenshots | COMPLETED | [13 required PNGs and three supplementary Actions captures](evidence/screenshots/README.md). Five live issue attachments match the Newman captures byte for byte. |
 | Actual prototype and diagram | COMPLETED_WITH_LIMITATIONS | Demo lint and semantic review complete; course authorship acceptance pending |
-| Original and remediation interaction records, critique and PDFs | COMPLETED | 12 byte-preserved exchanges and a timeline with the actual timestamps. No external AI history to add per student. Vietnamese critique contains 235 words by whitespace count. |
+| Original and remediation interaction records, critique and PDFs | COMPLETED_WITH_LIMITATIONS | 12 preserved exchanges with actual timestamps. The external ChatGPT transcript is pending. Vietnamese critique contains 235 words by whitespace count. |
 | Real incremental Git history | COMPLETED | Baseline and phase hashes in remediation report; ZIP git log |
-| ZIP with evaluated status | COMPLETED_WITH_LIMITATIONS | `23120127_HW06_AI_API_076.zip` includes `SUBMISSION_STATUS.md`. Overall status is NOT_READY_FOR_SUBMISSION. |
+| ZIP with evaluated status | COMPLETED_WITH_LIMITATIONS | The root README of `23120127_HW06_AI_API_076.zip` records NOT_READY_FOR_SUBMISSION. |
 
 ## Kiểm tra cuối theo đề gốc
 

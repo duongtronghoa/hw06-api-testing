@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
-    "README.md", "FINAL_STATUS.md", "HUONG_DAN_BO_SUNG_MINH_CHUNG.md",
+    "README.md",
     "reports/Main_Report.md", "reports/Main_Report.pdf", "reports/CICD_Report.md",
     "reports/Bug_Report.md", "reports/Postman_Features.md", "reports/HW06_Test_Cases.xlsx",
     "postman/HW06.postman_collection.json", "evidence/original-sut/full/Newman_Report.html",
@@ -19,7 +19,7 @@ REQUIRED = [
     "agent-skill/Generator_Diagram.md", "agent-skill/Pseudocode.md",
     "ai-audit/AI_Audit_Report.md", "ai-audit/AI_Audit_Report.pdf",
     "ai-audit/AI_Critique.md", "ai-audit/AI_Critique.pdf",
-    "REMEDIATION_REPORT.md", "reports/Case_Reaudit.md",
+    "reports/Case_Reaudit.md",
     "reports/Domain_Partition_Table.md", "reports/State_Transition_Table.md",
     "reports/Security_Review.md", "reports/Response_Schema_Analysis.md",
     "reports/Extension_Causes.md",
@@ -28,35 +28,29 @@ REQUIRED = [
     "reports/Source_Defect_Register.md", "fixed-sut/series.json",
 ]
 SUBMISSION_FILES = {
-    ".github/workflows/fixed-full.yml", ".github/workflows/newman-full.yml", "CHECKLIST.md",
-    "REQUIREMENTS_MATRIX.md", "Oral_Defense.md", "git_commit_log.txt", "package.json", "package-lock.json",
-    "ai-audit/README.md", "ai-audit/interaction_index.json", "postman/HW06.local.postman_environment.json",
-    "evidence/github-repo.json", "evidence/github-issue-updates.json", "evidence/original-sut/public-availability.json",
-    "evidence/local/full/Newman_CLI.log", "evidence/local/full/Newman_Report.json",
-    "evidence/fixed-sut-trial-failing/run.json", "evidence/fixed-sut-trial-restored/run.json",
+    ".github/workflows/fixed-full.yml", ".github/workflows/newman-full.yml",
+    "git_commit_log.txt", "package.json", "package-lock.json",
+    "ai-audit/README.md", "postman/HW06.local.postman_environment.json",
     "evidence/screenshots/README.md", "evidence/screenshots/review.json",
-    "evidence/screenshots/actions-passing-log.png", "evidence/screenshots/actions-failing-log.png",
-    "evidence/screenshots/actions-fixed-restored.png",
-    "scripts/build-collection.mjs", "scripts/compile-cases.mjs", "scripts/loopback.cjs",
+    "scripts/build-collection.mjs", "scripts/loopback.cjs",
     "scripts/materialize-fixed-sut.mjs", "scripts/run-newman.mjs", "scripts/serve-local.mjs",
-    "scripts/package.py", "scripts/render-reports.py",
+    "cases/A.json", "cases/B.json", "cases/C.json", "cases/demo.json",
+    "fixed-sut/active-stage.txt",
 }
 SUBMISSION_PATTERNS = (
-    "ai-audit/interactions/INT-*.json", "ai-audit/raw/INT-*", "agent-skill/*.md", "agent-skill/examples/*",
-    "agent-skill/scripts/*.py", "cases/*.json", "design/*.json", "design/remediation/*.json",
-    "fixed-sut/*.patch", "fixed-sut/*.txt", "evidence/bugs/BUG-*.json",
+    "agent-skill/*.md", "agent-skill/examples/*", "agent-skill/scripts/*.py", "evidence/bugs/BUG-*.json",
 )
 LOCAL_DOCUMENTS = {
-    "ai-audit/local/Original_Master_Prompt.txt", "ai-audit/local/Student_Directions.md",
-    "ai-audit/local/Student_Fixed_CI_Decision.txt", "ai-audit/local/readiness-review.json",
     "ai-audit/local/Instructor_AI_Permission.pdf", "ai-audit/local/Instructor_Fixed_SUT_CI_Permission.pdf",
 }
+EXTERNAL_TRANSCRIPT = "ai-audit/local/External_ChatGPT_Transcript.md"
 RUN_FILES = ("Newman_Report.html", "Newman_Report.json", "Newman_CLI.log", "Test_Manifest.json")
 FIXED_STAGES = {"passing": ("success", set()), "failing": ("failure", {"A-101"}),
                 "restored": ("success", set())}
 HOSTED_ORIGINAL = "evidence/original-sut/hosted-47609311711"
 SCREENSHOTS = [
     "postman-console.png", "actions-passing.png", "actions-failing.png",
+    "actions-passing-log.png", "actions-failing-log.png", "actions-fixed-restored.png",
     "bug-a-01.png", "bug-b-01.png", "bug-c-01.png", "bug-c-02.png", "bug-c-03.png",
     *[f"issue-{index}.png" for index in range(1, 6)],
 ]
@@ -218,6 +212,13 @@ def evaluate():
     critique_words = len(critique.read_text(encoding="utf-8-sig").partition("\n\n")[2].split()) if critique.is_file() else 0
     gates.append(("AI Critique length", 200 <= critique_words <= 300,
                   f"{critique_words} whitespace-delimited words, excluding the title"))
+    transcript = ROOT / EXTERNAL_TRANSCRIPT
+    appendix = ROOT / "ai-audit/AI_Audit_Report.md"
+    external_history = transcript.read_text(encoding="utf-8-sig").strip() if transcript.is_file() else ""
+    external_logged = bool(external_history and appendix.is_file() and
+                           external_history in appendix.read_text(encoding="utf-8-sig"))
+    gates.append(("External ChatGPT history", external_logged,
+                  "Student transcript included in the audit" if external_logged else "Awaiting the student's original transcript"))
 
     local = read_json("evidence/original-sut/full/Newman_Report.json")
     baseline_manifest = read_json("evidence/original-sut/full/Test_Manifest.json")
@@ -284,12 +285,15 @@ def evaluate():
         path = ROOT / "evidence/screenshots" / name
         if not screenshot(path) or sha256(path) not in (reviewed_hashes.get(name), student_screens.get(name)):
             missing_screens.append(name)
-    gates.append(("Mandatory GUI evidence", not missing_screens,
-                  ", ".join(missing_screens) or f"All {len(SCREENSHOTS)} required PNGs match reviewed SHA-256 hashes"))
+    gates.append(("GUI evidence", not missing_screens,
+                  ", ".join(missing_screens) or f"All {len(SCREENSHOTS)} supplied PNGs match reviewed SHA-256 hashes"))
 
     course = review.get("course", {})
     if not isinstance(course, dict):
         course = {}
+    gates.append(("Issue evidence for source-confirmed findings",
+                  review_identity and course.get("sourceOnlyReportingAccepted") is True,
+                  "Six groups are documented by source; five HTTP bugs have Issues and attachments"))
     approval = "ai-audit/local/Instructor_Fixed_SUT_CI_Permission.pdf"
     approved = (review_identity and course.get("fixedSutCiApproved") is True and artifact(approval)
                 and course.get("fixedSutCiApprovalSha256") == sha256(ROOT / approval))
@@ -339,9 +343,12 @@ def main():
         cwd=ROOT,
     )
     (ROOT / "git_commit_log.txt").write_bytes(log + b"\n")
-    payload = set(REQUIRED) | SUBMISSION_FILES | LOCAL_DOCUMENTS
+    payload = set(REQUIRED) | SUBMISSION_FILES
+    payload.update(file for file in LOCAL_DOCUMENTS if artifact(file))
     payload.update(f"evidence/screenshots/{name}" for name in SCREENSHOTS)
-    payload.update(f"evidence/original-sut/{pool}/{name}" for pool in ("A", "B", "C", "full") for name in RUN_FILES)
+    payload.update(f"evidence/original-sut/{pool}/Newman_Report.html" for pool in "ABC")
+    payload.update(f"evidence/original-sut/full/{name}" for name in RUN_FILES)
+    payload.update(f"fixed-sut/{patch['file']}" for patch in read_json("fixed-sut/series.json")["patches"])
     for stage in FIXED_STAGES:
         payload.add(f"evidence/fixed-sut-{stage}/run.json")
         payload.update(f"evidence/fixed-sut-{stage}/fixed-{stage}/full/{name}" for name in RUN_FILES)
@@ -350,23 +357,21 @@ def main():
     output = ROOT / "output"
     output.mkdir(exist_ok=True)
     destination = output / f"23120127_HW06_AI_API_{grade:03}.zip"
-    manifest = "# " + status + "\n\n" + "\n".join(
-        f"- {'VERIFIED' if passed else 'PENDING'} — {gate}. {proof}." for gate, passed, proof in gates
-    ) + "\n"
-    (output / "SUBMISSION_STATUS.md").write_text(manifest, encoding="utf-8", newline="\n")
+    missing = sorted(file for file in payload if not (ROOT / file).is_file() or (ROOT / file).is_symlink())
+    if missing:
+        raise SystemExit("Missing submission files: " + ", ".join(missing))
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
-        archive.writestr("SUBMISSION_STATUS.md", manifest)
         for file in sorted(payload):
-            path = ROOT / file
-            if path.is_file() and not path.is_symlink():
-                archive.write(path, file)
+            archive.write(ROOT / file, file)
     with zipfile.ZipFile(destination) as archive:
         names = set(archive.namelist())
         invalid = any(Path(name).is_absolute() or ".." in Path(name).parts or "node_modules" in Path(name).parts
                       or name.lower().endswith((".sqlite", ".sqlite-wal", ".env")) for name in names)
-        if invalid or archive.testzip() or (ready and not set(REQUIRED).issubset(names)):
+        if invalid or archive.testzip() or names != payload:
             raise SystemExit("Archive validation failed")
         print(destination.relative_to(ROOT), len(names), "verified entries", status)
+        for gate, passed, proof in gates:
+            print(f"{'VERIFIED' if passed else 'PENDING'} - {gate}. {proof}.")
 
 
 if __name__ == "__main__":

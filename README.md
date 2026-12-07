@@ -9,7 +9,7 @@ Dương Trọng Hòa · 23120127
 | B | FR-10 Cancel Order | `PUT /api/orders/:id/cancel` |
 | C | FR-15 Create Product | `POST /api/products` |
 
-## Run locally
+## Run from the ZIP
 
 Use Git and Node.js 24 or newer. Reuse a pinned clean `.sut` if it exists. The final suite creates isolated databases and owns loopback port 3000 during execution.
 
@@ -18,8 +18,6 @@ git clone https://github.com/ttbhanh/eshop-sut.git .sut
 git -C .sut checkout 85af3ba875c88283615e22cb108f13e2fccaf0e9
 npm ci --prefix .sut/backend
 npm ci
-node scripts/compile-cases.mjs
-npm run build
 npm test
 ```
 
@@ -31,9 +29,11 @@ npm ci --prefix .sut-fixed/backend
 node scripts/run-newman.mjs full --fixed passing
 ```
 
-Repeat the materialize and run commands with `failing` or `restored`. A separate staged checkout verifies the exact fixed source SHA and leaves `.sut` intact. Native output can be captured from stdout; enriched reports and the manifest appear in `output/execution`.
+Repeat the materialize and run commands with `failing` or `restored`. The fixed checkout stays separate from `.sut` and verifies the expected Git SHA. New reports and manifests go into `output/execution/`. The supplied evidence stays in `evidence/`.
 
-## Original SUT results
+The runner reads the compiled JSON in `cases/`. To regenerate those cases from the design inputs, clone the [full project repository](https://github.com/duongtronghoa/hw06-api-testing) and run `node scripts/compile-cases.mjs` there.
+
+## Test summary · Original SUT
 
 | Pool | AI-generated | Extensions | HTTP | Pass | Fail | Observed | Static | Bugs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -60,4 +60,6 @@ The separate learner-owned branch supplies a fixed SUT for regression evidence. 
 | Agent Skill | 10 | 6 | Pseudocode, design prototype and five-case demo verified. Self-drawn diagram credit is pending. |
 | **Total** | **100** | **76** | Provisional estimate for the ZIP filename. The three API scores follow the verified evidence, with the Agent Skill estimate reduced for the diagram requirement. |
 
-**NOT_READY_FOR_SUBMISSION.** The required GUI screenshots are verified. Course confirmations and the student's final review are pending. [Status](FINAL_STATUS.md) · [Screenshot evidence](evidence/screenshots/README.md) · [AI audit](ai-audit/AI_Audit_Report.md) · [Remediation trail](REMEDIATION_REPORT.md)
+## Submission status
+
+**NOT_READY_FOR_SUBMISSION.** The Postman, Actions and GitHub Issues screenshots are verified. The external ChatGPT transcript has been requested. Course confirmations, the student-authorship requirements, and final student review are pending. [Screenshot evidence](evidence/screenshots/README.md) · [AI audit](ai-audit/AI_Audit_Report.md) · [Source-only evidence and issue reporting](reports/Source_Defect_Register.md)

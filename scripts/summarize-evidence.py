@@ -124,6 +124,8 @@ def put(path, value):
 
 
 def audit():
+    transcript = AUDIT / "local/External_ChatGPT_Transcript.md"
+    external_history = transcript.read_text(encoding="utf-8-sig").strip() if transcript.is_file() else ""
     out = [
         "# Báo cáo kiểm toán sử dụng AI", "",
         "Tôi sử dụng công cụ AI cho các công việc sau. Codex hỗ trợ tìm hiểu kỹ thuật kiểm thử, phân tích yêu cầu, "
@@ -144,8 +146,11 @@ def audit():
         "INT-0005 được gửi lúc 10:29:37 (UTC+07:00). Hai lượt A và B liên quan bắt đầu lúc 10:26:35 và 10:26:58, "
         "được lưu tại các commit `a8d30a3` và `dd7fab6`. Lượt chạy toàn bộ sau đó bắt đầu lúc 10:35:09, với artifact "
         "được lưu tại `5dc9492`. Các mốc phân biệt giờ chạy A/B, giờ trao đổi và giờ chạy toàn bộ bộ kiểm thử.", "",
-        "Thư mục làm việc lưu yêu cầu tổng và các chỉ dẫn sinh viên đã cung cấp. Khi chốt gói nộp, sinh viên xác nhận "
-        "không có lịch sử AI ngoài Codex cần bổ sung.", "",
+        "Yêu cầu tổng và các chỉ dẫn cá nhân được lưu trong thư mục làm việc. Có thể đối chiếu 12 lượt Codex "
+        "với [prompt và đầu ra gốc trên GitHub](https://github.com/duongtronghoa/hw06-api-testing/tree/46c74fdef9a0ca5f3bf47243b435edbcddc03244/ai-audit/raw).", "",
+        "## Lịch sử ChatGPT ngoài Codex", "",
+        external_history or ("Sinh viên yêu cầu bổ sung lịch sử ChatGPT ngoài Codex. Đang chờ transcript gốc "
+                             "có mốc thời gian, prompt và đầu ra để đưa vào phụ lục."), "",
         "## Dòng thời gian", "",
         "Các mốc dùng múi giờ UTC+07:00. Mỗi khoảng ghi giờ gửi prompt đầu tiên và giờ lưu đầu ra cuối cùng "
         "của giai đoạn. Các Git commit ghi nhận những bước xử lý minh chứng và đóng gói sau đó.", "",
@@ -156,7 +161,7 @@ def audit():
         "| 06/12/2026, 11:34:00–11:42:53 | Chốt bộ kiểm thử và chẩn đoán hồi quy ban đầu trên Fixed SUT | INT-0011 và INT-0012 |",
         "| 06/12/2026, 12:33:46 | Tách artifact Original chạy cục bộ và chạy trên GitHub Actions | Git commit `b1d87d1` |",
         "| 07/12/2026, 09:15:57 | Kiểm tra và lập danh mục ảnh sinh viên cung cấp | Git commit `fcfc169` |",
-        "| 07/12/2026 | Chốt gói nộp và viết phê bình AI bằng tiếng Việt | [Checklist cuối](../CHECKLIST.md) |", "",
+        "| 07/12/2026 | Chốt gói nộp và viết phê bình AI bằng tiếng Việt | [Trạng thái trong README](../README.md#submission-status) |", "",
     ]
     index = []
     for path in sorted((AUDIT / "interactions").glob("INT-*.json")):

@@ -15,7 +15,7 @@
 | R11 | pp. 5, 7 | Hosted screenshots | [Fixed run summaries and logs](evidence/screenshots/README.md) match the recorded workflow commits and full-suite counts. Course acceptance is tracked under R09. | COMPLETED |
 | R12 | pp. 5, 7 | Screenshots attached to issues | Five issue page captures and five live attachments whose SHA-256 values match the supplied Newman PNGs. [Evidence](evidence/screenshots/README.md) | COMPLETED |
 | R13 | pp. 5–7 | Self-drawn diagram and pseudocode | Skill/demo/pseudocode verified, AI diagram attribution explicit. Formal course exception absent. | PENDING_STUDENT_ACTION |
-| R14 | pp. 6–7 | Audit and 200–300-word critique | Twelve Codex interactions with original timestamps, prompts and outputs. Student confirmed there is no external AI history to add. Vietnamese critique is 235 space-delimited words, excluding the heading. | COMPLETED |
+| R14 | pp. 6–7 | Audit and 200–300-word critique | Twelve Codex interactions with original timestamps, prompts and outputs. The external ChatGPT transcript is pending. Vietnamese critique is 235 space-delimited words, excluding the heading. | COMPLETED_WITH_LIMITATIONS |
 | R15 | pp. 6–7 | Real Git history and text log | Original hashes preserved; remediation commits and actual generated log. | COMPLETED |
 | R16 | pp. 7–8 | Main report, public repo, Excel and grade | Verified live repo, PDFs and workbook. The provisional self-assessment is 76/100. | COMPLETED |
 | R17 | pp. 7–8 | Submission-ready package | CI and screenshot checks pass. Course confirmations and student final review remain pending. | BLOCKED |
