@@ -117,3 +117,10 @@ OpenAPI và video là tùy chọn, chưa thực hiện. Ôn vấn đáp đã c�
 - Rà lại [sáu nhóm phát hiện từ mã nguồn](reports/Source_Defect_Register.md). Giữ năm lỗi HTTP và các Issue hiện tại. Phạm vi kiểm tra quyền HTTP và bằng chứng đọc mã được mô tả riêng.
 - Giữ nguyên source, test cases, manifests và 12 tương tác. Cập nhật AI Critique theo bài học từ INT-0012. Lịch sử AI ngoài Codex, nếu có, vẫn chờ sinh viên bổ sung.
 - Packaging kiểm tra hosted artifact Original và tiếp tục giữ `NOT_READY_FOR_SUBMISSION` khi thiếu xác nhận môn, ảnh thật hoặc review sinh viên. Không thực hiện lượt test mới trong vòng đồng bộ này.
+
+## Kiểm tra ảnh do sinh viên bổ sung ngày 07-12-2026
+
+- **P0-01.** Ảnh Postman A-034 lúc 08:55:09 có log từ pre-request script, MSSV, URL loopback và HTTP 401. Bản lúc 08:53:35 báo lỗi URL được lưu ngoài gói. [Postman Console](evidence/screenshots/postman-console.png)
+- **P0-02.** Đã đối chiếu ảnh summary và job log của passing `63fbe13` và regression `1e5858b`, cùng ảnh summary restore `15ca388`. Giữ nguyên phạm vi Fixed SUT và trạng thái chờ chấp nhận của môn. [CI/CD](reports/CICD_Report.md)
+- **P0-03.** Đã đối chiếu năm ảnh Newman cho A-001, B-003, C-003, C-011 và C-022 với ảnh trang Issues #1–#5. Tệp tải trực tiếp từ từng issue trùng SHA-256 với ảnh Newman tương ứng. [Báo cáo lỗi](reports/Bug_Report.md) · [Bản ghi kiểm tra](evidence/screenshots/review.json)
+- **P2-05/P2-06.** Đã đồng bộ báo cáo và ZIP. Kiểm tra ảnh chạy độc lập với phần xác nhận của giảng viên và review cuối của sinh viên. [Trạng thái](FINAL_STATUS.md)

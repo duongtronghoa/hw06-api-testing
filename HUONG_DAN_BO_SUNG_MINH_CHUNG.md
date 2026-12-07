@@ -1,6 +1,6 @@
-# Hướng dẫn bổ sung ảnh minh chứng HW06
+# Hướng dẫn kiểm tra minh chứng và chốt hồ sơ HW06
 
-Newman và GitHub Actions đã có log thật. Đề vẫn yêu cầu ảnh từ giao diện. Hoàn thành ba phần ảnh dưới đây trước khi đóng gói lại. Gói hiện tại có trạng thái `NOT_READY_FOR_SUBMISSION`.
+Đã kiểm tra 13 ảnh giao diện bắt buộc do sinh viên cung cấp và ba ảnh CI bổ sung. Năm ảnh gốc trên Issues #1–#5 khớp ảnh trong ZIP. Xem [danh mục đã xác minh](evidence/screenshots/README.md). Mục 1–3 dùng nếu cần chụp lại. Các việc còn thiếu nằm ở mục 4–5. Gói hiện tại có trạng thái `NOT_READY_FOR_SUBMISSION`.
 
 ## 1. Postman Console có MSSV
 
@@ -47,9 +47,8 @@ Newman và GitHub Actions đã có log thật. Đề vẫn yêu cầu ảnh từ
 
 ## 5. Làm mới tài liệu và ZIP
 
-- Kiểm tra 13 ảnh chụp thật theo danh sách, bảo đảm chữ đọc được và không có token.
-- Cập nhật các mục ảnh còn chờ trong `FINAL_STATUS.md`, `REQUIREMENTS_MATRIX.md`, `CHECKLIST.md` và các báo cáo trong `reports/`. Giữ ghi chú về kết quả suite đầy đủ.
-- Khi đã tự mở từng ảnh để kiểm tra đúng nội dung, lấy SHA-256 bằng `Get-FileHash -Algorithm SHA256 .\evidence\screenshots\*.png` và tạo `ai-audit/local/readiness-review.json`. Ghi `reviewedBy` là `Dương Trọng Hòa (23120127)`, `screenshots` là object ánh xạ từng tên file sang SHA-256 chữ thường. Trong object `course`, ghi `lectureReview` với tên tài liệu và ghi chú thật, `groupSelectionUnique` sau khi xác nhận, `diagramHash` là SHA-256 chữ thường của `agent-skill/Generator_Diagram.md`, và `diagramAuthor` là `student` hoặc `course-exception` theo thực tế. Chỉ đặt `finalReview: true` sau khi bạn đọc bản cuối. Gate CI đọc bằng chứng hosted riêng và vẫn chặn nếu thiếu full passing.
+- Tạo `ai-audit/local/readiness-review.json` sau khi chính bạn kiểm tra hồ sơ. Ghi `reviewedBy` là `Dương Trọng Hòa (23120127)`. Trong object `course`, ghi `lectureReview` với tên tài liệu và ghi chú thật, `groupSelectionUnique` sau khi xác nhận, `diagramHash` là SHA-256 chữ thường của `agent-skill/Generator_Diagram.md`, và `diagramAuthor` là `student` hoặc `course-exception` theo thực tế. Chỉ đặt `finalReview: true` sau khi bạn đọc bản cuối.
+- Gói đối chiếu ảnh hiện tại với [hash đã rà](evidence/screenshots/review.json). Nếu thay ảnh, tự kiểm tra nội dung ảnh mới và điền object `screenshots` trong `ai-audit/local/readiness-review.json` với tên file và SHA-256 chữ thường. Lấy hash bằng `Get-FileHash -Algorithm SHA256 .\evidence\screenshots\*.png`. Khi thay ảnh đính kèm Issue, cập nhật ảnh trên GitHub và đối chiếu lại ảnh trang Issue.
 - Khi có chấp nhận chính thức cho Fixed SUT, ghi `course.fixedSutCiApproved: true` và `course.fixedSutCiApprovalSha256` bằng SHA-256 chữ thường của đúng file PDF nêu trên. Quyết định của sinh viên chọn phương án này chưa phải xác nhận của giảng viên.
 - Chạy các lệnh sau trong bản checkout Git. Nếu đang ở thư mục giải nén không có `.git`, clone [repo công khai](https://github.com/duongtronghoa/hw06-api-testing), rồi chép ảnh, các bản Markdown đã cập nhật và `ai-audit/local/` từ thư mục bài làm sang bản clone. Gói cập nhật sẽ nằm trong `output/`.
 

@@ -22,7 +22,7 @@ Severity Medium. Priority High. Case outcomes independently reproduced in per-AP
 
 Related cases: A-001, A-004, A-005, A-006, A-007, A-009, A-010, A-011, A-012, A-013, A-038, A-103, A-105.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/1#issuecomment-7451268001) · [Newman trace](../evidence/bugs/BUG-A-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#A-001). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/1#issuecomment-7451268001) · [Newman trace](../evidence/bugs/BUG-A-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#A-001). [Newman screenshot](../evidence/screenshots/bug-a-01.png) · [Issue page with attachment](../evidence/screenshots/issue-1.png) · [Live attachment](https://github.com/user-attachments/assets/0096ee77-9b39-4caf-8b53-24aef28a807c)
 
 ## BUG-B-01 · Order cancellation allows the owner to cancel an order in shipping
 
@@ -42,7 +42,7 @@ Severity High. Priority High. Case outcomes independently reproduced in per-API 
 
 Related cases: B-003.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/2#issuecomment-7451268272) · [Newman trace](../evidence/bugs/BUG-B-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#B-003). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/2#issuecomment-7451268272) · [Newman trace](../evidence/bugs/BUG-B-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#B-003). [Newman screenshot](../evidence/screenshots/bug-b-01.png) · [Issue page with attachment](../evidence/screenshots/issue-2.png) · [Live attachment](https://github.com/user-attachments/assets/6b8f38f6-698c-4552-b602-16b925fd240a)
 
 ## BUG-C-01 · Product creation persists names outside the required name domain
 
@@ -62,7 +62,7 @@ Severity Medium. Priority High. Case outcomes independently reproduced in per-AP
 
 Related cases: C-003, C-005, C-007, C-008, C-102, C-103.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/3#issuecomment-7451268601) · [Newman trace](../evidence/bugs/BUG-C-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-003). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/3#issuecomment-7451268601) · [Newman trace](../evidence/bugs/BUG-C-01.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-003). [Newman screenshot](../evidence/screenshots/bug-c-01.png) · [Issue page with attachment](../evidence/screenshots/issue-3.png) · [Live attachment](https://github.com/user-attachments/assets/7748e202-d56a-47ad-9763-ee81f199d70c)
 
 ## BUG-C-02 · Product creation persists nonpositive, missing, or mistyped prices
 
@@ -82,7 +82,7 @@ Severity High. Priority High. Case outcomes independently reproduced in per-API 
 
 Related cases: C-011, C-013, C-016, C-017, C-018, C-019, C-020, C-038.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/4#issuecomment-7451268945) · [Newman trace](../evidence/bugs/BUG-C-02.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-011). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/4#issuecomment-7451268945) · [Newman trace](../evidence/bugs/BUG-C-02.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-011). [Newman screenshot](../evidence/screenshots/bug-c-02.png) · [Issue page with attachment](../evidence/screenshots/issue-4.png) · [Live attachment](https://github.com/user-attachments/assets/b3fa20d4-350b-44eb-a0e1-bd812c33b737)
 
 ## BUG-C-03 · Product creation persists absent or missing category references
 
@@ -102,7 +102,7 @@ Severity Medium. Priority High. Case outcomes independently reproduced in per-AP
 
 Related cases: C-022, C-023, C-024, C-026, C-103, C-104.
 
-[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/5#issuecomment-7451269194) · [Newman trace](../evidence/bugs/BUG-C-03.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-022). Screenshot pending.
+[GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · [Remediation comment](https://github.com/duongtronghoa/hw06-api-testing/issues/5#issuecomment-7451269194) · [Newman trace](../evidence/bugs/BUG-C-03.json) · [Full run row](../evidence/local/full/Newman_Report.html#C-022). [Newman screenshot](../evidence/screenshots/bug-c-03.png) · [Issue page with attachment](../evidence/screenshots/issue-5.png) · [Live attachment](https://github.com/user-attachments/assets/8c975581-88ea-4f07-9b8d-bd40d633c136)
 
 ## Reaudit notes
 
@@ -128,7 +128,7 @@ Fixture: Log in as the seeded ordinary user on a disposable local EShop. Start w
 
 Severity Medium because this defect compromises stored contact details. Priority High because it violates FR-04; API §2.2.
 
-[Local Original trace](../evidence/original-sut/full/Newman_Report.html#A-001) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#A-001) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#A-001) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#A-001) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/1)
 
 ### BUG-B-01 · B-003
 
@@ -142,7 +142,7 @@ Fixture: Use an owned order in shipping on the disposable fixture server.
 
 Severity High because this defect compromises fulfillment state. Priority High because it violates FR-10 owner state guard; API §4.6.
 
-[Local Original trace](../evidence/original-sut/full/Newman_Report.html#B-003) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#B-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#B-003) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#B-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/2)
 
 ### BUG-C-01 · C-003
 
@@ -156,7 +156,7 @@ Fixture: Use the ordinary seeded administrator and an existing category in dispo
 
 Severity Medium because this defect compromises catalog data integrity. Priority High because it violates FR-15 name presence and length; API §3.3.
 
-[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-003) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-003) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-003) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/3)
 
 ### BUG-C-02 · C-011
 
@@ -170,7 +170,7 @@ Fixture: Use the ordinary seeded administrator and an existing category in dispo
 
 Severity High because this defect compromises catalog data integrity. Priority High because it violates FR-15 required positive numeric price; API §3.3.
 
-[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-011) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-011) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-011) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-011) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/4)
 
 ### BUG-C-03 · C-022
 
@@ -184,7 +184,7 @@ Fixture: Use the ordinary seeded administrator. Verify category 999999999 is abs
 
 Severity Medium because this defect compromises catalog data integrity. Priority High because it violates FR-15 existing category requirement; API §3.3.
 
-[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-022) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-022) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5) · screenshot pending.
+[Local Original trace](../evidence/original-sut/full/Newman_Report.html#C-022) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#C-022) · [GitHub Issue](https://github.com/duongtronghoa/hw06-api-testing/issues/5)
 
 ## Source-confirmed defects
 

@@ -4,7 +4,7 @@ I use AI tools for the following tasks. Codex supported testing study, requireme
 
 Student: Dương Trọng Hòa (23120127). Two separate Codex agents participated: the Student Proxy (/root) and AI Testing Assistant (/root/ai_testing_assistant). This is an attributable AI-assisted workflow. The precise runtime model identifiers were not exposed. Timestamps below are UTC+07:00; output times come from the assistant's saved output metadata.
 
-Student reported that the course allows full substitution. The local handout contains human-review and self-drawn wording; authorship is attributed to the Student Proxy AI. The student later prohibited Computer Use. Postman Desktop was opened earlier, before that instruction, and no GUI evidence was captured. All subsequent recorded evidence was produced from source, CLI execution or downloaded server artifacts.
+Student reported that the course allows full substitution. The local handout contains human-review and self-drawn wording; authorship is attributed to the Student Proxy AI. The student later prohibited Computer Use. The execution evidence for the recorded exchanges came from source review, CLI runs and downloaded server artifacts. On 2026-12-07, the student supplied GUI captures. Codex reviewed the files and verified the live GitHub attachments. [Screenshot provenance](../evidence/screenshots/README.md)
 
 Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.
 

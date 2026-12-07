@@ -1,0 +1,118 @@
+{
+  "providedBy": "Dương Trọng Hòa (23120127)",
+  "reviewedBy": "Codex (Student Proxy)",
+  "reviewedAt": "2026-12-07T09:12:02+07:00",
+  "screenshots": {
+    "postman-console.png": {
+      "originalFilename": "Screenshot 2026-12-07 085509.png",
+      "sha256": "c587f00d06fe74420fa359ed4ffa9febe9e6d903468d68d24cefae723474cf4f"
+    },
+    "actions-passing.png": {
+      "originalFilename": "Screenshot 2026-12-07 085636.png",
+      "sha256": "847373aa2b4dfbd458c82fa6b9006267fc8ef12142ebbf16024abac51ec9d49d"
+    },
+    "actions-passing-log.png": {
+      "originalFilename": "Screenshot 2026-12-07 085707.png",
+      "sha256": "2046d2fe60802b26f227c7f19ce1682bf970f240b75c14c78c8e7eb547205cde"
+    },
+    "actions-failing.png": {
+      "originalFilename": "Screenshot 2026-12-07 085800.png",
+      "sha256": "9d4ae4e87b530a0ab8c7809f3d1966314bed578a5aeb8b5490e56658672bb7e1"
+    },
+    "actions-failing-log.png": {
+      "originalFilename": "Screenshot 2026-12-07 085815.png",
+      "sha256": "ffce943337e319d4c1852576d7a7987d8c2b7cca44a275f753d123e67fcd4bf9"
+    },
+    "actions-fixed-restored.png": {
+      "originalFilename": "Screenshot 2026-12-07 085838.png",
+      "sha256": "1b88fc24aa3b23a08cc13fa9af050001889d85523830fa8232ef5de92791bf7c"
+    },
+    "bug-a-01.png": {
+      "originalFilename": "image.png",
+      "sha256": "06adcd7ea36aeea0b09a54258667f3ae0407ac3bfe9108fe310717c1913a144e"
+    },
+    "issue-1.png": {
+      "originalFilename": "image copy.png",
+      "sha256": "f2c4c88a1e945fb53d0a8bd2d96afc0901ee46bde30e15d9c6603731b7dc3f43"
+    },
+    "bug-b-01.png": {
+      "originalFilename": "image copy 2.png",
+      "sha256": "8030e89b214d16e9d41f359cac8c6aaf15ff8daf961eab0468d0036de1568927"
+    },
+    "issue-2.png": {
+      "originalFilename": "image copy 3.png",
+      "sha256": "bfed08e25f681c6b07dac8d07956e9d5bce020e58137a51f0177d67e2a4b7b0c"
+    },
+    "bug-c-01.png": {
+      "originalFilename": "image copy 4.png",
+      "sha256": "074f9c63fc67d33af49b84827e12d6973c8bd218966c9e67aad1ab079ead7f69"
+    },
+    "issue-3.png": {
+      "originalFilename": "image copy 5.png",
+      "sha256": "70f242f57963d1a8c4f615477d35a9e939aed2351d6de68da654550f9a1f2475"
+    },
+    "bug-c-02.png": {
+      "originalFilename": "image copy 6.png",
+      "sha256": "af1f9b9ee0f79f60fa540b49044e7ac4690af38f428a53fbdf19caa604305c2f"
+    },
+    "issue-4.png": {
+      "originalFilename": "image copy 7.png",
+      "sha256": "a28f21e5b84a70e109e9ec41c76abb1bc49e46c9c061fa36c7e9986745f35aad"
+    },
+    "bug-c-03.png": {
+      "originalFilename": "image copy 8.png",
+      "sha256": "fb15b8caa1995dc352b3cb2f46fa488bc125ad8f1b78d4907e01f079740bc431"
+    },
+    "issue-5.png": {
+      "originalFilename": "image copy 9.png",
+      "sha256": "e42d82f967409f879ac9a12d69701bddd5cf545bc7724a06578c7dc2a7a0dfd7"
+    }
+  },
+  "issueAttachments": {
+    "BUG-A-01": {
+      "caseId": "A-001",
+      "issueNumber": 1,
+      "issueUrl": "https://github.com/duongtronghoa/hw06-api-testing/issues/1",
+      "bugScreenshot": "bug-a-01.png",
+      "issueScreenshot": "issue-1.png",
+      "attachmentUrl": "https://github.com/user-attachments/assets/0096ee77-9b39-4caf-8b53-24aef28a807c",
+      "attachmentSha256": "06adcd7ea36aeea0b09a54258667f3ae0407ac3bfe9108fe310717c1913a144e"
+    },
+    "BUG-B-01": {
+      "caseId": "B-003",
+      "issueNumber": 2,
+      "issueUrl": "https://github.com/duongtronghoa/hw06-api-testing/issues/2",
+      "bugScreenshot": "bug-b-01.png",
+      "issueScreenshot": "issue-2.png",
+      "attachmentUrl": "https://github.com/user-attachments/assets/6b8f38f6-698c-4552-b602-16b925fd240a",
+      "attachmentSha256": "8030e89b214d16e9d41f359cac8c6aaf15ff8daf961eab0468d0036de1568927"
+    },
+    "BUG-C-01": {
+      "caseId": "C-003",
+      "issueNumber": 3,
+      "issueUrl": "https://github.com/duongtronghoa/hw06-api-testing/issues/3",
+      "bugScreenshot": "bug-c-01.png",
+      "issueScreenshot": "issue-3.png",
+      "attachmentUrl": "https://github.com/user-attachments/assets/7748e202-d56a-47ad-9763-ee81f199d70c",
+      "attachmentSha256": "074f9c63fc67d33af49b84827e12d6973c8bd218966c9e67aad1ab079ead7f69"
+    },
+    "BUG-C-02": {
+      "caseId": "C-011",
+      "issueNumber": 4,
+      "issueUrl": "https://github.com/duongtronghoa/hw06-api-testing/issues/4",
+      "bugScreenshot": "bug-c-02.png",
+      "issueScreenshot": "issue-4.png",
+      "attachmentUrl": "https://github.com/user-attachments/assets/b3fa20d4-350b-44eb-a0e1-bd812c33b737",
+      "attachmentSha256": "af1f9b9ee0f79f60fa540b49044e7ac4690af38f428a53fbdf19caa604305c2f"
+    },
+    "BUG-C-03": {
+      "caseId": "C-022",
+      "issueNumber": 5,
+      "issueUrl": "https://github.com/duongtronghoa/hw06-api-testing/issues/5",
+      "bugScreenshot": "bug-c-03.png",
+      "issueScreenshot": "issue-5.png",
+      "attachmentUrl": "https://github.com/user-attachments/assets/8c975581-88ea-4f07-9b8d-bd40d633c136",
+      "attachmentSha256": "fb15b8caa1995dc352b3cb2f46fa488bc125ad8f1b78d4907e01f079740bc431"
+    }
+  }
+}

@@ -60,8 +60,9 @@ def audit():
         "output times come from the assistant's saved output metadata.", "",
         "Student reported that the course allows full substitution. The local handout contains human-review and "
         "self-drawn wording; authorship is attributed to the Student Proxy AI. The student later prohibited Computer Use. "
-        "Postman Desktop was opened earlier, before that instruction, and no GUI evidence was captured. All "
-        "subsequent recorded evidence was produced from source, CLI execution or downloaded server artifacts.", "",
+        "The execution evidence for the recorded exchanges came from source review, CLI runs and downloaded server "
+        "artifacts. On 2026-12-07, the student supplied GUI captures. Codex reviewed the files and verified the "
+        "live GitHub attachments. [Screenshot provenance](../evidence/screenshots/README.md)", "",
         "Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 "
         "are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.", "",
         "INT-0011 and INT-0012 concern the subsequent separate fixed-SUT decision. The same common suite was "
@@ -108,6 +109,8 @@ def bugs():
     rows = get_json(Path("design/bugs.json"))
     links = get_json(Path("evidence/github-issues.json"))
     updates = get_json(Path("evidence/github-issue-updates.json"))
+    screen_review = Path("evidence/screenshots/review.json")
+    attachments = get_json(screen_review)["issueAttachments"] if screen_review.is_file() else {}
     full = get_json(Path("evidence/local/full/Newman_Report.json"))
     out = ["# Bug Report", "", "Five business defects were reproduced with ordinary accounts in the disposable "
            "EShop fixture. Each response and before/after trace comes from Newman and the independent local SQLite "
@@ -115,6 +118,12 @@ def bugs():
            f"Environment: Windows, Node.js {full['node']}, {full['baseUrl']}, EShop commit {full['sutCommit']}.", ""]
     for row in rows:
         key = row["id"]
+        proof = attachments.get(key)
+        images = "Screenshot pending."
+        if proof and proof["caseId"] == row["caseId"] and proof["issueUrl"] == links[key]:
+            images = (f"[Newman screenshot](../evidence/screenshots/{proof['bugScreenshot']}) · "
+                      f"[Issue page with attachment](../evidence/screenshots/{proof['issueScreenshot']}) · "
+                      f"[Live attachment]({proof['attachmentUrl']})")
         evidence = get_json(Path("evidence/bugs") / (key + ".json"))
         req = evidence["observations"][0]
         out += [f"## {key} · {row['title']}", "", f"Requirement: {row['ref']}.", "",
@@ -126,8 +135,7 @@ def bugs():
                 "Related cases: " + ", ".join(row["cases"]) + ".", "",
                 f"[GitHub Issue]({links[key]}) · [Remediation comment]({updates[key]}) · "
                 f"[Newman trace](../evidence/bugs/{key}.json) · "
-                f"[Full run row](../evidence/local/full/Newman_Report.html#{row['caseId']}). "
-                "Screenshot pending.", ""]
+                f"[Full run row](../evidence/local/full/Newman_Report.html#{row['caseId']}). " + images, ""]
     out += ["## Reaudit notes", "", "A-009, A-012 and A-013 joined BUG-A-01 after adding the populated-phone "
             "postcondition. A-014, A-015 and A-026 document clearing or omission without assuming exact semantics. "
             "C-016 and C-017 remain grouped under BUG-C-02 because FR-15 applies to the wire input. "
@@ -156,7 +164,7 @@ def bugs():
                     {"A": "stored contact details", "B": "fulfillment state", "C": "catalog data integrity"}[row["api"]] +
                     f". Priority {row['priority']} because it violates {row['ref']}.", "",
                     f"[Local Original trace]({trace}) · [Hosted Original case](../evidence/original-sut/hosted-47609311711/Newman_Report.html#{row['caseId']}) · "
-                    f"[GitHub Issue]({links[row['id']]}) · screenshot pending.", ""]
+                    f"[GitHub Issue]({links[row['id']]})", ""]
     out += ["## Source-confirmed defects", "",
             "Six source-confirmed groups are recorded in a separate [defect register](Source_Defect_Register.md). "
             "Three concern selected API paths and three concern adjacent surfaces. Their source evidence and patch "

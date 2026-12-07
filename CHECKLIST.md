@@ -14,7 +14,7 @@ This status follows the actual artifacts. See [Remediation Report](REMEDIATION_R
 | Workbook and Postman import/fixtures | COMPLETED | Cached Excel totals; import checked with Collection SDK; fixture setup via wrapper |
 | Confirmed issues and GitHub update comments | COMPLETED | github-issues.json; github-issue-updates.json; evidence/bugs |
 | Full Fixed-SUT hosted pass, one failure and restore | COMPLETED_WITH_LIMITATIONS | reports/CICD_Report.md; technical evidence verified; instructor acceptance pending. |
-| Real GUI screenshots | PENDING_STUDENT_ACTION | Manual guide §§1–3 |
+| Real GUI screenshots | COMPLETED | [13 required PNGs and three supplementary Actions captures](evidence/screenshots/README.md). Five live issue attachments match the Newman captures byte for byte. |
 | Actual prototype and diagram | COMPLETED_WITH_LIMITATIONS | Demo lint and semantic review complete; course authorship acceptance pending |
 | Original and remediation interaction records, critique and PDFs | COMPLETED_WITH_LIMITATIONS | 12 byte-preserved exchanges. Student must supplement any AI history used outside Codex. |
 | Real incremental Git history | COMPLETED | Baseline and phase hashes in remediation report; ZIP git log |

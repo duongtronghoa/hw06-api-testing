@@ -33,4 +33,12 @@ A preliminary demonstration also affected the HTTP outcome of A-008 without fail
 
 The hosted Original and local Original match on manifest bytes, case statuses, failing IDs, request counts and assertion totals. Timestamps, runtime versions and individual execution records preserve their separate provenance. [Comparison and artifact metadata](../evidence/original-sut/hosted-47609311711/README.md)
 
-All hosted runs carry workflow metadata. Screenshots remain pending. [Screenshot guide](../HUONG_DAN_BO_SUNG_MINH_CHUNG.md)
+## GitHub Actions screenshots
+
+| Hosted run | Screenshot evidence |
+|---|---|
+| Fixed passing · 47609314502 | [Run summary at `63fbe13`](../evidence/screenshots/actions-passing.png) · [Full-suite log with zero failures](../evidence/screenshots/actions-passing-log.png) |
+| Fixed regression · 47609624336 | [Run summary at `1e5858b`](../evidence/screenshots/actions-failing.png) · [Full-suite log with A-101 as the sole failure](../evidence/screenshots/actions-failing-log.png) |
+| Fixed restored · 47609759902 | [Run summary at `15ca388`](../evidence/screenshots/actions-fixed-restored.png) |
+
+The captures were checked against the hosted run IDs, commits, conclusions and archived counts. Course acceptance of the separate Fixed SUT remains pending. [Evidence index](../evidence/screenshots/README.md)

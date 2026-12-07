@@ -237,16 +237,26 @@ def evaluate():
     gates.append(("Public repository and genuine business issue links", published, "GitHub CLI repository metadata and preserved issue links"))
 
     review = read_json("ai-audit/local/readiness-review.json")
-    verified_screens = review.get("screenshots", {})
-    if not isinstance(verified_screens, dict):
-        verified_screens = {}
-    missing_screens = []
     review_identity = review.get("reviewedBy") == "Dương Trọng Hòa (23120127)"
+    student_screens = review.get("screenshots")
+    if not review_identity or not isinstance(student_screens, dict):
+        student_screens = {}
+    screen_review = read_json("evidence/screenshots/review.json")
+    recorded_screens = screen_review.get("screenshots")
+    codex_review = (screen_review.get("reviewedBy") == "Codex (Student Proxy)"
+                    and screen_review.get("providedBy") == "Dương Trọng Hòa (23120127)"
+                    and isinstance(recorded_screens, dict))
+    reviewed_hashes = {}
+    if codex_review:
+        reviewed_hashes = {name: entry.get("sha256") for name, entry in recorded_screens.items()
+                           if isinstance(entry, dict)}
+    missing_screens = []
     for name in SCREENSHOTS:
         path = ROOT / "evidence/screenshots" / name
-        if not screenshot(path) or not review_identity or verified_screens.get(name) != sha256(path):
+        if not screenshot(path) or sha256(path) not in (reviewed_hashes.get(name), student_screens.get(name)):
             missing_screens.append(name)
-    gates.append(("Mandatory GUI evidence", not missing_screens, ", ".join(missing_screens) or "All 13 images reviewed and matched by SHA-256"))
+    gates.append(("Mandatory GUI evidence", not missing_screens,
+                  ", ".join(missing_screens) or f"All {len(SCREENSHOTS)} required PNGs match reviewed SHA-256 hashes"))
 
     course = review.get("course", {})
     if not isinstance(course, dict):

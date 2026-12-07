@@ -74,7 +74,7 @@ All four variants share an identical suite manifest. Fixed green runs retain OBS
 
 The prototype extracts safe Markdown contract sections, generates candidates with Codex and validates output structure and uniqueness using Python. The actual five-candidate demo was revalidated, including the 255-character case. The skill supports design review; the Newman harness supplies fixture setup and execution separately. [Agent Skill and demo](../agent-skill/README.md)
 
-The ZIP remains NOT_READY_FOR_SUBMISSION. Postman Console, Actions screenshots and the attached issue screenshots need student interaction. Course-specific slides, group selection uniqueness, Moodle deadline acceptance of the AI diagram, and acceptance of the Fixed SUT evidence remain unverified. The student authorized continuing by CLI without Computer Use. [Manual evidence guide](../HUONG_DAN_BO_SUNG_MINH_CHUNG.md) · [Final status](../FINAL_STATUS.md)
+The student supplied the Postman Console, GitHub Actions and issue screenshots. Codex checked 13 required PNGs and three supplementary Actions captures, then verified that the five live issue attachments match the Newman captures byte for byte. The ZIP remains NOT_READY_FOR_SUBMISSION pending course acceptance of the Fixed SUT evidence, course lecture and group checks, diagram authorship or an approved exception, and the student's final review. The Moodle deadline remains to be checked. [Screenshot evidence](../evidence/screenshots/README.md) · [Final status](../FINAL_STATUS.md)
 
 ## 8. AI audit appendix
 

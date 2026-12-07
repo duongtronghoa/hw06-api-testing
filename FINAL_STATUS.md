@@ -1,6 +1,6 @@
 # Trạng thái HW06 sau triển khai Fixed SUT
 
-**NOT_READY_FOR_SUBMISSION** · Dương Trọng Hòa · 23120127 · 06-12-2026 · UTC+07:00
+**NOT_READY_FOR_SUBMISSION** · Dương Trọng Hòa · 23120127 · 07-12-2026 · UTC+07:00
 Điểm tự chấm tạm thời **78/100**. Kết quả đánh giá môn học vẫn lấy từ Original SUT.
 
 | Phiên bản | HTTP | PASS | FAIL | OBSERVED | STATIC | Hosted evidence |
@@ -19,11 +19,11 @@ Lượt Original local (04:37:44.982 UTC, Node.js v25.9.0) và hosted 4760931171
 - BUG-A-01 kiểm tra phone có giá trị trước khi ghi. BUG-B-01 chặn chủ đơn hủy đơn shipping. BUG-C-01/C-02/C-03 kiểm tra tên, giá và danh mục trước khi tạo sản phẩm.
 - Sáu nhóm SRC có báo cáo riêng. Ba nhóm thuộc API đã chọn và ba nhóm thuộc bề mặt liên quan. Kết luận về protected fields, từ chối trên C, admin endpoint lân cận, kết xuất UI và lỗi DB dựa trên đọc mã, với giới hạn test ghi rõ. [Sổ lỗi phát hiện từ mã nguồn](reports/Source_Defect_Register.md)
 - Regression cố ý chỉ đổi hành vi của A-101 trong lượt cuối. GitHub trả job đỏ và upload đủ Newman artifacts; commit sau khôi phục. [Báo cáo CI/CD](reports/CICD_Report.md)
+- **Đã xác minh 13 ảnh bắt buộc và ba ảnh CI bổ sung.** Postman Console có MSSV và HTTP 401 của A-034. Hai lượt Fixed cho thấy 0 fail và đúng 1 fail ở A-101. Năm ảnh Newman đã đính kèm trên Issues #1–#5 và trùng SHA-256 với ảnh trong ZIP. [Danh mục ảnh](evidence/screenshots/README.md)
 
 ### Các mục cần sinh viên xác nhận
 
 - **Giảng viên chưa xác nhận** cách dùng Fixed SUT để đáp ứng yêu cầu minh chứng CI. Package xác minh kỹ thuật cả ba lượt riêng nhưng giữ gate course acceptance ở trạng thái chờ.
-- Chụp Postman Console, hai lượt full CI và ảnh cho năm Issues. Thực hiện theo [hướng dẫn](HUONG_DAN_BO_SUNG_MINH_CHUNG.md).
 - Bổ sung lịch sử AI đã sử dụng ngoài Codex, nếu có. Cả 12 tương tác Codex được giữ nguyên.
 - Xác nhận quy định Human Review/Extend/sơ đồ tự vẽ, tài liệu lớp, lựa chọn API không trùng nhóm, hạn Moodle và review cuối. Chưa nộp Moodle.
 

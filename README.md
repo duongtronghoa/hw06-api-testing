@@ -54,10 +54,10 @@ The separate learner-owned branch supplies a fixed SUT for regression evidence. 
 
 | Criterion | Maximum | Proposed | Basis and pending items |
 |---|---:|---:|---|
-| API A | 30 | 23 | Complete design and execution pipeline, one corroborated issue and a separate protected-field source finding. GUI capture pending. |
-| API B | 30 | 24 | 35 AI-generated HTTP cases, explicit state guards and history reads, independent projections and one corroborated issue. GUI and course acceptance pending. |
-| API C | 30 | 23 | Domain checks and three corroborated business issues. Authentication and role findings retain source evidence scope. GUI capture pending. |
+| API A | 30 | 23 | Complete design and execution pipeline, Postman Console capture, one corroborated issue and a separate protected-field source finding. |
+| API B | 30 | 24 | 35 AI-generated HTTP cases, explicit state guards and history reads, independent projections and one corroborated issue with a verified attachment. |
+| API C | 30 | 23 | Domain checks and three corroborated business issues with verified attachments. Authentication and role findings retain source evidence scope. |
 | Agent Skill | 10 | 8 | Design prototype and five-case demo verified. Diagram authorship acceptance pending. |
 | **Total** | **100** | **78** | Estimate used in the ZIP filename; remaining academic gates stay open. |
 
-**NOT_READY_FOR_SUBMISSION.** Instructor acceptance of this fixed-SUT approach is pending. [Status](FINAL_STATUS.md) · [Manual screenshots](HUONG_DAN_BO_SUNG_MINH_CHUNG.md) · [AI audit](ai-audit/AI_Audit_Report.md) · [Remediation trail](REMEDIATION_REPORT.md)
+**NOT_READY_FOR_SUBMISSION.** The required GUI screenshots are verified. Course confirmations and the student's final review are pending. [Status](FINAL_STATUS.md) · [Screenshot evidence](evidence/screenshots/README.md) · [AI audit](ai-audit/AI_Audit_Report.md) · [Remediation trail](REMEDIATION_REPORT.md)
