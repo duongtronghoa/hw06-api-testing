@@ -39,6 +39,80 @@ REVIEWS = {
                  "recorded response code, body and schema fields in the final hosted pair. A-101 alone differs.",
                  None, "reports/CICD_Report.md and evidence/fixed-sut-trial-failing/"),
 }
+AUDIT_VI = {
+    "INT-0001": (
+        "Tìm hiểu kỹ thuật",
+        "Xác định điều kiện đánh giá theo đặc tả và cách chuẩn bị dữ liệu kiểm thử.",
+        "Đã đối chiếu thứ tự ưu tiên giữa quy tắc và ví dụ với API §§2.2, 3.3, 4.6 và FR-04/10/12/15.",
+        "Dùng thay đổi trạng thái và ràng buộc nghiệp vụ để kết luận. Ghi nhận chi tiết phản hồi dưới dạng quan sát.",
+    ),
+    "INT-0002": (
+        "Sinh ca kiểm thử",
+        "Sinh ca cập nhật hồ sơ và phân biệt điều kiện theo đặc tả với kiểm thử thăm dò.",
+        "Đã đọc 38 ca A và kiểm tra dữ liệu tại các giá trị biên. A-031 và A-033 cần sửa cách diễn đạt và xác minh dữ liệu lưu ở từng bước.",
+        "Chấp nhận 36 ca gốc, sửa 2 ca và ghi nhận các ca bổ sung riêng.",
+    ),
+    "INT-0003": (
+        "Sinh ca kiểm thử",
+        "Kiểm tra FR-10 rồi sinh ca cho trạng thái đơn, mã đơn và phản hồi khi chủ đơn hủy.",
+        "Đã đọc 38 ca B. B-011 mô tả kiểm tra lịch sử qua HTTP nhưng thiếu lượt đọc HTTP. B-012 thiếu dữ liệu đối chứng đã nêu.",
+        "Chấp nhận 36 ca gốc và sửa 2 ca. Dùng quy tắc tường minh của FR-10 cho B-003.",
+    ),
+    "INT-0004": (
+        "Sinh ca kiểm thử",
+        "Sinh ca tạo sản phẩm cho ba trường bắt buộc và xác định các biến thể cần quan sát.",
+        "Đã đọc 41 ca C và kiểm đếm độ dài thực tế của tên. C-021, C-035 và C-036 còn thiếu dữ liệu kiểm thử hoặc điều kiện đối chiếu đủ căn cứ.",
+        "Chấp nhận 38 ca gốc và sửa 3 ca. Đọc lại dữ liệu đã lưu để phân biệt việc ghi sản phẩm thành công với sai khác chỉ xuất hiện trong phản hồi.",
+    ),
+    "INT-0005": (
+        "Rà soát sau thực thi",
+        "Chất vấn các lỗi thực tế và phạm vi của lượt kiểm tra nhanh trên CI.",
+        "Đã kiểm chứng hai ví dụ lỗi bằng Newman, dữ liệu đã lưu và kết quả CI thực tế.",
+        "Ghi nhận riêng hai lượt kiểm tra nhanh và lượt chạy toàn bộ bộ kiểm thử có lỗi thực tế. Giữ điều kiện đánh giá ban đầu.",
+    ),
+    "INT-0006": (
+        "Minh họa Agent Skill",
+        "Dùng phần đặc tả đã trích xuất làm đầu vào để AI thực sự sinh ca.",
+        "Đã chạy công cụ xác thực của dự án trên 5 ca đề xuất. Kiểm đếm một tên dài đúng 255 ký tự và kiểm tra hai nhãn đánh giá thận trọng.",
+        "Lưu đầu ra gốc, JSON đã trích và kết quả xác thực. Tính các ca minh họa riêng khỏi thống kê bộ kiểm thử.",
+    ),
+    "INT-0007": (
+        "Phương pháp rà soát",
+        "Phân biệt bằng chứng đọc mã phòng thủ với bằng chứng thực thi và xác định điều kiện đánh giá cho mỗi loại.",
+        "Đã đối chiếu SEC-01–07 và FR-04/10/11/12 với khai báo ba API, logic ghi và các vị trí trên giao diện. Trợ lý phân biệt một yêu cầu có xác thực thành công với bằng chứng hệ thống thực thi kiểm soát.",
+        "Bổ sung kiểm tra danh tính hợp lệ và việc từ chối thông tin xác thực trong phạm vi đã định. Ghi nhận các khoảng trống đã biết bằng bằng chứng đọc mã.",
+    ),
+    "INT-0008": (
+        "Chất vấn điều kiện đánh giá",
+        "Đối chiếu cách phân loại ca với các thay đổi dữ liệu đã ghi nhận.",
+        "Đã kiểm tra các trạng thái dữ liệu đã lưu và mục ràng buộc đầu vào FR-15. A-009/012/013 lưu số điện thoại sai dạng. A-014/015/026 chưa xác định được quy tắc xóa giá trị hoặc bỏ trường. RFC 8259 phân biệt kiểu dữ liệu gửi qua HTTP của C-016 và C-017. Sáu schema ban đầu phản ánh tính tương thích.",
+        "Yêu cầu kiểm tra kết quả nghiệp vụ ở A-037, B-030–033 và C-037. Xếp hai ca giá vào BUG-C-02 và ghi nhận cách diễn giải khác về chuỗi chứa số.",
+    ),
+    "INT-0009": (
+        "Hiệu chỉnh ca có mục tiêu",
+        "Rà các kiểm soát xác thực và quyền sở hữu trong phạm vi thực thi đã định.",
+        "A-106/B-106 trả 403 và dữ liệu giữ nguyên. A-107/B-107 trả 200, đối chứng dữ liệu độc lập cho thấy các bản ghi đối chứng giữ nguyên. C-037 trả số nguyên trùng mã bản ghi mới. A-036/C-039/C-040 được rà trên mã nguồn đã ghim.",
+        "Dùng cách diễn đạt theo đúng phạm vi ca và đối chiếu dữ liệu độc lập. Kết luận HTTP giới hạn ở các tình huống đã chạy. Các khoảng trống kiểm soát được ghi riêng theo bằng chứng đọc mã.",
+    ),
+    "INT-0010": (
+        "Rà phân lớp đầu vào và dữ liệu kiểm thử",
+        "Xác định dữ liệu cần đối chiếu khi mã tham chiếu vắng mặt và kiểm tra phân lớp đầu vào.",
+        "Đã so sánh việc chỉ đọc bản ghi đích ở B-015/016 với cách đọc toàn bộ các trường cần đối chiếu ở B-018/020/022. Thời điểm chụp trạng thái phải sau khi tạo xong dữ liệu kiểm thử B và ngay trước khi gửi yêu cầu.",
+        "Áp dụng kiểm tra mã vắng mặt và đối chiếu đầy đủ cho B-015/016. Ghi riêng ví dụ về dạng biểu diễn, ràng buộc nghiệp vụ và các quy tắc chuẩn hóa chưa xác định.",
+    ),
+    "INT-0011": (
+        "Sinh ca bổ sung cho B",
+        "Sinh thêm hai ca tích hợp đọc lịch sử theo chủ đơn trước khi chốt bộ kiểm thử dùng chung.",
+        "Đã kiểm tra FR-10/11, API §§4.4/4.6 và mã truy vấn lịch sử theo chủ đơn đã ghim. B-039/B-040 thực sự đọc dữ liệu qua HTTP trước và sau bằng tài khoản chủ đơn trong bộ dữ liệu thử. Các ca B-011/B-004 có phạm vi khác.",
+        "Ghi nhận hai ca do AI sinh bổ sung. Đối chiếu đúng mã đơn, trạng thái, tổng tiền, ngày đặt và dữ liệu lưu đọc độc lập.",
+    ),
+    "INT-0012": (
+        "Đối chiếu bộ kiểm thử trên Fixed SUT",
+        "Kiểm tra tính tương đương của các lượt, cách ghi ca quan sát và yêu cầu chỉ một ca hồi quy thất bại.",
+        "Đã đối chiếu manifest của bốn lượt chạy thử cục bộ và xác nhận A-101 là ca duy nhất thất bại. Bản hồi quy ban đầu cũng làm thay đổi phản hồi HTTP của A-008.",
+        "Lưu các lượt thử nghiệm. Thu hẹp hồi quy cố ý vào chữ số ASCII 0 đứng thứ hai và so sánh mã HTTP, nội dung phản hồi và trường schema của cặp lượt hosted cuối. Kết quả cuối chỉ thay đổi ở A-101.",
+    ),
+}
 
 
 def get_json(path):
@@ -51,38 +125,38 @@ def put(path, value):
 
 def audit():
     out = [
-        "# AI Audit Report", "",
-        "I use AI tools for the following tasks. Codex supported testing study, requirements analysis, "
-        "case generation and review, test extensions, automation, reporting, assessment and packaging.", "",
-        "Student: Dương Trọng Hòa (23120127). Two separate Codex agents participated: the Student Proxy "
-        "(/root) and AI Testing Assistant (/root/ai_testing_assistant). This is an attributable AI-assisted workflow. "
-        "The precise runtime model identifiers were not exposed. Timestamps below are UTC+07:00; "
-        "output times come from the assistant's saved output metadata.", "",
-        "Student reported that the course allows full substitution. The local handout contains human-review and "
-        "self-drawn wording; authorship is attributed to the Student Proxy AI. The student later prohibited Computer Use. "
-        "The execution evidence for the recorded exchanges came from source review, CLI runs and downloaded server "
-        "artifacts. On 2026-12-07, the student supplied GUI captures. Codex reviewed the files and verified the "
-        "live GitHub attachments. [Screenshot provenance](../evidence/screenshots/README.md)", "",
-        "Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 "
-        "are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.", "",
-        "INT-0011 and INT-0012 concern the subsequent separate fixed-SUT decision. The same common suite was "
-        "frozen after two additional ordinary owner-history cases. Earlier run and interaction evidence remains archived.", "",
-        "INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, "
-        "preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. "
-        "These timestamps distinguish execution, later commit time and full-suite execution.", "",
-        "The local workspace retains the supplied master prompt and student directions. During final packaging the "
-        "student confirmed there was no external AI history to add.", "",
-        "## Timeline", "",
-        "The timestamps below are in UTC+07:00. Interaction ranges show the first recorded prompt and the final "
-        "saved output in each phase. Git commits identify later evidence and packaging work.", "",
-        "| Date and time | Work | Evidence |",
+        "# Báo cáo kiểm toán sử dụng AI", "",
+        "Tôi sử dụng công cụ AI cho các công việc sau. Codex hỗ trợ tìm hiểu kỹ thuật kiểm thử, phân tích yêu cầu, "
+        "sinh và rà soát ca kiểm thử, bổ sung ca, tự động hóa, viết báo cáo, đánh giá và đóng gói.", "",
+        "**Sinh viên** Dương Trọng Hòa · MSSV 23120127. Hai tác nhân Codex tham gia gồm tác nhân đại diện sinh viên "
+        "(`/root`) và trợ lý kiểm thử AI (`/root/ai_testing_assistant`). Hồ sơ không có mã định danh mô hình cụ thể. "
+        "Giờ lưu đầu ra lấy từ siêu dữ liệu của tệp đầu ra do trợ lý lưu. Prompt và đầu ra bên dưới giữ nguyên ngôn ngữ "
+        "gốc để đối chiếu với hồ sơ từng lượt.", "",
+        "Sinh viên cho biết môn học cho phép AI thay thế hoàn toàn. Đề gốc có yêu cầu sinh viên tự rà soát và tự vẽ "
+        "sơ đồ. Sơ đồ hiện tại được ghi nhận do tác nhân Codex đại diện sinh viên tạo. Sau yêu cầu hạn chế điều khiển "
+        "giao diện, bằng chứng cho các lượt ghi nhận được lấy từ rà mã nguồn, thực thi bằng dòng lệnh và artifact tải "
+        "từ máy chủ. Ngày 07/12/2026, sinh viên cung cấp ảnh chụp giao diện. Codex đối chiếu ảnh và tệp đính kèm trực tiếp "
+        "trên GitHub. [Nguồn ảnh minh chứng](../evidence/screenshots/README.md)", "",
+        "INT-0001 đến INT-0006 là các lượt ban đầu, có nhận xét tương ứng trong hồ sơ gốc. INT-0007 đến INT-0010 "
+        "thuộc vòng rà soát và khắc phục sau đó. Các nhận xét mới đánh giá lại kết luận trước dựa trên bằng chứng bổ sung.", "",
+        "INT-0011 và INT-0012 xử lý phương án dùng Fixed SUT riêng. Bộ kiểm thử dùng chung được chốt sau khi bổ sung hai "
+        "ca đọc lịch sử đơn bằng tài khoản của chủ đơn. Các lượt chạy và trao đổi trước đó vẫn có trong hồ sơ.", "",
+        "INT-0005 được gửi lúc 10:29:37 (UTC+07:00). Hai lượt A và B liên quan bắt đầu lúc 10:26:35 và 10:26:58, "
+        "được lưu tại các commit `a8d30a3` và `dd7fab6`. Lượt chạy toàn bộ sau đó bắt đầu lúc 10:35:09, với artifact "
+        "được lưu tại `5dc9492`. Các mốc phân biệt giờ chạy A/B, giờ trao đổi và giờ chạy toàn bộ bộ kiểm thử.", "",
+        "Thư mục làm việc lưu yêu cầu tổng và các chỉ dẫn sinh viên đã cung cấp. Khi chốt gói nộp, sinh viên xác nhận "
+        "không có lịch sử AI ngoài Codex cần bổ sung.", "",
+        "## Dòng thời gian", "",
+        "Các mốc dùng múi giờ UTC+07:00. Mỗi khoảng ghi giờ gửi prompt đầu tiên và giờ lưu đầu ra cuối cùng "
+        "của giai đoạn. Các Git commit ghi nhận những bước xử lý minh chứng và đóng gói sau đó.", "",
+        "| Ngày và giờ | Công việc | Minh chứng |",
         "|---|---|---|",
-        "| 06 Dec 2026, 10:20:45–10:33:32 | Contract discussion, case design, execution review and generator design | INT-0001 through INT-0006 |",
-        "| 06 Dec 2026, 10:55:17–11:08:20 | Review of business assertions, defensive coverage and additional case proposals | INT-0007 through INT-0010 |",
-        "| 06 Dec 2026, 11:34:00–11:42:53 | Suite freeze and diagnosis of the preliminary Fixed SUT regression | INT-0011 and INT-0012 |",
-        "| 06 Dec 2026, 12:33:46 | Separation of local and hosted Original artifacts | Git commit `b1d87d1` |",
-        "| 07 Dec 2026, 09:15:57 | Student-supplied screenshots verified and indexed | Git commit `fcfc169` |",
-        "| 07 Dec 2026 | Final packaging and Vietnamese critique | [Final checklist](../CHECKLIST.md) |", "",
+        "| 06/12/2026, 10:20:45–10:33:32 | Thảo luận đặc tả, thiết kế ca, rà kết quả chạy và thiết kế trình sinh ca | INT-0001 đến INT-0006 |",
+        "| 06/12/2026, 10:55:17–11:08:20 | Rà kiểm tra nghiệp vụ, phạm vi phòng thủ và đề xuất ca bổ sung | INT-0007 đến INT-0010 |",
+        "| 06/12/2026, 11:34:00–11:42:53 | Chốt bộ kiểm thử và chẩn đoán hồi quy ban đầu trên Fixed SUT | INT-0011 và INT-0012 |",
+        "| 06/12/2026, 12:33:46 | Tách artifact Original chạy cục bộ và chạy trên GitHub Actions | Git commit `b1d87d1` |",
+        "| 07/12/2026, 09:15:57 | Kiểm tra và lập danh mục ảnh sinh viên cung cấp | Git commit `fcfc169` |",
+        "| 07/12/2026 | Chốt gói nộp và viết phê bình AI bằng tiếng Việt | [Checklist cuối](../CHECKLIST.md) |", "",
     ]
     index = []
     for path in sorted((AUDIT / "interactions").glob("INT-*.json")):
@@ -101,15 +175,24 @@ def audit():
             )
             put(path, json.dumps(record, ensure_ascii=False, indent=2))
         index.append(record)
-        out += [f"## {record['id']} · {record['phase'].title()} · API {record['api']}", "",
-                f"Sent {record['timeLocal']} · output saved {record['outputSavedLocal']}. "
-                f"{record['sender']} to {record['receiver']} via {record['tool']}.", "",
-                record["purpose"], "", "### Original prompt", "", "\x60\x60\x60text", prompt, "\x60\x60\x60", "",
-                "### Original output", "", output, "", "### Independent review and verification", "",
-                record["review"], "", record["decision"], "",
-                f"Verification: {record['verification']}", "",
-                f"Follow-up: {record.get('followup') or 'None'}.", "",
-                f"Deliverable: {record['deliverable']}", ""]
+        phase, purpose, review, decision = AUDIT_VI.get(
+            record["id"], (record["phase"].title(), record["purpose"], record["review"], record["decision"]),
+        )
+        verification = (
+            "Mã nguồn và yêu cầu EShop đã ghim, bản mốc `5dc9492` và minh chứng ca kiểm thử cũng như lượt chạy sau khi sửa."
+            if "5dc9492" in record["verification"] else
+            "Đặc tả API và yêu cầu chức năng đã ghim, hồ sơ rà soát thiết kế và bằng chứng thực tế tương ứng."
+        )
+        deliverables = " và ".join(f"`{name}`" for name in record["deliverable"].split(" and "))
+        out += [f"## {record['id']} · {phase} · API {record['api']}", "",
+                f"Gửi lúc {record['timeLocal']} · lưu đầu ra lúc {record['outputSavedLocal']}. "
+                f"`{record['sender']}` gửi đến `{record['receiver']}` qua {record['tool']}.", "",
+                f"**Mục tiêu** · {purpose}", "", "### Prompt gốc", "", "\x60\x60\x60text", prompt, "\x60\x60\x60", "",
+                "### Đầu ra gốc", "", output, "", "### Rà soát và kiểm chứng độc lập", "",
+                review, "", f"**Quyết định** · {decision}", "",
+                f"**Căn cứ kiểm chứng** · {verification}", "",
+                f"**Lượt tiếp nối** · {record.get('followup') or 'Không có'}.", "",
+                f"**Tài liệu liên quan** · {deliverables}", ""]
     put(AUDIT / "interaction_index.json", json.dumps(index, ensure_ascii=False, indent=2))
     put(AUDIT / "AI_Audit_Report.md", "\n".join(out))
 

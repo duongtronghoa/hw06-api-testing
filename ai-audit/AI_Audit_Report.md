@@ -1,45 +1,45 @@
-# AI Audit Report
+# Báo cáo kiểm toán sử dụng AI
 
-I use AI tools for the following tasks. Codex supported testing study, requirements analysis, case generation and review, test extensions, automation, reporting, assessment and packaging.
+Tôi sử dụng công cụ AI cho các công việc sau. Codex hỗ trợ tìm hiểu kỹ thuật kiểm thử, phân tích yêu cầu, sinh và rà soát ca kiểm thử, bổ sung ca, tự động hóa, viết báo cáo, đánh giá và đóng gói.
 
-Student: Dương Trọng Hòa (23120127). Two separate Codex agents participated: the Student Proxy (/root) and AI Testing Assistant (/root/ai_testing_assistant). This is an attributable AI-assisted workflow. The precise runtime model identifiers were not exposed. Timestamps below are UTC+07:00; output times come from the assistant's saved output metadata.
+**Sinh viên** Dương Trọng Hòa · MSSV 23120127. Hai tác nhân Codex tham gia gồm tác nhân đại diện sinh viên (`/root`) và trợ lý kiểm thử AI (`/root/ai_testing_assistant`). Hồ sơ không có mã định danh mô hình cụ thể. Giờ lưu đầu ra lấy từ siêu dữ liệu của tệp đầu ra do trợ lý lưu. Prompt và đầu ra bên dưới giữ nguyên ngôn ngữ gốc để đối chiếu với hồ sơ từng lượt.
 
-Student reported that the course allows full substitution. The local handout contains human-review and self-drawn wording; authorship is attributed to the Student Proxy AI. The student later prohibited Computer Use. The execution evidence for the recorded exchanges came from source review, CLI runs and downloaded server artifacts. On 2026-12-07, the student supplied GUI captures. Codex reviewed the files and verified the live GitHub attachments. [Screenshot provenance](../evidence/screenshots/README.md)
+Sinh viên cho biết môn học cho phép AI thay thế hoàn toàn. Đề gốc có yêu cầu sinh viên tự rà soát và tự vẽ sơ đồ. Sơ đồ hiện tại được ghi nhận do tác nhân Codex đại diện sinh viên tạo. Sau yêu cầu hạn chế điều khiển giao diện, bằng chứng cho các lượt ghi nhận được lấy từ rà mã nguồn, thực thi bằng dòng lệnh và artifact tải từ máy chủ. Ngày 07/12/2026, sinh viên cung cấp ảnh chụp giao diện. Codex đối chiếu ảnh và tệp đính kèm trực tiếp trên GitHub. [Nguồn ảnh minh chứng](../evidence/screenshots/README.md)
 
-Interactions INT-0001 through INT-0006 and their original reviews are preserved. INT-0007 through INT-0010 are a separate remediation round. The later review reassesses earlier claims without rewriting the original exchange.
+INT-0001 đến INT-0006 là các lượt ban đầu, có nhận xét tương ứng trong hồ sơ gốc. INT-0007 đến INT-0010 thuộc vòng rà soát và khắc phục sau đó. Các nhận xét mới đánh giá lại kết luận trước dựa trên bằng chứng bổ sung.
 
-INT-0011 and INT-0012 concern the subsequent separate fixed-SUT decision. The same common suite was frozen after two additional ordinary owner-history cases. Earlier run and interaction evidence remains archived.
+INT-0011 và INT-0012 xử lý phương án dùng Fixed SUT riêng. Bộ kiểm thử dùng chung được chốt sau khi bổ sung hai ca đọc lịch sử đơn bằng tài khoản của chủ đơn. Các lượt chạy và trao đổi trước đó vẫn có trong hồ sơ.
 
-INT-0005 was sent at 10:29:37 UTC+07:00. The contemporaneous A and B runs started at 10:26:35 and 10:26:58, preserved by commits a8d30a3 and dd7fab6. The later baseline full artifact at 5dc9492 started at 10:35:09. These timestamps distinguish execution, later commit time and full-suite execution.
+INT-0005 được gửi lúc 10:29:37 (UTC+07:00). Hai lượt A và B liên quan bắt đầu lúc 10:26:35 và 10:26:58, được lưu tại các commit `a8d30a3` và `dd7fab6`. Lượt chạy toàn bộ sau đó bắt đầu lúc 10:35:09, với artifact được lưu tại `5dc9492`. Các mốc phân biệt giờ chạy A/B, giờ trao đổi và giờ chạy toàn bộ bộ kiểm thử.
 
-The local workspace retains the supplied master prompt and student directions. During final packaging the student confirmed there was no external AI history to add.
+Thư mục làm việc lưu yêu cầu tổng và các chỉ dẫn sinh viên đã cung cấp. Khi chốt gói nộp, sinh viên xác nhận không có lịch sử AI ngoài Codex cần bổ sung.
 
-## Timeline
+## Dòng thời gian
 
-The timestamps below are in UTC+07:00. Interaction ranges show the first recorded prompt and the final saved output in each phase. Git commits identify later evidence and packaging work.
+Các mốc dùng múi giờ UTC+07:00. Mỗi khoảng ghi giờ gửi prompt đầu tiên và giờ lưu đầu ra cuối cùng của giai đoạn. Các Git commit ghi nhận những bước xử lý minh chứng và đóng gói sau đó.
 
-| Date and time | Work | Evidence |
+| Ngày và giờ | Công việc | Minh chứng |
 |---|---|---|
-| 06 Dec 2026, 10:20:45–10:33:32 | Contract discussion, case design, execution review and generator design | INT-0001 through INT-0006 |
-| 06 Dec 2026, 10:55:17–11:08:20 | Review of business assertions, defensive coverage and additional case proposals | INT-0007 through INT-0010 |
-| 06 Dec 2026, 11:34:00–11:42:53 | Suite freeze and diagnosis of the preliminary Fixed SUT regression | INT-0011 and INT-0012 |
-| 06 Dec 2026, 12:33:46 | Separation of local and hosted Original artifacts | Git commit `b1d87d1` |
-| 07 Dec 2026, 09:15:57 | Student-supplied screenshots verified and indexed | Git commit `fcfc169` |
-| 07 Dec 2026 | Final packaging and Vietnamese critique | [Final checklist](../CHECKLIST.md) |
+| 06/12/2026, 10:20:45–10:33:32 | Thảo luận đặc tả, thiết kế ca, rà kết quả chạy và thiết kế trình sinh ca | INT-0001 đến INT-0006 |
+| 06/12/2026, 10:55:17–11:08:20 | Rà kiểm tra nghiệp vụ, phạm vi phòng thủ và đề xuất ca bổ sung | INT-0007 đến INT-0010 |
+| 06/12/2026, 11:34:00–11:42:53 | Chốt bộ kiểm thử và chẩn đoán hồi quy ban đầu trên Fixed SUT | INT-0011 và INT-0012 |
+| 06/12/2026, 12:33:46 | Tách artifact Original chạy cục bộ và chạy trên GitHub Actions | Git commit `b1d87d1` |
+| 07/12/2026, 09:15:57 | Kiểm tra và lập danh mục ảnh sinh viên cung cấp | Git commit `fcfc169` |
+| 07/12/2026 | Chốt gói nộp và viết phê bình AI bằng tiếng Việt | [Checklist cuối](../CHECKLIST.md) |
 
-## INT-0001 · Learning · API A/B/C
+## INT-0001 · Tìm hiểu kỹ thuật · API A/B/C
 
-Sent 2026-12-06T10:20:45+07:00 · output saved 2026-12-06T10:21:22+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:20:45+07:00 · lưu đầu ra lúc 2026-12-06T10:21:22+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Establish contract oracles and fixture design
+**Mục tiêu** · Xác định điều kiện đánh giá theo đặc tả và cách chuẩn bị dữ liệu kiểm thử.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0001. You are AI_TESTING_ASSISTANT. STUDENT_PROXY will independently review your work. Read the eight-page assignment (materials) if useful and the contract in .sut/api_specification.md and .sut/README.md. Explain briefly how equivalence partitions, boundary values, state transitions and response checks apply to these specific APIs A PUT /api/users/me, B PUT /api/orders/:id/cancel, C POST /api/products. Identify gaps between examples and normative rules (especially undocumented response shape/status, partial updates, shipping wording and optional product fields). Distinguish pass/fail oracles from observational probes and suggest repeatable fixtures. For security use only defensive source review and normal identity checks, no attacks, vulnerability reproduction, exploitation, crafted auth inputs, or payloads. Do not generate cases yet. Write your full original response in UTF-8 to ai-audit/raw/INT-0001.output.md and return the file path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0001 · Applying the test techniques to EShop
 
@@ -68,31 +68,31 @@ Equivalence partitioning selects representatives expected to receive comparable 
 - API §§2.2, 4.6 and 3.3 omit exact HTTP statuses, success/error schemas and exact message strings. Their request examples cannot serve as response schemas. Apply broad outcomes only where justified, such as success and persistence, or an appropriate client-facing rejection plus no prohibited mutation. An exact status, field name/type, JSON media type, error shape or example message can be checked as a labeled baseline compatibility observation against recorded evidence. Report specification silence as a coverage limit. A negative-case 5xx should be reported separately from an ordinary success/rejection because the contract generally does not define exact error codes.
 - Verify the mutation, response and side effects separately. Pin the SUT revision, make fixtures deterministic and preserve before/after evidence. Keep tokens and profile secrets out of report sources. Apply `X-Student-Id` to every SUT request, including login and readback. Use a run-specific or reset baseline so that one case cannot invalidate the next case's preconditions.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Verified the rule hierarchy and display examples against API §§2.2, 3.3 and 4.6 and FR-04/10/12/15.
+Đã đối chiếu thứ tự ưu tiên giữa quy tắc và ví dụ với API §§2.2, 3.3, 4.6 và FR-04/10/12/15.
 
-Use state changes and business constraints for verdicts. Exact responses remain observations.
+**Quyết định** · Dùng thay đổi trạng thái và ràng buộc nghiệp vụ để kết luận. Ghi nhận chi tiết phản hồi dưới dạng quan sát.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+**Căn cứ kiểm chứng** · Đặc tả API và yêu cầu chức năng đã ghim, hồ sơ rà soát thiết kế và bằng chứng thực tế tương ứng.
 
-Follow-up: INT-0002.
+**Lượt tiếp nối** · INT-0002.
 
-Deliverable: Knowledge_Notes.md
+**Tài liệu liên quan** · `Knowledge_Notes.md`
 
-## INT-0002 · Case Generation · API A
+## INT-0002 · Sinh ca kiểm thử · API A
 
-Sent 2026-12-06T10:21:48+07:00 · output saved 2026-12-06T10:22:46+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:21:48+07:00 · lưu đầu ra lúc 2026-12-06T10:22:46+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Generate profile cases using contract versus exploratory oracles
+**Mục tiêu** · Sinh ca cập nhật hồ sơ và phân biệt điều kiện theo đặc tả với kiểm thử thăm dò.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0002. Your analysis identified the missing exact response schema and partial-update rules. For API A only, turn that distinction into 35 or more useful original cases. Use actual FR-04 and API spec §2.2. Include representative 9/10/11/12-digit and leading-zero phone partitions, safe wrong JSON types, normal profile persistence/overwrite, missing auth as a standard control, input optionality probes, and JSON response observations. Avoid exploit, role/identity mutation payloads, and cross-account requests. Use a full valid baseline { "name":"HW06 Fixture","phone":"0912345678","shipping_address":"101 Test Street" }. Output a pipe-delimited table in a fenced code block with exactly six columns: technique|title|operation|data JSON|expectation|basis. Operation is put (merge data object over baseline), raw (send exact data), anonymous (send baseline without authorization), repeat (send merged body twice), or review (no HTTP). Expectation starts with one machine token OK, REJECT, OBSERVE, AUTH, or STATIC, followed by a space and your actual expected outcome. Use plain JSON, no pipes inside fields, no Markdown table separator or line breaks inside rows. Include distinct coverage, no filler. You may include explicit source-review case(s) for security. Save the full original output in ai-audit/raw/INT-0002.output.md and return its path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0002 · Original API A cases
 
@@ -140,31 +140,31 @@ Response Schema|Observe JSON and headers on successful baseline|put|{}|OBSERVE R
 Response Schema|Observe error envelope for signed phone input|put|{"phone":"+84912345678"}|REJECT Reject international notation under the local leading-zero rule; record actual status, media type and response fields as observations.|FR-04 phone form; API §2.2 omits an exact error envelope
 ```
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Read all 38 A cases; verified literal boundaries. A-031 and A-033 needed wording and phase-specific readback.
+Đã đọc 38 ca A và kiểm tra dữ liệu tại các giá trị biên. A-031 và A-033 cần sửa cách diễn đạt và xác minh dữ liệu lưu ở từng bước.
 
-Accept 36 originals and apply 2 corrections; extend separately.
+**Quyết định** · Chấp nhận 36 ca gốc, sửa 2 ca và ghi nhận các ca bổ sung riêng.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+**Căn cứ kiểm chứng** · Đặc tả API và yêu cầu chức năng đã ghim, hồ sơ rà soát thiết kế và bằng chứng thực tế tương ứng.
 
-Follow-up: INT-0005.
+**Lượt tiếp nối** · INT-0005.
 
-Deliverable: cases/A.json
+**Tài liệu liên quan** · `cases/A.json`
 
-## INT-0003 · Case Generation · API B
+## INT-0003 · Sinh ca kiểm thử · API B
 
-Sent 2026-12-06T10:24:09+07:00 · output saved 2026-12-06T10:25:16+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:24:09+07:00 · lưu đầu ra lúc 2026-12-06T10:25:16+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Generate owner state, ID and response cases after checking FR-10
+**Mục tiêu** · Kiểm tra FR-10 rồi sinh ca cho trạng thái đơn, mã đơn và phản hồi khi chủ đơn hủy.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0003. For API B only, use FR-10 and API §4.6. I accepted your earlier owner-guard interpretation and your point that the exact response, order ID grammar, optional body and outside side effects are unspecified. Propose at least 35 distinct useful original cases across transition, identity, contract/error shape, and exploratory input dimensions. Use only the ordinary owner or a no-token check for legitimate fixture orders. No cross-account requests, crafted credentials, vulnerability reproduction or exploitation. For setup assume disposable orders with deterministic, independently verified states and use expected error without prescribing exact HTTP status. Output the same six pipe-delimited columns technique|title|operation|data JSON|expectation|basis in a fenced code block. B operations: cancel (one request), repeat (cancel same pending or confirmed order twice), anonymous, or review. Data JSON keys only state (pending/confirmed/shipping/delivered/canceled; default pending), id (omit for fixture ID, 'unknown' for known absent ID, 'leading-zero' for the fixture with a zero prefix, or plain safe alternate ID string/number), body (optional exact JSON body), amount/address (optional harmless fixture values). Do not use an empty path segment or any characters usable as an attack payload. Expectation starts OK, REJECT, OBSERVE, AUTH, or STATIC. Limit speculative cases and give each a meaningful purpose. Save original output in ai-audit/raw/INT-0003.output.md and return its path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0003 · Original API B cases
 
@@ -212,31 +212,31 @@ State Review|Review the transition matrix against customer path and admin path|r
 State Review|Review cancelled-state verification and mutation order|review|{"state":"canceled"}|STATIC Verify the invalid-state return prevents a write and the success response follows a successful commit.|FR-10 invalid transition errors; API §4.6 actual state transition
 ```
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Read all 38 B cases. B-011 claimed a history HTTP check without an HTTP read. B-012 lacked the promised control fixture.
+Đã đọc 38 ca B. B-011 mô tả kiểm tra lịch sử qua HTTP nhưng thiếu lượt đọc HTTP. B-012 thiếu dữ liệu đối chứng đã nêu.
 
-Accept 36 originals and apply 2 corrections. Use the explicit FR-10 rule for B-003.
+**Quyết định** · Chấp nhận 36 ca gốc và sửa 2 ca. Dùng quy tắc tường minh của FR-10 cho B-003.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+**Căn cứ kiểm chứng** · Đặc tả API và yêu cầu chức năng đã ghim, hồ sơ rà soát thiết kế và bằng chứng thực tế tương ứng.
 
-Follow-up: INT-0005.
+**Lượt tiếp nối** · INT-0005.
 
-Deliverable: cases/B.json
+**Tài liệu liên quan** · `cases/B.json`
 
-## INT-0004 · Case Generation · API C
+## INT-0004 · Sinh ca kiểm thử · API C
 
-Sent 2026-12-06T10:25:48+07:00 · output saved 2026-12-06T10:26:52+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:25:48+07:00 · lưu đầu ra lúc 2026-12-06T10:26:52+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Generate product cases with three required fields and explicit exploratory dimensions
+**Mục tiêu** · Sinh ca tạo sản phẩm cho ba trường bắt buộc và xác định các biến thể cần quan sát.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0004. For API C only, use FR-15, FR-12, and API §3.3. Follow up on your distinction between the three required fields and the two optional illustrated fields. Generate 35 or more distinct original cases. Include exact 254/255/256 name length, price sign and JSON type, existing category versus an absent reference, optional fields and duplicate behavior, persistence, and response schema observations. Access control cases must be static source review only; every HTTP create candidate assumes a correctly authenticated seeded admin on a local disposable SUT. No attack, exploit, vulnerability reproduction, crafted token, or alternate-role payload. Output the same six columns technique|title|operation|data JSON|expectation|basis as a fenced code block. Operations are post (merge over valid baseline), raw (use exact JSON), duplicate (same as post with an earlier row of same name), or review. Valid baseline is {"name":"HW06 Fixture Product","price":100000,"description":"Fictional QA product","imageUrl":"https://example.com/product.png","category_id":1}. Existing seeded categories 1–3 and absent 999999999. Expectation token OK, REJECT, OBSERVE or STATIC. Use literal test data, no expression macros, no pipes inside fields. A schema observation should not claim an exact response format. Save full original output in ai-audit/raw/INT-0004.output.md and return its path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0004 · Original API C cases
 
@@ -287,31 +287,31 @@ Security Review|Inspect create-product route admin authorization|review|{}|STATI
 Security Review|Inspect create-product value binding to database parameters|review|{}|STATIC Confirm user-controlled field values are passed as bound database parameters.|SEC-05 parameterized query requirement
 ```
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Read all 41 C cases. Checked literal name lengths. C-021, C-035 and C-036 originally lacked fully supported fixtures or checks.
+Đã đọc 41 ca C và kiểm đếm độ dài thực tế của tên. C-021, C-035 và C-036 còn thiếu dữ liệu kiểm thử hoặc điều kiện đối chiếu đủ căn cứ.
 
-Accept 38 originals and apply 3 corrections. Use readback to distinguish successful insertion from a response-only anomaly.
+**Quyết định** · Chấp nhận 38 ca gốc và sửa 3 ca. Đọc lại dữ liệu đã lưu để phân biệt việc ghi sản phẩm thành công với sai khác chỉ xuất hiện trong phản hồi.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+**Căn cứ kiểm chứng** · Đặc tả API và yêu cầu chức năng đã ghim, hồ sơ rà soát thiết kế và bằng chứng thực tế tương ứng.
 
-Follow-up: INT-0006.
+**Lượt tiếp nối** · INT-0006.
 
-Deliverable: cases/C.json
+**Tài liệu liên quan** · `cases/C.json`
 
-## INT-0005 · Review Follow-Up · API A/B
+## INT-0005 · Rà soát sau thực thi · API A/B
 
-Sent 2026-12-06T10:29:37+07:00 · output saved 2026-12-06T10:30:02+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:29:37+07:00 · lưu đầu ra lúc 2026-12-06T10:30:02+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Challenge actual failures and CI smoke scope
+**Mục tiêu** · Chất vấn các lỗi thực tế và phạm vi của lượt kiểm tra nhanh trên CI.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0005. Follow up on your proposed cases after independent audit and a local Newman run. In A, invalid nine-digit values returned HTTP 200 and the stored phone changed. In B, canceling a shipping order belonging to the ordinary reviewing fixture owner returned HTTP 200 and the state changed, even though the broader API wording was ambiguous. We observed that exact status/response shape was absent and removed an unimplemented claim that B-011 validates the history HTTP view. Please critique whether these are justified business-rule findings or false positives, propose remediation goals without providing security exploit or vulnerability reproduction instructions, and explain what evidence a CI smoke demo can legitimately show when the full suite detects bugs. Keep response short, and write exact original output to ai-audit/raw/INT-0005.output.md. Return its path, with no other edits.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0005 · Review of local findings
 
@@ -321,31 +321,31 @@ INT-0005. Follow up on your proposed cases after independent audit and a local N
 
 **The CI smoke demo is scoped evidence.** A green run can show that the named subset runs end to end and that its assertions pass. A failing run can show that CI detects a disclosed assertion change and publishes the resulting report. Include the case IDs, commits, workflow links and actual reports for both runs. The full suite remains the evidence for its wider scope and observed business-rule failures.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Verified both confirmed examples against Newman, persisted snapshots and the actual CI results.
+Đã kiểm chứng hai ví dụ lỗi bằng Newman, dữ liệu đã lưu và kết quả CI thực tế.
 
-Report two separate smoke demos and the genuine red full run. Keep all original oracles.
+**Quyết định** · Ghi nhận riêng hai lượt kiểm tra nhanh và lượt chạy toàn bộ bộ kiểm thử có lỗi thực tế. Giữ điều kiện đánh giá ban đầu.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+**Căn cứ kiểm chứng** · Đặc tả API và yêu cầu chức năng đã ghim, hồ sơ rà soát thiết kế và bằng chứng thực tế tương ứng.
 
-Follow-up: None.
+**Lượt tiếp nối** · Không có.
 
-Deliverable: reports/Bug_Report.md and reports/CICD_Report.md
+**Tài liệu liên quan** · `reports/Bug_Report.md` và `reports/CICD_Report.md`
 
-## INT-0006 · Skill Demo · API C
+## INT-0006 · Minh họa Agent Skill · API C
 
-Sent 2026-12-06T10:32:58+07:00 · output saved 2026-12-06T10:33:32+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:32:58+07:00 · lưu đầu ra lúc 2026-12-06T10:33:32+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Execute real AI semantic generation with the extracted spec packet
+**Mục tiêu** · Dùng phần đặc tả đã trích xuất làm đầu vào để AI thực sự sinh ca.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0006. Demonstrate the new agent-skill by reading agent-skill/SKILL.md and agent-skill/examples/product-contract.md. Propose exactly five JSON test-design candidates for POST /api/products: one domain boundary, one required-field failure, one independent persistence/integrity check, one response observation, and one defensive access-control source review. Use only the extracted packet as the oracle. Normal authenticated admin only where HTTP is intended. Avoid vulnerability reproduction, exploit and attack payloads. Output a fenced json array conforming to the skill schema, followed by a short ambiguity note, to ai-audit/raw/INT-0006.output.md. Return its path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0006 · Generator skill demonstration
 
@@ -447,31 +447,31 @@ INT-0006. Demonstrate the new agent-skill by reading agent-skill/SKILL.md and ag
 
 The packet omits exact response schemas, status codes and formatting or nullability rules for description and imageUrl. The demonstration assumes category 1 exists in a disposable fixture and uses a normal authenticated admin for HTTP cases.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Ran the shipped validator on five real candidates. Confirmed one literal 255-character name and two conservative oracle labels.
+Đã chạy công cụ xác thực của dự án trên 5 ca đề xuất. Kiểm đếm một tên dài đúng 255 ký tự và kiểm tra hai nhãn đánh giá thận trọng.
 
-Preserve the original, extracted JSON and validator output. Keep this skill sample independent of suite totals.
+**Quyết định** · Lưu đầu ra gốc, JSON đã trích và kết quả xác thực. Tính các ca minh họa riêng khỏi thống kê bộ kiểm thử.
 
-Verification: Pinned API spec and functional requirements; design audit records and actual evidence where applicable.
+**Căn cứ kiểm chứng** · Đặc tả API và yêu cầu chức năng đã ghim, hồ sơ rà soát thiết kế và bằng chứng thực tế tương ứng.
 
-Follow-up: None.
+**Lượt tiếp nối** · Không có.
 
-Deliverable: agent-skill/examples/
+**Tài liệu liên quan** · `agent-skill/examples/`
 
-## INT-0007 · Remediation Methodology · API A/B/C
+## INT-0007 · Phương pháp rà soát · API A/B/C
 
-Sent 2026-12-06T10:55:17+07:00 · output saved 2026-12-06T10:55:50+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:55:17+07:00 · lưu đầu ra lúc 2026-12-06T10:55:50+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Separate defensive and runtime evidence with layered oracles
+**Mục tiêu** · Phân biệt bằng chứng đọc mã phòng thủ với bằng chứng thực thi và xác định điều kiện đánh giá cho mỗi loại.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0007. Continue as AI_TESTING_ASSISTANT for HW06 independent remediation. Use .sut/api_specification.md, .sut/README.md and reports/Security_Review.md. Explain a practical audit taxonomy for explicitly specified business behavior, underspecified representation/normalization, compatibility-only schema, and defensive security evidence. Compare ownership evidence from normal authorized operations and a source review, as well as scope of SEC-01 through SEC-07. Treat the known role/write guard findings as source-only. Do not propose exploit requests, bypass or vulnerability reproduction. Do not draft new cases yet. Write the actual full answer to ai-audit/raw/INT-0007.output.md and return the path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0007 · Audit taxonomy and allocation of security evidence
 
@@ -496,31 +496,31 @@ A normal authorized operation can show that the signed-in fixture's intended rec
 
 References in the workspace: `.sut/api_specification.md` §§2.2, 3.3 and 4.6, `.sut/README.md` FR-04, FR-10, FR-11, FR-12, FR-15 and SEC-01–07, and `reports/Security_Review.md` for the findings pinned to the upstream revision.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Compared SEC-01–07 and FR-04/10/11/12 with the three route registrations, write logic and the UI surfaces. The assistant distinguished authenticated success from enforcement.
+Đã đối chiếu SEC-01–07 và FR-04/10/11/12 với khai báo ba API, logic ghi và các vị trí trên giao diện. Trợ lý phân biệt một yêu cầu có xác thực thành công với bằng chứng hệ thống thực thi kiểm soát.
 
-Add positive identity binding and safe credential-denial coverage. Keep known gaps source-only.
+**Quyết định** · Bổ sung kiểm tra danh tính hợp lệ và việc từ chối thông tin xác thực trong phạm vi đã định. Ghi nhận các khoảng trống đã biết bằng bằng chứng đọc mã.
 
-Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+**Căn cứ kiểm chứng** · Mã nguồn và yêu cầu EShop đã ghim, bản mốc `5dc9492` và minh chứng ca kiểm thử cũng như lượt chạy sau khi sửa.
 
-Follow-up: INT-0008.
+**Lượt tiếp nối** · INT-0008.
 
-Deliverable: reports/Security_Review.md
+**Tài liệu liên quan** · `reports/Security_Review.md`
 
-## INT-0008 · Oracle Challenge · API A/B/C
+## INT-0008 · Chất vấn điều kiện đánh giá · API A/B/C
 
-Sent 2026-12-06T10:56:26+07:00 · output saved 2026-12-06T10:57:46+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:56:26+07:00 · lưu đầu ra lúc 2026-12-06T10:57:46+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Test candidate classifications against recorded side effects
+**Mục tiêu** · Đối chiếu cách phân loại ca với các thay đổi dữ liệu đã ghi nhận.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0008. Follow-up to INT-0007 on layered test oracles. Inspect the original full run evidence/local/full/Newman_Report.json and the pinned FR-04/10/12/15 with API §§2.2, 3.3, 4.6. A-009 stored whitespace, A-012/A-013 stored non-phone text, A-014/A-015 explicitly cleared phone, A-026 omitted it. Explain which observed rows retain an outcome ambiguity and which postconditions are still assertable. Challenge B-030 through B-033 and C-037's status-only or schema-only checks. Assess whether C-016 or C-017 confirms an input defect under the actual heading "Ràng buộc đầu vào", given SQLite's normalized persistence and RFC 8259's separate wire types. State counterarguments and evidence, without generating a new case set. Do not propose exploit requests or reproduce security findings. Write your full answer to ai-audit/raw/INT-0008.output.md and return the path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0008 · Layered oracles in the original full run
 
@@ -553,31 +553,31 @@ A coercion-tolerant contract could accept a numeric string and interpret it as t
 
 FR-12 is a separate authentication and authorization requirement. C-016/C-017 were conducted using the ordinary authenticated admin and support an input-validation finding. Conclusions on the separate product-create guards remain in the source review.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Checked all recorded snapshots and the FR-15 input heading. A-009/012/013 persisted malformed populated phones. A-014/015/026 do not settle clear/omit semantics. RFC 8259 supports the distinct C-016/017 wire types. Six baseline schemas describe compatibility.
+Đã kiểm tra các trạng thái dữ liệu đã lưu và mục ràng buộc đầu vào FR-15. A-009/012/013 lưu số điện thoại sai dạng. A-014/015/026 chưa xác định được quy tắc xóa giá trị hoặc bỏ trường. RFC 8259 phân biệt kiểu dữ liệu gửi qua HTTP của C-016 và C-017. Sáu schema ban đầu phản ánh tính tương thích.
 
-Require business outcomes for A-037, B-030–033 and C-037. Keep both price cases as two manifestations of BUG-C-02. Document the numeric-string counterargument.
+**Quyết định** · Yêu cầu kiểm tra kết quả nghiệp vụ ở A-037, B-030–033 và C-037. Xếp hai ca giá vào BUG-C-02 và ghi nhận cách diễn giải khác về chuỗi chứa số.
 
-Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+**Căn cứ kiểm chứng** · Mã nguồn và yêu cầu EShop đã ghim, bản mốc `5dc9492` và minh chứng ca kiểm thử cũng như lượt chạy sau khi sửa.
 
-Follow-up: INT-0009.
+**Lượt tiếp nối** · INT-0009.
 
-Deliverable: design/remediation/oracles.json
+**Tài liệu liên quan** · `design/remediation/oracles.json`
 
-## INT-0009 · Focused Case Revision · API A/B/C
+## INT-0009 · Hiệu chỉnh ca có mục tiêu · API A/B/C
 
-Sent 2026-12-06T10:59:13+07:00 · output saved 2026-12-06T10:59:47+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T10:59:13+07:00 · lưu đầu ra lúc 2026-12-06T10:59:47+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Review tightly scoped authentication and ownership controls
+**Mục tiêu** · Rà các kiểm soát xác thực và quyền sở hữu trong phạm vi thực thi đã định.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0009. Review only the focused remediation candidates in design/remediation/security-candidates.json and the decisions from INT-0007/0008. Propose precise case wording and independent evidence for A-106/A-107 and B-106/B-107 (obviously invalid credential with protected existing middleware; independently logged-in fixture users operating only on their own resources). For the known A-036, C-039 and C-040 discrepancies, formulate defensively worded source-only acceptance criteria and identify what these executions do not verify. For C-037, specify how response ID correlation should be classified given there is no exact response schema. No bypass, privileged field request, unauthorized write to known missing guards, or exploit instructions. Write the full actual answer to ai-audit/raw/INT-0009.output.md and return the path, without editing other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0009 · Focused remediation wording and evidence
 
@@ -600,31 +600,31 @@ Keep all three known discrepancies and their eventual acceptance decisions in so
 
 **C-037.** Assert creation and persistence from an independent fixture read as the business outcome. When the response includes an `id` treated as a product identifier, capture the actual value and compare it with the independently observed new row ID. This conditional equality is compatibility and response-consistency evidence. A mismatch can be reported as an observed response inconsistency. Absence of the key, its exact type and any mismatch should remain separate from the FR-15 persistence verdict, because API §3.3 supplies no exact response schema or ID promise.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-A-106/B-106 returned 403 without changes. A-107/B-107 returned 200 with independently unchanged control rows. C-037 returned an integer that matched the new row ID. Reviewed A-036/C-039/C-040 on pinned source.
+A-106/B-106 trả 403 và dữ liệu giữ nguyên. A-107/B-107 trả 200, đối chứng dữ liệu độc lập cho thấy các bản ghi đối chứng giữ nguyên. C-037 trả số nguyên trùng mã bản ghi mới. A-036/C-039/C-040 được rà trên mã nguồn đã ghim.
 
-Adopt the scoped case wording and out-of-band comparisons. Document that safe runs establish neither adversarial ownership enforcement nor known missing guards.
+**Quyết định** · Dùng cách diễn đạt theo đúng phạm vi ca và đối chiếu dữ liệu độc lập. Kết luận HTTP giới hạn ở các tình huống đã chạy. Các khoảng trống kiểm soát được ghi riêng theo bằng chứng đọc mã.
 
-Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+**Căn cứ kiểm chứng** · Mã nguồn và yêu cầu EShop đã ghim, bản mốc `5dc9492` và minh chứng ca kiểm thử cũng như lượt chạy sau khi sửa.
 
-Follow-up: None.
+**Lượt tiếp nối** · Không có.
 
-Deliverable: evidence/local/full/Newman_Report.json
+**Tài liệu liên quan** · `evidence/local/full/Newman_Report.json`
 
-## INT-0010 · Partition And Fixture Follow-Up · API A/B/C
+## INT-0010 · Rà phân lớp đầu vào và dữ liệu kiểm thử · API A/B/C
 
-Sent 2026-12-06T11:07:33+07:00 · output saved 2026-12-06T11:08:20+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T11:07:33+07:00 · lưu đầu ra lúc 2026-12-06T11:08:20+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Verify scope of absent-reference persistence evidence and input partitions
+**Mục tiêu** · Xác định dữ liệu cần đối chiếu khi mã tham chiếu vắng mặt và kiểm tra phân lớp đầu vào.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0010. Validate two focused checklist findings after INT-0008 and INT-0009. For B-015/B-016 and B-018/B-020/B-022, compare single-target snapshots, an independent control, and a full projection of seeded orders. Explain what each establishes about absent references, confirming that numeric spelling policy remains open, and recommend an oracle for the actual fixture and before/after timing. For coverage matrix wording, distinguish explicit, inferred and unspecified constraints for A phone types, B ID/body, C price and category. No new broad case set and no security vulnerability reproduction. Write the full real answer to ai-audit/raw/INT-0010.output.md and return the path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0010 · Absent-order evidence and coverage-matrix wording
 
@@ -650,31 +650,31 @@ For the five rows, finish seeding, verify the tested reference is absent under t
 | C · price | FR-15 explicitly requires a positive number as input. | API §3.3 illustrates a JSON number. Under the input-level reading, an on-wire string or Boolean violates this rule regardless of subsequent database conversion. | Currency precision, minimum positive step, upper bound and any prospective intentional coercion policy. A numeric-string acceptance exception would need documentation. |
 | C · category | FR-15 requires a category selected from the existing list. | API §3.3 illustrates `category_id` with a numeric ID. Compare the resolved reference with independently verified fixture categories. | Identifier spelling, alternate JSON types, coercion and numeric range. Membership is an explicit rule even when representation is not fully specified. |
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Compared B-015/016 target-only readback with the earlier B-018/020/022 full projection. Confirmed why the snapshot must be taken after all B fixtures are materialized and immediately before request execution.
+Đã so sánh việc chỉ đọc bản ghi đích ở B-015/016 với cách đọc toàn bộ các trường cần đối chiếu ở B-018/020/022. Thời điểm chụp trạng thái phải sau khi tạo xong dữ liệu kiểm thử B và ngay trước khi gửi yêu cầu.
 
-Apply verified absence and full projection to B-015/016 as well. Keep lexical examples, input business requirements and unresolved normalization distinct.
+**Quyết định** · Áp dụng kiểm tra mã vắng mặt và đối chiếu đầy đủ cho B-015/016. Ghi riêng ví dụ về dạng biểu diễn, ràng buộc nghiệp vụ và các quy tắc chuẩn hóa chưa xác định.
 
-Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+**Căn cứ kiểm chứng** · Mã nguồn và yêu cầu EShop đã ghim, bản mốc `5dc9492` và minh chứng ca kiểm thử cũng như lượt chạy sau khi sửa.
 
-Follow-up: None.
+**Lượt tiếp nối** · Không có.
 
-Deliverable: reports/Domain_Partition_Table.md and evidence/local/B/Newman_Report.json
+**Tài liệu liên quan** · `reports/Domain_Partition_Table.md` và `evidence/local/B/Newman_Report.json`
 
-## INT-0011 · Targeted B Coverage Generation · API B
+## INT-0011 · Sinh ca bổ sung cho B · API B
 
-Sent 2026-12-06T11:34:00+07:00 · output saved 2026-12-06T11:34:37+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T11:34:00+07:00 · lưu đầu ra lúc 2026-12-06T11:34:37+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Generate two additional owner-history integration cases before freezing the common suite
+**Mục tiêu** · Sinh thêm hai ca tích hợp đọc lịch sử theo chủ đơn trước khi chốt bộ kiểm thử dùng chung.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0011. Continue as AI_TESTING_ASSISTANT. The user selected a separate fixed CI variant while retaining original SUT evidence. The current assignment needs two additional meaningful AI-generated executable B cases, because five of the original 38 B designs are source-only. Review API specification §§4.4 and 4.6, FR-10, FR-11, B-011 and B-004 in cases/B.json, and notes from INT-0010. Draft exactly two normal authenticated owner scenarios with independent SQLite readback plus an actual owner history GET as an integration assertion. One should prove an accepted cancellation remains visible as canceled, the other that refusal from a terminal delivered state leaves the same order visible and unchanged. Explain why this HTTP projection is distinct from B-011/B-004, how to identify the same row, and which response-shape details are unspecified. Use own fixture resources only. No exploit, bypass or vulnerability reproduction. Write the full output to ai-audit/raw/INT-0011.output.md and return the path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0011 · Owner history integration cases after cancellation
 
@@ -712,31 +712,31 @@ Use a fresh order owned by the ordinary signed-in fixture customer for each case
 
 Select the exact order ID captured during fixture creation and confirmed in SQLite. Use the total and order date as secondary comparisons, never match by list position or by total alone. Document the observed client-side mapping from the history response to order ID, current state, total and date. A missing or ambiguous match after a successful setup is a failed history assertion. The contract describes the history fields conceptually but gives no exact JSON names, identifier encoding, envelope, row ordering, timestamp representation, status code or cancellation error schema. Record those details as compatibility evidence. Compare the actual order date semantically where its format is understood. FR-11's UI translation and color rules need separate frontend evidence.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Checked FR-10/11, API §§4.4/4.6, and the pinned owner-scoped history route. B-039/B-040 differ from B-011/B-004 by performing real before/after HTTP reads as the fixture owner.
+Đã kiểm tra FR-10/11, API §§4.4/4.6 và mã truy vấn lịch sử theo chủ đơn đã ghim. B-039/B-040 thực sự đọc dữ liệu qua HTTP trước và sau bằng tài khoản chủ đơn trong bộ dữ liệu thử. Các ca B-011/B-004 có phạm vi khác.
 
-Retain both cases as AI-generated additions. Compare the exact order ID, projected status, total and order date plus independent persisted state.
+**Quyết định** · Ghi nhận hai ca do AI sinh bổ sung. Đối chiếu đúng mã đơn, trạng thái, tổng tiền, ngày đặt và dữ liệu lưu đọc độc lập.
 
-Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+**Căn cứ kiểm chứng** · Mã nguồn và yêu cầu EShop đã ghim, bản mốc `5dc9492` và minh chứng ca kiểm thử cũng như lượt chạy sau khi sửa.
 
-Follow-up: INT-0012.
+**Lượt tiếp nối** · INT-0012.
 
-Deliverable: design/remediation/B-history-ai.json and evidence/original-sut/B/Newman_Report.json
+**Tài liệu liên quan** · `design/remediation/B-history-ai.json` và `evidence/original-sut/B/Newman_Report.json`
 
-## INT-0012 · Fixed Suite Interpretation · API A/B/C
+## INT-0012 · Đối chiếu bộ kiểm thử trên Fixed SUT · API A/B/C
 
-Sent 2026-12-06T11:41:15+07:00 · output saved 2026-12-06T11:42:53+07:00. STUDENT_PROXY (/root) to AI_TESTING_ASSISTANT (/root/ai_testing_assistant) via OpenAI Codex collaboration.
+Gửi lúc 2026-12-06T11:41:15+07:00 · lưu đầu ra lúc 2026-12-06T11:42:53+07:00. `STUDENT_PROXY (/root)` gửi đến `AI_TESTING_ASSISTANT (/root/ai_testing_assistant)` qua OpenAI Codex collaboration.
 
-Challenge equivalence, observation treatment and single-case regression
+**Mục tiêu** · Kiểm tra tính tương đương của các lượt, cách ghi ca quan sát và yêu cầu chỉ một ca hồi quy thất bại.
 
-### Original prompt
+### Prompt gốc
 
 ```text
 INT-0012. Follow up to INT-0011 after the final original suite and local variant executions. Inspect evidence/original-sut/full/Test_Manifest.json, the three local reports under output/execution/fixed-*/full, and fixed-sut/series.json. Challenge whether the unchanged suite really supports a passing demonstration while observations remain, and verify the expected single-case A-101 regression versus other response differences. Review the patch scope and whether the source-only access-control and rendering findings should remain separate from the five dynamic defects. Do not propose exploit requests or vulnerability reproduction. Write your full actual output to ai-audit/raw/INT-0012.output.md and return the path. Do not edit other files.
 ```
 
-### Original output
+### Đầu ra gốc
 
 # INT-0012 · Fixed-variant evidence review
 
@@ -767,14 +767,14 @@ The rendering patch changes the reviewed profile greeting and admin order addres
 
 Evidence: `evidence/original-sut/full/Test_Manifest.json`, `evidence/original-sut/full/Newman_Report.json`, the matching reports and manifests in `output/execution/fixed-{passing,failing,restored}/full/`, `fixed-sut/series.json`, and the ordered patches in `fixed-sut/`.
 
-### Independent review and verification
+### Rà soát và kiểm chứng độc lập
 
-Reconciled the preliminary local four-run manifests and confirmed A-101 was the only failed case. The review detected that the first controlled regression also changed A-008's HTTP response.
+Đã đối chiếu manifest của bốn lượt chạy thử cục bộ và xác nhận A-101 là ca duy nhất thất bại. Bản hồi quy ban đầu cũng làm thay đổi phản hồi HTTP của A-008.
 
-Keep preliminary runs. Narrow the deliberate defect to a second ASCII zero and compare all recorded response code, body and schema fields in the final hosted pair. A-101 alone differs.
+**Quyết định** · Lưu các lượt thử nghiệm. Thu hẹp hồi quy cố ý vào chữ số ASCII 0 đứng thứ hai và so sánh mã HTTP, nội dung phản hồi và trường schema của cặp lượt hosted cuối. Kết quả cuối chỉ thay đổi ở A-101.
 
-Verification: Pinned EShop source and requirements, baseline bundle at 5dc9492, and remediated case/run evidence.
+**Căn cứ kiểm chứng** · Mã nguồn và yêu cầu EShop đã ghim, bản mốc `5dc9492` và minh chứng ca kiểm thử cũng như lượt chạy sau khi sửa.
 
-Follow-up: None.
+**Lượt tiếp nối** · Không có.
 
-Deliverable: reports/CICD_Report.md and evidence/fixed-sut-trial-failing/
+**Tài liệu liên quan** · `reports/CICD_Report.md` và `evidence/fixed-sut-trial-failing/`
