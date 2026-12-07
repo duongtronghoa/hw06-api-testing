@@ -1,17 +1,17 @@
-# HW06 AI API Testing · EShop
+# HW06 · Kiểm thử API EShop bằng AI
 
 Dương Trọng Hòa · 23120127
-[Public repository](https://github.com/duongtronghoa/hw06-api-testing) · [Main report](reports/Main_Report.md) · [CI/CD](reports/CICD_Report.md)
+[Kho mã công khai](https://github.com/duongtronghoa/hw06-api-testing) · [Báo cáo chính](reports/Main_Report.md) · [Báo cáo CI/CD](reports/CICD_Report.md)
 
-| Pool | Requirement | Endpoint |
+| Nhóm | Yêu cầu | Endpoint |
 |---|---|---|
-| A | FR-04 Update Profile | `PUT /api/users/me` |
-| B | FR-10 Cancel Order | `PUT /api/orders/:id/cancel` |
-| C | FR-15 Create Product | `POST /api/products` |
+| A | FR-04 · Cập nhật hồ sơ | `PUT /api/users/me` |
+| B | FR-10 · Hủy đơn hàng | `PUT /api/orders/:id/cancel` |
+| C | FR-15 · Tạo sản phẩm | `POST /api/products` |
 
-## Run from the ZIP
+## Chạy từ gói ZIP
 
-Use Git and Node.js 24 or newer. Reuse a pinned clean `.sut` if it exists. The final suite creates isolated databases and owns loopback port 3000 during execution.
+Dùng Git và Node.js 24 trở lên. Nếu đã có `.sut` ở đúng commit bên dưới và không có thay đổi trong tệp được Git theo dõi, bỏ qua hai lệnh Git đầu tiên. Bộ kiểm thử tạo cơ sở dữ liệu riêng và cần cổng loopback 3000 trong khi chạy.
 
 ```powershell
 git clone https://github.com/ttbhanh/eshop-sut.git .sut
@@ -21,7 +21,9 @@ npm ci
 npm test
 ```
 
-The original suite returns exit code 1 for verified failures. The importable Postman collection depends on the runner for the full seeded suite. For the fixed demonstration, run:
+Bộ kiểm thử trả mã thoát `1` trên Original SUT do các lỗi đã xác minh. Có thể nhập collection vào Postman để gửi từng yêu cầu. Khi chạy toàn bộ bộ kiểm thử, script Newman chuẩn bị dữ liệu cho từng ca.
+
+Dùng các lệnh sau để chạy bản Fixed SUT ở chế độ `passing`.
 
 ```powershell
 node scripts/materialize-fixed-sut.mjs passing
@@ -29,37 +31,39 @@ npm ci --prefix .sut-fixed/backend
 node scripts/run-newman.mjs full --fixed passing
 ```
 
-Repeat the materialize and run commands with `failing` or `restored`. The fixed checkout stays separate from `.sut` and verifies the expected Git SHA. New reports and manifests go into `output/execution/`. The supplied evidence stays in `evidence/`.
+Để chạy chế độ `failing` hoặc `restored`, dùng tên chế độ đó trong cả lệnh dựng SUT và lệnh chạy Newman. Script dựng bản sửa riêng trong `.sut-fixed` và kiểm tra đúng Git SHA. Báo cáo và manifest mới được ghi vào `output/execution/`. Minh chứng nộp nằm trong `evidence/`.
 
-The runner reads the compiled JSON in `cases/`. To regenerate those cases from the design inputs, clone the [full project repository](https://github.com/duongtronghoa/hw06-api-testing) and run `node scripts/compile-cases.mjs` there.
+Script chạy kiểm thử đọc trực tiếp các ca JSON đã biên dịch trong `cases/`. Để biên dịch lại từ dữ liệu thiết kế, clone kho mã đầy đủ rồi chạy `node scripts/compile-cases.mjs` trong bản clone. [Kho mã đầy đủ](https://github.com/duongtronghoa/hw06-api-testing)
 
-## Test summary · Original SUT
+## Tổng hợp kiểm thử · Original SUT
 
-| Pool | AI-generated | Extensions | HTTP | Pass | Fail | Observed | Static | Bugs |
+| Nhóm | Ca do AI sinh | Ca bổ sung | Ca chạy HTTP | Đạt | Thất bại | Quan sát | Rà mã | Lỗi |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A | 38 | 9 | 43 | 14 | 13 | 16 | 4 | 1 |
 | B | 40 | 8 | 42 | 34 | 1 | 7 | 6 | 1 |
 | C | 41 | 6 | 43 | 14 | 19 | 10 | 4 | 3 |
-| Total | 119 | 23 | 128 | 62 | 33 | 33 | 14 | 5 |
+| Tổng cộng | 119 | 23 | 128 | 62 | 33 | 33 | 14 | 5 |
 
-All 33 established failures are preserved. B-039/B-040 add history reads on the customer's own fixture and bring B to 35 AI-generated HTTP cases. The local and hosted Original executions each recorded 136 Newman requests and four setup requests with the student header. [Local Original results](evidence/original-sut/full/Newman_Report.html) · [Hosted Original artifact and comparison](evidence/original-sut/hosted-47609311711/README.md) · [Case workbook](reports/HW06_Test_Cases.xlsx)
+Original SUT có 33 ca thất bại đã xác minh. B-039 và B-040 đọc lịch sử đơn bằng tài khoản chủ đơn trong dữ liệu kiểm thử, đưa số ca HTTP do AI sinh của nhóm B lên 35. Mỗi lượt Original chạy cục bộ hoặc trên GitHub Actions đều ghi 136 yêu cầu Newman và 4 yêu cầu thiết lập, tất cả mang header mã số sinh viên. [Kết quả Original cục bộ](evidence/original-sut/full/Newman_Report.html) · [Artifact Original trên GitHub Actions và bảng đối chiếu](evidence/original-sut/hosted-47609311711/README.md) · [Excel ca kiểm thử](reports/HW06_Test_Cases.xlsx)
 
-[Bug reports](reports/Bug_Report.md) count five HTTP-reproduced business defects. The [six source-confirmed groups](reports/Source_Defect_Register.md) have separate evidence and execution limits.
+Đã tái hiện qua HTTP năm lỗi nghiệp vụ. Sáu nhóm phát hiện từ mã nguồn được ghi riêng, kèm bằng chứng và phạm vi kiểm thử. [Báo cáo lỗi](reports/Bug_Report.md) · [Phát hiện từ mã nguồn](reports/Source_Defect_Register.md)
 
-## Fixed SUT CI
+## CI/CD cho Fixed SUT
 
-The separate learner-owned branch supplies a fixed SUT for regression evidence. Exact scope and manifest match all four stages. [Full pass, 92 PASS / 0 FAIL / 36 OBSERVED](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609314502) · [Exactly one full-suite failure, A-101](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609624336) · [Restored full pass](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609759902). Observations retain their classification. [Source fixes and verification](reports/Fixed_SUT_Fixes.md)
+Nhánh riêng của sinh viên dùng Fixed SUT để minh họa kiểm thử hồi quy. Cả bốn lượt dùng cùng phạm vi kiểm thử và cùng manifest. Các ca quan sát vẫn được ghi riêng. [Lượt passing, 92 đạt / 0 thất bại / 36 quan sát](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609314502) · [Lượt failing, chỉ A-101 thất bại](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609624336) · [Lượt restored, khôi phục về 0 thất bại](https://github.com/duongtronghoa/hw06-api-testing/actions/runs/47609759902) · [Các bản sửa và bằng chứng kiểm chứng](reports/Fixed_SUT_Fixes.md)
 
-## Provisional self-assessment
+## Điểm tự chấm tạm thời
 
-| Criterion | Maximum | Proposed | Basis and pending items |
+| Tiêu chí | Tối đa | Tự chấm | Căn cứ và mục còn thiếu |
 |---|---:|---:|---|
-| API A | 30 | 23 | Complete design and execution pipeline, Postman Console capture, one corroborated issue and a separate protected-field source finding. |
-| API B | 30 | 24 | 35 AI-generated HTTP cases, explicit state guards and history reads, independent projections and one corroborated issue with a verified attachment. |
-| API C | 30 | 23 | Domain checks and three corroborated business issues with verified attachments. Authentication and role findings retain source evidence scope. |
-| Agent Skill | 10 | 6 | Pseudocode, design prototype and five-case demo verified. Self-drawn diagram credit is pending. |
-| **Total** | **100** | **76** | Provisional estimate for the ZIP filename. The three API scores follow the verified evidence, with the Agent Skill estimate reduced for the diagram requirement. |
+| API A | 30 | 23 | Đã thiết kế và chạy kiểm thử, có ảnh Postman Console và một Issue đã xác minh. Phát hiện về thuộc tính được bảo vệ có bằng chứng mã nguồn riêng. |
+| API B | 30 | 24 | Có 35 ca HTTP do AI sinh, kiểm tra quy tắc chuyển trạng thái, đọc lịch sử đơn và đối chiếu dữ liệu độc lập. Một Issue có ảnh đính kèm đã xác minh. |
+| API C | 30 | 23 | Đã kiểm tra miền dữ liệu và xác minh ảnh đính kèm của ba lỗi nghiệp vụ. Các phát hiện về xác thực và vai trò dựa trên mã nguồn. |
+| Agent Skill | 10 | 6 | Đã kiểm tra giả mã, nguyên mẫu thiết kế và phần minh họa sinh 5 ca. Còn thiếu xác nhận cho tiêu chí sơ đồ tự vẽ. |
+| **Tổng cộng** | **100** | **76** | Điểm tạm dùng trong tên ZIP. Điểm của ba API dựa trên minh chứng đã xác minh. Điểm Agent Skill đã tính đến phần sơ đồ còn thiếu. |
 
-## Submission status
+<a id="submission-status" name="submission-status"></a>
 
-**NOT_READY_FOR_SUBMISSION.** The Postman, Actions and GitHub Issues screenshots are verified. The external ChatGPT transcript has been requested. Course confirmations, the student-authorship requirements, and final student review are pending. [Screenshot evidence](evidence/screenshots/README.md) · [AI audit](ai-audit/AI_Audit_Report.md) · [Source-only evidence and issue reporting](reports/Source_Defect_Register.md)
+## Trạng thái nộp bài
+
+**`NOT_READY_FOR_SUBMISSION`.** Đã xác minh ảnh Postman, GitHub Actions và GitHub Issues. Còn chờ bản ghi ChatGPT ngoài Codex, xác nhận của môn, các phần sinh viên phải tự thực hiện và lượt rà soát cuối của sinh viên. [Ảnh minh chứng](evidence/screenshots/README.md) · [Báo cáo kiểm toán AI](ai-audit/AI_Audit_Report.md) · [Bằng chứng mã nguồn và cách báo cáo lỗi](reports/Source_Defect_Register.md)
